@@ -182,8 +182,12 @@
 
   var onCheck = null; // 체크가 바뀌었을 때 지금 화면이 다시 그릴 것
 
+  function isChecked(id) { return has(checks, id) && checks[id] === true; }
+  // 회차도 항목처럼 체크한다. 저장 키는 "exam:2026-1" 꼴이다.
+  function examItem(x) { return { id: "exam:" + x, name: examLabel(x) }; }
+
   function toggleCheck(t) {
-    if (topicState(t).done) delete checks[t.id];
+    if (isChecked(t.id)) delete checks[t.id];
     else checks[t.id] = true;
     save(CHECK_KEY, checks);
     refresh();
@@ -192,7 +196,7 @@
 
   // 항목의 "확인 완료" 체크 버튼. small이면 아이콘만 보인다.
   function checkBtn(t, small) {
-    var done = topicState(t).done;
+    var done = isChecked(t.id);
     return h("button", {
       type: "button", class: "chk" + (small ? " chk-s" : "") + (done ? " chk-on" : ""),
       "aria-pressed": done ? "true" : "false",
@@ -266,8 +270,8 @@
       open ? h("ul", { class: "lecs" }, EXAMS.map(function (x) {
         var list = examProblems(x);
         var ok = countOk(list);
-        return h("li", {}, h("a", {
-          class: "lec" + (ok === list.length ? " lec-done" : ok ? " lec-part" : ""),
+        return h("li", { class: "lec-li" }, [h("a", {
+          class: "lec" + (isChecked("exam:" + x) ? " lec-done" : ok ? " lec-part" : ""),
           href: "#/exam/" + x, "aria-current": here === "exam:" + x ? "page" : null
         }, [
           h("span", { class: "lec-no", "aria-hidden": "true", text: x.slice(2, 4) + "." + x.slice(5) }),
@@ -275,7 +279,7 @@
             h("span", { class: "lec-n", text: examLabel(x) }),
             h("span", { class: "lec-m", text: "문제 " + ok + "/" + list.length })
           ])
-        ]));
+        ]), checkBtn(examItem(x), true)]);
       })) : null
     ]);
   }
@@ -360,8 +364,24 @@
     nowEl.textContent = t ? t.lang + " · " + t.name
       : here.indexOf("exam:") === 0 ? "기출 유형 · " + examLabel(here.slice(5))
       : here === "quiz" ? "퀴즈" : "과정 소개";
+    app.className = "main";
     app.replaceChildren.apply(app, nodes);
     refresh();
+    markScrollable(app);
+  }
+
+  // 가로로 넘쳐 스크롤되는 코드만 키보드로 초점을 받게 한다. 넘치지 않는 코드는 Tab으로 건너뛴다.
+  function markScrollable(rootEl) {
+    [].forEach.call(rootEl.querySelectorAll(".code"), function (el) {
+      if (el.scrollWidth > el.clientWidth + 1) el.setAttribute("tabindex", "0");
+      else el.removeAttribute("tabindex");
+    });
+  }
+
+  // 수업 안에서 한 곳으로 내려간다. 주소(#)는 화면 이동에 쓰므로 직접 스크롤한다.
+  function jumpTo(el) {
+    el.scrollIntoView({ block: "start" });
+    el.focus({ preventScroll: true });
   }
 
   function crumb(href, label, right) {
@@ -456,7 +476,7 @@
       nodes.push(h("section", { class: "group" }, [
         h("div", { class: "lang-h" }, [
           h("div", {}, [h("p", { class: "ch-k", text: "Chapter " + (i + 1) }), h("h2", { class: "group-h", text: lang })]),
-          h("div", { class: "lang-p" }, [h("span", { text: done + "/" + ts.length + " 확인" }), bar(done, ts.length, lang + " 진도")])
+          h("div", { class: "lang-p" }, [h("span", { text: done + "/" + ts.length + " 완료" }), bar(done, ts.length, lang + " 진도")])
         ]),
         h("ul", { class: "cards" }, ts.map(topicCard))
       ]));
@@ -469,12 +489,12 @@
         h("ul", { class: "cards" }, EXAMS.map(function (x) {
           var list = examProblems(x);
           var ok = countOk(list);
-          return h("li", { class: "card" + (ok === list.length ? " card-done" : "") }, h("a", { class: "card-a", href: "#/exam/" + x }, [
+          return h("li", { class: "card" + (isChecked("exam:" + x) ? " card-done" : "") }, [h("a", { class: "card-a", href: "#/exam/" + x }, [
             h("span", { class: "lec-no", "aria-hidden": "true", text: x.slice(2, 4) + "." + x.slice(5) }),
             h("b", { text: examLabel(x) }),
             h("span", { class: "card-m", text: "기출 수준 " + list.length + "문제" }),
             h("span", { class: "card-s" }, [h("span", { text: "문제 " + ok + "/" + list.length }), bar(ok, list.length, examLabel(x) + " 진도")])
-          ]));
+          ]), checkBtn(examItem(x), true)]);
         }))
       ]));
     }
@@ -514,7 +534,7 @@
       if (!line) cell.appendChild(document.createTextNode(" "));
       inner.appendChild(cell);
     });
-    return h("div", { class: "code", role: "region", "aria-label": "코드", tabindex: "0" }, inner);
+    return h("div", { class: "code", role: "region", "aria-label": "코드" }, inner);
   }
 
   function tableBlock(t) {
@@ -554,12 +574,13 @@
       ]);
       return;
     }
-    var index = PROBLEMS.indexOf(p);
     var t = topicOf(p.topic);
     var siblings = problemsOf(p.topic);
     var pos = siblings.indexOf(p) + 1;
-    var prev = PROBLEMS[index - 1];
-    var next = PROBLEMS[index + 1];
+    // 이전·다음은 같은 항목 안에서만 움직인다. 마지막 문제 다음은 문제 목록이다.
+    var prev = siblings[pos - 2];
+    var next = siblings[pos];
+    var listHref = "#/topic/" + p.topic + "/problems";
 
     var input = h("textarea", {
       id: "answer", rows: p.kind === "sql" ? "5" : "3", spellcheck: "false",
@@ -585,7 +606,11 @@
       }
       if (ok) {
         var r = records[p.id];
-        paint(result, "ok", "정답입니다", [r.streak > 1 ? r.streak + "번 연속으로 맞혔습니다." : null]);
+        paint(result, "ok", "정답입니다", [r.streak > 1 ? r.streak + "번 연속으로 맞혔습니다." : null], quiz ? null : [
+          next ? h("a", { class: "btn btn-primary", href: "#/p/" + next.id, text: "다음 문제" })
+               : h("a", { class: "btn btn-primary", href: listHref, text: "문제 목록으로" }),
+          next ? null : h("span", { class: "help", text: "이 항목의 마지막 문제입니다." })
+        ]);
         showExplain();
       } else {
         paint(result, "ng", "오답입니다", [hint || "코드를 한 줄씩 다시 따라가 보세요."], [
@@ -650,12 +675,12 @@
         nextBtn
       ]);
     } else {
-      head = crumb("#/topic/" + t.id + "/problems", t.name + " 문제", t.lang + " · " + pos + "/" + siblings.length);
+      head = crumb(listHref, t.name + " 문제", t.lang + " · " + pos + "/" + siblings.length);
       foot = h("nav", { class: "pager", "aria-label": "문제 이동" }, [
         prev ? h("a", { class: "btn", href: "#/p/" + prev.id, text: "이전 문제" })
              : h("span", { class: "btn", "aria-disabled": "true", text: "이전 문제" }),
         next ? h("a", { class: "btn", href: "#/p/" + next.id, text: "다음 문제" })
-             : h("span", { class: "btn", "aria-disabled": "true", text: "다음 문제" })
+             : h("a", { class: "btn", href: listHref, text: "문제 목록으로" })
       ]);
     }
 
@@ -711,7 +736,8 @@
     return [h("p", { class: "lesson-label", text: "실행한 뒤 확인하는 조회문" }), codeBlock(query)];
   }
 
-  function checkBlock(t, i, part, onDone) {
+  // nextAction: 맞힌 뒤 결과 상자에 넣을 "다음 개념" 버튼을 만들어 돌려주는 함수
+  function checkBlock(t, i, part, onDone, nextAction) {
     var c = part.check;
     var inputId = "check-" + i;
     var input = h("textarea", {
@@ -722,6 +748,7 @@
     var result = h("div", { class: "result", role: "status", "aria-live": "polite" });
     var extra = h("div", {});
     var tries = 0;
+    var headEl = h("p", { class: "check-h", text: "확인 문제" });
 
     function reveal() {
       extra.replaceChildren(h("div", { class: "explain" }, [
@@ -740,7 +767,8 @@
       }
       if (g.ok) {
         markPart(t.id, i);
-        paint(result, "ok", "맞았습니다");
+        paint(result, "ok", "맞았습니다", null, [nextAction()]);
+        headEl.textContent = "확인 문제 · 맞힘";
         reveal();
         onDone();
         return;
@@ -756,8 +784,14 @@
       if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey)) submit(ev);
     });
 
+    if (lessonOk(t.id)[i] === true) {
+      // 전에 맞힌 문제: 정답은 다시 답을 낼 때까지 보이지 않는다.
+      headEl.textContent = "확인 문제 · 맞힘";
+      paint(result, "note", "전에 맞힌 문제입니다", ["다시 풀어 봐도 기록은 그대로입니다."]);
+    }
+
     return h("form", { class: "check answer", onsubmit: submit }, [
-      h("p", { class: "check-h", text: "확인 문제" }),
+      headEl,
       h("label", { for: inputId, text: c.question }),
       codeBlock(c.code)
     ].concat(c.after ? afterBlock(c.after) : [], [
@@ -784,6 +818,12 @@
     var count = h("span", { class: "n" });
     var chkTop = h("div", { class: "t-check" });
     var chkEnd = h("div", {});
+    var prev = TOPICS[index - 1];
+    var next = TOPICS[index + 1];
+    var endT = h("p", { class: "resume-t" });
+    var endS = h("p", { class: "resume-s" });
+    var nextLink = next ? h("a", { href: "#/topic/" + next.id, text: "다음: " + next.name })
+                        : h("span", { class: "btn", "aria-disabled": "true", text: "다음 항목" });
 
     function paintProgress() {
       var st = topicState(t);
@@ -793,6 +833,12 @@
       count.textContent = st.ok + "/" + st.problems;
       chkTop.replaceChildren(checkBtn(t, false));
       chkEnd.replaceChildren(checkBtn(t, false));
+      // 체크한 뒤에는 다음 항목으로 가는 버튼을 강조한다.
+      endT.textContent = st.done ? "확인 완료한 항목입니다" : "이 항목을 확인했나요?";
+      endS.textContent = !st.done ? "수업과 문제를 다 봤으면 직접 체크하세요. 목차와 전체 진도에 반영되고, 다시 누르면 취소됩니다."
+        : next ? "다음 항목은 " + next.name + "입니다. 체크는 다시 누르면 취소됩니다."
+        : "마지막 항목까지 끝냈습니다. 퀴즈로 틀리기 쉬운 문제를 다시 풀어 보세요.";
+      if (next) nextLink.className = st.done ? "btn btn-primary" : "btn";
     }
     paintProgress();
 
@@ -830,21 +876,16 @@
     }
 
     nodes.push(h("div", { class: "resume lesson-next" }, [
-      h("div", {}, [
-        h("p", { class: "resume-t", text: "이 항목을 확인했나요?" }),
-        h("p", { class: "resume-s", text: "수업과 문제를 다 봤으면 직접 체크하세요. 목차와 전체 진도에 반영되고, 다시 누르면 취소됩니다." })
-      ]),
+      h("div", {}, [endT, endS]),
       chkEnd
     ]));
-    var prev = TOPICS[index - 1];
-    var next = TOPICS[index + 1];
     nodes.push(h("nav", { class: "pager", "aria-label": "항목 이동" }, [
       prev ? h("a", { class: "btn", href: "#/topic/" + prev.id, text: "이전: " + prev.name })
            : h("span", { class: "btn", "aria-disabled": "true", text: "이전 항목" }),
-      next ? h("a", { class: "btn", href: "#/topic/" + next.id, text: "다음: " + next.name })
-           : h("span", { class: "btn", "aria-disabled": "true", text: "다음 항목" })
+      nextLink
     ]));
     show(t.name + (tab === "problems" ? " 문제" : " 수업"), nodes, t.id);
+    app.classList.add("narrow");
     onCheck = paintProgress;
   }
 
@@ -855,7 +896,55 @@
         h("h2", { text: "시험에는 이렇게 나옵니다" }),
         rich("p", {}, lesson.exam)
       ]));
+      // 수업 순서: 개념마다 확인 문제를 맞혔는지와 다음에 볼 곳을 보여 준다.
+      var sections = [];
+      var stepList = h("ol", { class: "steps-l" });
+      var paintSteps = function () {
+        var ok = lessonOk(t.id);
+        var nextI = -1;
+        lesson.parts.forEach(function (_, i) { if (nextI === -1 && ok[i] !== true) nextI = i; });
+        var okP = countOk(list);
+        var items = lesson.parts.map(function (part, i) {
+          var done = ok[i] === true;
+          if (sections[i]) sections[i].classList.toggle("part-done", done);
+          return h("li", {}, h("button", {
+            type: "button", class: "row step", onclick: function () { jumpTo(sections[i]); }
+          }, [
+            icon(done ? "ok" : "none", "st st-" + (done ? "ok" : "none"), done ? "확인 문제 맞힘" : "아직 안 함"),
+            h("span", { class: "row-t", text: (i + 1) + ". " + part.title }),
+            h("span", { class: "row-tags" }, i === nextI ? h("span", { class: "tag tag-next", text: "다음" }) : null)
+          ]));
+        });
+        if (list.length) {
+          var all = okP === list.length;
+          items.push(h("li", {}, h("a", { class: "row step", href: "#/topic/" + t.id + "/problems" }, [
+            icon(all ? "ok" : okP ? "part" : "none", "st st-" + (all ? "ok" : okP ? "part" : "none"), all ? "모두 정답" : "남은 문제 있음"),
+            h("span", { class: "row-t", text: "문제 풀기" }),
+            h("span", { class: "row-tags" }, [
+              nextI === -1 && !all ? h("span", { class: "tag tag-next", text: "다음" }) : null,
+              h("span", { text: okP + "/" + list.length })
+            ])
+          ])));
+        }
+        stepList.replaceChildren.apply(stepList, items);
+      };
+      nodes.push(h("nav", { class: "steps", "aria-label": "수업 순서" }, [
+        h("p", { class: "lesson-label", text: "수업 순서" }), stepList
+      ]));
+      var afterCheck = function () { paintProgress(); paintSteps(); };
       lesson.parts.forEach(function (part, i) {
+        var nextAction = function () {
+          var nx = lesson.parts[i + 1];
+          if (nx) {
+            return h("button", {
+              type: "button", class: "btn", text: "다음 개념: " + nx.title,
+              onclick: function () { jumpTo(sections[i + 1]); }
+            });
+          }
+          return list.length
+            ? h("a", { class: "btn btn-primary", href: "#/topic/" + t.id + "/problems", text: "이 항목 문제 풀기" })
+            : h("span", { class: "help", text: "개념을 모두 봤습니다." });
+        };
         var body = [h("h2", {}, [h("span", { class: "part-no", "aria-hidden": "true", text: String(i + 1) }), part.title])];
         part.text.forEach(function (para) { body.push(rich("p", {}, para)); });
         (part.tables || []).forEach(function (tb) { body.push(tableBlock(tb)); });
@@ -867,9 +956,11 @@
             body.push(h("p", { class: "lesson-label", text: "한 줄씩 따라가기" }), walkBlock(part.walk));
           }
         }
-        body.push(checkBlock(t, i, part, paintProgress));
-        nodes.push(h("section", { class: "lesson-part" }, body));
+        body.push(checkBlock(t, i, part, afterCheck, nextAction));
+        sections[i] = h("section", { class: "lesson-part", tabindex: "-1", "aria-label": (i + 1) + ". " + part.title }, body);
+        nodes.push(sections[i]);
       });
+      paintSteps();
     } else {
       // 수업이 아직 없는 항목: 이 항목 문제들의 개념 설명을 모아 보여 준다. 정답은 넣지 않는다.
       var seen = [];
@@ -908,8 +999,13 @@
         h("span", { text: "Chapter " + (LANGS.length + 1) + " · 기출 유형" })
       ]),
       h("p", { class: "kicker", text: "Exam " + (EXAMS.length - EXAMS.indexOf(round)) + " / " + EXAMS.length }),
-      h("h1", { class: "t-title", text: examLabel(round) + " 기출 유형" }),
-      h("p", { class: "t-meta", text: "문제 " + countOk(list) + "/" + list.length + " 정답 · 모두 기출 수준" }),
+      h("div", { class: "t-head" }, [
+        h("div", {}, [
+          h("h1", { class: "t-title", text: examLabel(round) + " 기출 유형" }),
+          h("p", { class: "t-meta", text: "문제 " + countOk(list) + "/" + list.length + " 정답 · 모두 기출 수준" })
+        ]),
+        h("div", { class: "t-check" }, checkBtn(examItem(round), false))
+      ]),
       h("p", { class: "notice", text: "실제 시험 문제가 아닙니다. 수험생이 복원한 이 회차 문제의 개념, 난이도, 함정을 따라 코드를 새로 쓴 문제입니다." })
     ];
     LANGS.forEach(function (lang) {
@@ -933,7 +1029,17 @@
         onclick: function () { startQuiz(list, examLabel(round) + " 유형"); }
       })
     ]));
+    var ix = EXAMS.indexOf(round);
+    var older = EXAMS[ix + 1], newer = EXAMS[ix - 1];
+    nodes.push(h("nav", { class: "pager", "aria-label": "회차 이동" }, [
+      older ? h("a", { class: "btn", href: "#/exam/" + older, text: "이전: " + examLabel(older) })
+            : h("span", { class: "btn", "aria-disabled": "true", text: "이전 회차" }),
+      newer ? h("a", { class: "btn", href: "#/exam/" + newer, text: "다음: " + examLabel(newer) })
+            : h("span", { class: "btn", "aria-disabled": "true", text: "다음 회차" })
+    ]));
     show(examLabel(round) + " 기출 유형", nodes, "exam:" + round);
+    app.classList.add("narrow");
+    onCheck = function () { renderExam(round); };
   }
 
   // ---------------------------------------------------------------- 퀴즈

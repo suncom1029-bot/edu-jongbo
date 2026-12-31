@@ -196,7 +196,7 @@ main { display: block; }
 
 /* 강의 머리말과 탭 */
 .path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); }
-.path a { color: var(--ink-2); text-decoration: none; }
+.path a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; color: var(--ink-2); text-decoration: none; }
 .path a:hover { color: var(--ink); text-decoration: underline; }
 .path svg { width: 14px; height: 14px; }
 .kicker { margin-top: 20px; font: 13px/1.4 var(--mono); color: var(--ink-2); }
@@ -328,7 +328,7 @@ main { display: block; }
 .p-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 24px; }
 @media (min-width: 960px) {
   .p-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-  .p-side { position: sticky; top: 20px; }
+  .p-side { position: sticky; top: calc(var(--top-h) + 20px); }
 }
 
 .question { max-width: 68ch; font-size: 17px; }
@@ -493,3 +493,19 @@ code { padding: 1px 5px; border-radius: 4px; background: var(--code-bg); border:
   display: grid; place-items: center; flex: none; width: 28px; height: 28px;
   border: 1px solid var(--line-strong); border-radius: 7px; font: 13px/1 var(--mono); color: var(--ink-2);
 }
+
+.t-head + .notice { margin-top: 16px; }
+
+/* 항목·회차 화면은 머리말, 탭, 본문, 아래 이동 버튼의 폭을 하나로 맞춘다. */
+.main.narrow > * { max-width: 760px; }
+
+/* 수업 순서: 개념마다 확인 문제를 맞혔는지, 다음에 볼 곳 */
+.steps { margin-top: 20px; }
+.steps-l { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.step { width: 100%; min-height: 48px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.lesson-part { scroll-margin-top: calc(var(--top-h) + 12px); }
+.lesson-part:focus { outline: none; }
+.part-done .part-no { border-color: var(--ok); background: var(--ok); color: var(--bg); }
+.part-done .check-h { color: var(--ok); }
+.card-s progress { width: 100%; }
+.tag-next { border-color: var(--ink-2); color: var(--ink); }
