@@ -11,6 +11,7 @@
   var UI_KEY = "jcg.ui.v1";
   var LESSON_KEY = "jcg.lessons.v1";
   var QUIZ_KEY = "jcg.quiz.v1";
+  var CHECK_KEY = "jcg.checks.v1";
   var LANGS = ["C", "Java", "Python", "SQL"];
   var LEVEL = { 1: "기초", 2: "표준", 3: "기출" };
   var KIND = { output: "출력 쓰기", blank: "빈칸 채우기", sql: "SQL문 작성" };
@@ -18,6 +19,12 @@
 
   var app = document.getElementById("app");
   var summary = document.getElementById("summary");
+  var summaryBar = document.getElementById("summary-bar");
+  var nowEl = document.getElementById("now");
+  var side = document.getElementById("side");
+  var menuBtn = document.getElementById("menu-btn");
+  var themeBtn = document.getElementById("theme-btn");
+  var scrim = document.getElementById("scrim");
   var storageOk = true;
 
   // 주소(#/...)에서 받은 값으로 찾을 때는 배열을 훑는다.
@@ -27,6 +34,15 @@
     return null;
   }
   function topicOf(id) { return findBy(TOPICS, "id", id); }
+
+  // 기출 유형: 문제의 exam("2026-1")은 그 문제가 따온 회차다. 최근 회차부터 놓는다.
+  var EXAMS = [];
+  PROBLEMS.forEach(function (p) {
+    if (typeof p.exam === "string" && /^20\d\d-[1-3]$/.test(p.exam) && EXAMS.indexOf(p.exam) === -1) EXAMS.push(p.exam);
+  });
+  EXAMS.sort().reverse();
+  function examLabel(x) { return x.slice(0, 4) + "년 " + x.slice(5) + "회"; }
+  function examProblems(x) { return PROBLEMS.filter(function (p) { return p.exam === x; }); }
   function problemOf(id) { return findBy(PROBLEMS, "id", id); }
   function lessonOf(topicId) { return findBy(LESSONS, "topic", topicId); }
   function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
@@ -55,10 +71,12 @@
   }
 
   var records = load(RECORDS_KEY, {});
-  var ui = load(UI_KEY, { view: "topic", lang: "C" });
+  // ui.open: 목차에서 펼친 묶음, ui.theme: 상단 버튼으로 고른 밝게/어둡게(없으면 기기 설정)
+  var ui = load(UI_KEY, {});
   var lessonState = load(LESSON_KEY, {});
-  if (LANGS.indexOf(ui.lang) === -1) ui.lang = "C";
-  if (ui.view !== "week") ui.view = "topic";
+  var checks = load(CHECK_KEY, {}); // { 항목 id: true }  직접 체크한 "확인 완료"
+  if (!isPlain(ui.open)) ui.open = {};
+  if (ui.theme !== "light" && ui.theme !== "dark") ui.theme = null;
 
   function record(id, ok) {
     var r = has(records, id) && isPlain(records[id]) ? records[id] : { tries: 0, last: null, streak: 0, date: null };
@@ -68,6 +86,7 @@
     r.date = new Date().toISOString().slice(0, 10);
     records[id] = r;
     save(RECORDS_KEY, records);
+    refresh();
   }
 
   function statusOf(id) {
@@ -109,7 +128,10 @@
     ok: '<circle cx="10" cy="10" r="8" fill="currentColor"/><path d="M6.2 10.3l2.6 2.6 5-5.6" fill="none" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
     ng: '<circle cx="10" cy="10" r="8" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" fill="none" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round"/>',
     part: '<circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/>',
-    back: '<path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    back: '<path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    chev: '<path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    home: '<path d="M3.5 9.2L10 3.5l6.5 5.7V16a.8.8 0 0 1-.8.8h-3.4v-4.6H7.7v4.6H4.3a.8.8 0 0 1-.8-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+    quiz: '<rect x="3.5" y="3.5" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.8 10.2l2.2 2.2 4.2-4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
   };
   var STATUS_LABEL = { none: "아직 풀지 않음", ok: "정답", ng: "오답" };
 
@@ -141,30 +163,205 @@
     return list.filter(function (p) { return statusOf(p.id) === "ok"; }).length;
   }
 
+  // ---------------------------------------------------------------- 진도
+  // 항목 완료(done)는 사용자가 직접 체크한다. solved는 확인 문제와 문제를 모두 맞혔는지다.
+  function topicState(t) {
+    var lesson = lessonOf(t.id);
+    var list = problemsOf(t.id);
+    var lp = lesson ? lessonProgress(lesson) : { done: 0, total: 0 };
+    var ok = countOk(list);
+    var total = lp.total + list.length;
+    var tried = list.some(function (p) { return statusOf(p.id) !== "none"; });
+    return {
+      done: has(checks, t.id) && checks[t.id] === true,
+      solved: total > 0 && lp.done + ok === total,
+      started: lp.done + ok > 0 || tried,
+      lesson: lp, ok: ok, problems: list.length
+    };
+  }
+
+  var onCheck = null; // 체크가 바뀌었을 때 지금 화면이 다시 그릴 것
+
+  function toggleCheck(t) {
+    if (topicState(t).done) delete checks[t.id];
+    else checks[t.id] = true;
+    save(CHECK_KEY, checks);
+    refresh();
+    if (onCheck) onCheck();
+  }
+
+  // 항목의 "확인 완료" 체크 버튼. small이면 아이콘만 보인다.
+  function checkBtn(t, small) {
+    var done = topicState(t).done;
+    return h("button", {
+      type: "button", class: "chk" + (small ? " chk-s" : "") + (done ? " chk-on" : ""),
+      "aria-pressed": done ? "true" : "false",
+      "aria-label": small ? t.name + " 확인 완료" : null,
+      title: small ? (done ? "확인 완료를 취소" : "확인 완료로 표시") : null,
+      onclick: function (ev) { ev.preventDefault(); ev.stopPropagation(); toggleCheck(t); }
+    }, [icon(done ? "ok" : "none"), small ? null : (done ? "확인 완료" : "확인 완료로 표시")]);
+  }
+
+  function doneCount(topics) {
+    return topics.filter(function (t) { return topicState(t).done; }).length;
+  }
+
+  function bar(value, max, label) {
+    return h("progress", { max: String(max || 1), value: String(value), "aria-label": label });
+  }
+
   function renderSummary() {
-    summary.textContent = PROBLEMS.length + "문제 중 " + countOk(PROBLEMS) + "문제 정답";
+    var done = doneCount(TOPICS);
+    summary.textContent = done + " / " + TOPICS.length + " 항목 완료";
+    summaryBar.max = TOPICS.length || 1;
+    summaryBar.value = done;
   }
 
-  function show(title, nodes) {
-    document.title = title ? title + " · 정처기 실기 코딩" : "정처기 실기 코딩";
-    app.replaceChildren.apply(app, nodes);
+  // ---------------------------------------------------------------- 목차(사이드바)
+  var here = "home";      // 지금 화면: 항목 id, "quiz", "home"
+  var routeHere = "home"; // 주소에서 정한 기본값
+  var sideList = h("div", {});
+  var sideHome = h("a", { class: "side-link", href: "#/" }, [icon("home"), "과정 소개"]);
+  var sideQuiz = h("a", { class: "side-link", href: "#/quiz" }, [icon("quiz"), "퀴즈"]);
+  var sideQ = h("input", {
+    class: "side-q", type: "search", id: "side-q", autocomplete: "off",
+    placeholder: "항목, 문제 검색", "aria-label": "항목, 문제 검색", oninput: paintSide
+  });
+  side.replaceChildren(sideHome, sideQ, sideList, h("hr", { class: "side-sep" }), sideQuiz);
+
+  function setCurrent(el, on) {
+    if (on) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  }
+
+  function lecLink(t) {
+    var st = topicState(t);
+    var n = TOPICS.indexOf(t) + 1;
+    return h("li", { class: "lec-li" }, [h("a", {
+      class: "lec" + (st.done ? " lec-done" : st.started ? " lec-part" : ""),
+      href: "#/topic/" + t.id, "aria-current": here === t.id ? "page" : null
+    }, [
+      h("span", { class: "lec-no", "aria-hidden": "true", text: (n < 10 ? "0" : "") + n }),
+      h("span", { class: "lec-t" }, [
+        h("span", { class: "lec-n", text: t.name }),
+        h("span", { class: "lec-m", text: t.week + "주차 · 문제 " + st.ok + "/" + st.problems })
+      ])
+    ]), checkBtn(t, true)]);
+  }
+
+  function examSection() {
+    if (!EXAMS.length) return null;
+    var all = PROBLEMS.filter(function (p) { return EXAMS.indexOf(p.exam) !== -1; });
+    var open = has(ui.open, "exam") ? ui.open.exam === true : here.indexOf("exam:") === 0;
+    return h("section", { class: "ch" }, [
+      h("button", {
+        type: "button", class: "ch-h", "aria-expanded": open ? "true" : "false",
+        onclick: function () { ui.open.exam = !open; save(UI_KEY, ui); paintSide(); }
+      }, [
+        h("span", { class: "ch-k", text: "Chapter " + (LANGS.length + 1) }),
+        h("span", { class: "ch-n", text: "기출 유형" }),
+        icon("chev")
+      ]),
+      h("div", { class: "ch-p" }, [h("span", { text: countOk(all) + "/" + all.length + " 문제" }), bar(countOk(all), all.length, "기출 유형 진도")]),
+      open ? h("ul", { class: "lecs" }, EXAMS.map(function (x) {
+        var list = examProblems(x);
+        var ok = countOk(list);
+        return h("li", {}, h("a", {
+          class: "lec" + (ok === list.length ? " lec-done" : ok ? " lec-part" : ""),
+          href: "#/exam/" + x, "aria-current": here === "exam:" + x ? "page" : null
+        }, [
+          h("span", { class: "lec-no", "aria-hidden": "true", text: x.slice(2, 4) + "." + x.slice(5) }),
+          h("span", { class: "lec-t" }, [
+            h("span", { class: "lec-n", text: examLabel(x) }),
+            h("span", { class: "lec-m", text: "문제 " + ok + "/" + list.length })
+          ])
+        ]));
+      })) : null
+    ]);
+  }
+
+  function paintSide() {
+    setCurrent(sideHome, here === "home");
+    setCurrent(sideQuiz, here === "quiz");
+    var q = sideQ.value.trim().toLowerCase();
+    var nodes;
+    if (q) {
+      var ts = TOPICS.filter(function (t) { return (t.name + " " + t.lang).toLowerCase().indexOf(q) !== -1; });
+      var ps = PROBLEMS.filter(function (p) { return p.title.toLowerCase().indexOf(q) !== -1; }).slice(0, 12);
+      nodes = [
+        ts.length ? h("ul", { class: "lecs" }, ts.map(lecLink)) : null,
+        ps.length ? h("ul", { class: "lecs" }, ps.map(function (p) {
+          return h("li", {}, h("a", { class: "side-link", href: "#/p/" + p.id, text: p.title }));
+        })) : null,
+        !ts.length && !ps.length ? h("p", { class: "side-empty", text: "찾는 항목이나 문제가 없습니다." }) : null
+      ];
+    } else {
+      var cur = topicOf(here);
+      var first = TOPICS.filter(function (t) { return !topicState(t).done; })[0];
+      var auto = cur ? cur.lang : first ? first.lang : LANGS[0];
+      nodes = LANGS.map(function (lang, i) {
+        var ts = TOPICS.filter(function (t) { return t.lang === lang; });
+        if (!ts.length) return null;
+        var open = has(ui.open, lang) ? ui.open[lang] === true : lang === auto;
+        var done = doneCount(ts);
+        return h("section", { class: "ch" }, [
+          h("button", {
+            type: "button", class: "ch-h", "aria-expanded": open ? "true" : "false",
+            onclick: function () { ui.open[lang] = !open; save(UI_KEY, ui); paintSide(); }
+          }, [
+            h("span", { class: "ch-k", text: "Chapter " + (i + 1) }),
+            h("span", { class: "ch-n", text: lang }),
+            icon("chev")
+          ]),
+          h("div", { class: "ch-p" }, [h("span", { text: done + "/" + ts.length + " 완료" }), bar(done, ts.length, lang + " 진도")]),
+          open ? h("ul", { class: "lecs" }, ts.map(lecLink)) : null
+        ]);
+      });
+      nodes.push(examSection());
+    }
+    sideList.replaceChildren.apply(sideList, nodes.filter(Boolean));
+  }
+
+  function refresh() {
     renderSummary();
+    paintSide();
   }
 
-  function seg(label, items, current, onPick) {
-    return h("div", { class: "seg", role: "group", "aria-label": label }, items.map(function (it) {
-      return h("button", {
-        type: "button",
-        "aria-pressed": it.value === current ? "true" : "false",
-        onclick: function () { onPick(it.value); }
-      }, [it.label, it.count !== undefined ? h("span", { class: "n", text: String(it.count) }) : null]);
-    }));
+  // 휴대폰 너비에서는 목차가 서랍으로 열린다.
+  function setDrawer(open) {
+    document.body.classList.toggle("side-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "목차 닫기" : "목차 열기");
   }
+  menuBtn.addEventListener("click", function () { setDrawer(!document.body.classList.contains("side-open")); });
+  scrim.addEventListener("click", function () { setDrawer(false); });
+  side.addEventListener("click", function (ev) { if (ev.target.closest("a")) setDrawer(false); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setDrawer(false); });
 
-  function langSeg(rerender, count) {
-    return seg("언어", LANGS.map(function (l) {
-      return { value: l, label: l, count: count(l) };
-    }), ui.lang, function (v) { ui.lang = v; save(UI_KEY, ui); rerender(); });
+  function applyTheme() {
+    if (ui.theme) document.documentElement.setAttribute("data-theme", ui.theme);
+    else document.documentElement.removeAttribute("data-theme");
+  }
+  themeBtn.addEventListener("click", function () {
+    var dark = ui.theme ? ui.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    ui.theme = dark ? "light" : "dark";
+    save(UI_KEY, ui);
+    applyTheme();
+  });
+  applyTheme();
+
+  function show(title, nodes, where) {
+    here = where || routeHere;
+    onCheck = null;
+    var t = topicOf(here);
+    if (t && !has(ui.open, t.lang)) ui.open[t.lang] = true;
+    document.title = title ? title + " · 정처기 실기 코딩" : "정처기 실기 코딩";
+    if (here.indexOf("exam:") === 0 && !has(ui.open, "exam")) ui.open.exam = true;
+    nowEl.textContent = t ? t.lang + " · " + t.name
+      : here.indexOf("exam:") === 0 ? "기출 유형 · " + examLabel(here.slice(5))
+      : here === "quiz" ? "퀴즈" : "과정 소개";
+    app.replaceChildren.apply(app, nodes);
+    refresh();
   }
 
   function crumb(href, label, right) {
@@ -184,30 +381,14 @@
     box.replaceChildren.apply(box, [head].concat(body, actions ? [h("div", { class: "answer-foot" }, actions)] : []));
   }
 
-  // ---------------------------------------------------------------- 목록 화면
-  function topicBlock(t, showLang) {
-    var list = problemsOf(t.id);
-    var meta = (showLang ? t.lang + " · " : t.week + "주차 · ") + "목표 " + t.target + "문제";
-    var rows = list.map(problemRow);
-    return h("section", { class: "topic" }, [
-      h("div", { class: "topic-h" }, [
-        h("h3", { class: "topic-n", text: t.name }),
-        h("span", { class: "topic-m", text: meta }),
-        h("a", { class: "topic-l", href: "#/lesson/" + t.id, text: "개념 수업" }),
-        h("span", { class: "topic-p", text: countOk(list) + "/" + list.length + " 정답" })
-      ]),
-      list.length
-        ? h("ul", { class: "rows" }, rows)
-        : h("p", { class: "empty", text: "이 항목의 문제는 해당 주차가 시작되기 전에 추가됩니다." })
-    ]);
-  }
-
+  // ---------------------------------------------------------------- 과정 소개
   function problemRow(p, mark) {
     var st = typeof mark === "string" ? mark : statusOf(p.id);
     return h("li", {}, h("a", { class: "row", href: "#/p/" + p.id }, [
       icon(st, "st st-" + st, STATUS_LABEL[st]),
       h("span", { class: "row-t", text: p.title }),
       h("span", { class: "row-tags" }, [
+        p.exam ? h("span", { class: "tag tag-exam", text: p.exam.slice(2, 4) + "년 " + p.exam.slice(5) + "회" }) : null,
         p.kind !== "output" ? h("span", { class: "tag", text: KIND[p.kind] }) : null,
         h("span", { class: "lv-" + p.level, text: LEVEL[p.level] })
       ])
@@ -215,22 +396,43 @@
   }
 
   function resumeBlock() {
-    var next = PROBLEMS.filter(function (p) { return statusOf(p.id) !== "ok"; })[0];
-    if (!next) {
+    var t = TOPICS.filter(function (x) { return !topicState(x).done; })[0];
+    if (!t) {
       return h("div", { class: "resume" }, h("div", {}, [
-        h("p", { class: "resume-t", text: "지금 있는 문제를 모두 맞혔습니다." }),
-        h("p", { class: "resume-s", text: "다음 문제는 해당 주차가 시작되기 전에 추가됩니다." })
+        h("p", { class: "resume-t", text: "모든 항목을 끝냈습니다." }),
+        h("p", { class: "resume-s", text: "퀴즈로 틀리기 쉬운 문제를 다시 풀어 보세요." })
       ]));
     }
-    var t = topicOf(next.topic);
-    var started = Object.keys(records).length > 0;
+    var st = topicState(t);
+    var inLesson = st.lesson.done < st.lesson.total;
+    var nextP = problemsOf(t.id).filter(function (p) { return statusOf(p.id) !== "ok"; })[0];
+    var started = Object.keys(records).length > 0 || Object.keys(lessonState).length > 0;
     return h("div", { class: "resume" }, [
       h("div", {}, [
-        h("p", { class: "resume-t", text: started ? "이어서 풀 문제: " + next.title : "첫 문제부터 시작하세요: " + next.title }),
-        h("p", { class: "resume-s", text: t.lang + " · " + t.name + " · " + LEVEL[next.level] })
+        h("p", { class: "resume-t", text: (started ? "이어서 하기: " : "첫 항목부터 시작하세요: ") + t.name }),
+        h("p", { class: "resume-s", text: t.lang + " · " + t.week + "주차 · " +
+          (inLesson ? "개념 수업 확인 문제 " + st.lesson.done + "/" + st.lesson.total : "문제 " + st.ok + "/" + st.problems) })
       ]),
-      h("a", { class: "btn btn-primary", href: "#/p/" + next.id, text: started ? "이어서 풀기" : "시작하기" })
+      h("a", {
+        class: "btn btn-primary",
+        href: inLesson || !nextP ? "#/topic/" + t.id : "#/p/" + nextP.id,
+        text: started ? "이어서 하기" : "시작하기"
+      })
     ]);
+  }
+
+  function topicRow(t) {
+    var st = topicState(t);
+    var mark = st.done ? "ok" : st.started ? "part" : "none";
+    var label = st.done ? "완료" : st.started ? "진행 중" : "아직 시작하지 않음";
+    return h("li", {}, h("a", { class: "row", href: "#/topic/" + t.id }, [
+      icon(mark, "st st-" + mark, label),
+      h("span", { class: "row-t", text: t.name }),
+      h("span", { class: "row-tags" }, [
+        h("span", { text: t.lang }),
+        h("span", { class: "tag", text: "문제 " + st.ok + "/" + st.problems })
+      ])
+    ]));
   }
 
   function renderHome() {
@@ -241,40 +443,61 @@
     if (!PROBLEMS.length) {
       nodes.push(h("p", { class: "notice", text: "문제 데이터가 없습니다. python3 tools/build.py 를 실행해 data.js를 만들어 주세요." }));
     }
-
-    var viewSeg = seg("보기 방식", [
-      { value: "topic", label: "항목별" },
-      { value: "week", label: "주차별" }
-    ], ui.view, function (v) { ui.view = v; save(UI_KEY, ui); renderHome(); });
-
-    var controls = [viewSeg];
-    if (ui.view === "topic") {
-      controls.push(langSeg(renderHome, function (l) {
-        return PROBLEMS.filter(function (p) { return p.lang === l; }).length;
-      }));
-    }
-    nodes.push(h("div", { class: "controls" }, controls));
-    nodes.push(resumeBlock());
-
-    if (ui.view === "topic") {
-      var topics = TOPICS.filter(function (t) { return t.lang === ui.lang; });
-      var all = PROBLEMS.filter(function (p) { return p.lang === ui.lang; });
+    nodes.push(
+      h("p", { class: "kicker", text: "정보처리기사 실기 · 2027년 1회" }),
+      h("h1", { class: "t-title", text: "코드 읽기 과정" }),
+      h("p", { class: "t-meta", text: "항목 " + TOPICS.length + "개 · 문제 " + PROBLEMS.length + "개 중 " + countOk(PROBLEMS) + "개 정답 · 항목마다 개념 수업을 듣고 문제를 풉니다." }),
+      resumeBlock()
+    );
+    LANGS.forEach(function (lang, i) {
+      var ts = TOPICS.filter(function (t) { return t.lang === lang; });
+      if (!ts.length) return;
+      var done = doneCount(ts);
       nodes.push(h("section", { class: "group" }, [
-        h("h2", { class: "group-h", text: ui.lang + " 빈출 항목" }),
-        h("p", { class: "group-s", text: "많이 출제된 순서가 아니라 배우는 순서로 놓았습니다. 항목 안에서는 기초, 표준, 기출 수준 순입니다. " + all.length + "문제 중 " + countOk(all) + "문제 정답." })
-      ].concat(topics.map(function (t) { return topicBlock(t, false); }))));
-    } else {
-      var weeks = [];
-      TOPICS.forEach(function (t) { if (weeks.indexOf(t.week) === -1) weeks.push(t.week); });
-      weeks.sort(function (a, b) { return a - b; }).forEach(function (w) {
-        var ts = TOPICS.filter(function (t) { return t.week === w; });
-        nodes.push(h("section", { class: "group" }, [
-          h("h2", { class: "group-h", text: w + "주차" }),
-          h("p", { class: "group-s", text: weekDate(w) + " 시작" })
-        ].concat(ts.map(function (t) { return topicBlock(t, true); }))));
-      });
+        h("div", { class: "lang-h" }, [
+          h("div", {}, [h("p", { class: "ch-k", text: "Chapter " + (i + 1) }), h("h2", { class: "group-h", text: lang })]),
+          h("div", { class: "lang-p" }, [h("span", { text: done + "/" + ts.length + " 확인" }), bar(done, ts.length, lang + " 진도")])
+        ]),
+        h("ul", { class: "cards" }, ts.map(topicCard))
+      ]));
+    });
+    if (EXAMS.length) {
+      nodes.push(h("section", { class: "group" }, [
+        h("div", { class: "lang-h" }, [
+          h("div", {}, [h("p", { class: "ch-k", text: "Chapter " + (LANGS.length + 1) }), h("h2", { class: "group-h", text: "기출 유형" })])
+        ]),
+        h("ul", { class: "cards" }, EXAMS.map(function (x) {
+          var list = examProblems(x);
+          var ok = countOk(list);
+          return h("li", { class: "card" + (ok === list.length ? " card-done" : "") }, h("a", { class: "card-a", href: "#/exam/" + x }, [
+            h("span", { class: "lec-no", "aria-hidden": "true", text: x.slice(2, 4) + "." + x.slice(5) }),
+            h("b", { text: examLabel(x) }),
+            h("span", { class: "card-m", text: "기출 수준 " + list.length + "문제" }),
+            h("span", { class: "card-s" }, [h("span", { text: "문제 " + ok + "/" + list.length }), bar(ok, list.length, examLabel(x) + " 진도")])
+          ]));
+        }))
+      ]));
     }
-    show("", nodes);
+    show("", nodes, "home");
+    onCheck = renderHome;
+  }
+
+  function topicCard(t) {
+    var st = topicState(t);
+    var n = TOPICS.indexOf(t) + 1;
+    var total = st.lesson.total + st.problems;
+    return h("li", { class: "card" + (st.done ? " card-done" : "") }, [
+      h("a", { class: "card-a", href: "#/topic/" + t.id }, [
+        h("span", { class: "lec-no", "aria-hidden": "true", text: (n < 10 ? "0" : "") + n }),
+        h("b", { text: t.name }),
+        h("span", { class: "card-m", text: t.week + "주차 · " + weekDate(t.week) + " 시작" }),
+        h("span", { class: "card-s" }, [
+          h("span", { text: "수업 " + st.lesson.done + "/" + st.lesson.total + " · 문제 " + st.ok + "/" + st.problems }),
+          bar(st.lesson.done + st.ok, total, t.name + " 풀이 진도")
+        ])
+      ]),
+      checkBtn(t, true)
+    ]);
   }
 
   // ---------------------------------------------------------------- 문제 화면
@@ -367,7 +590,7 @@
       } else {
         paint(result, "ng", "오답입니다", [hint || "코드를 한 줄씩 다시 따라가 보세요."], [
           h("button", { type: "button", class: "btn", text: "정답과 해설 보기", onclick: showExplain }),
-          h("a", { class: "btn", href: "#/lesson/" + t.id, text: "이 항목 개념 수업" })
+          h("a", { class: "btn", href: "#/topic/" + t.id, text: "이 항목 개념 수업" })
         ]);
         extra.replaceChildren();
       }
@@ -427,7 +650,7 @@
         nextBtn
       ]);
     } else {
-      head = crumb("#/", "목록", t.lang + " · " + t.name + " " + pos + "/" + siblings.length);
+      head = crumb("#/topic/" + t.id + "/problems", t.name + " 문제", t.lang + " · " + pos + "/" + siblings.length);
       foot = h("nav", { class: "pager", "aria-label": "문제 이동" }, [
         prev ? h("a", { class: "btn", href: "#/p/" + prev.id, text: "이전 문제" })
              : h("span", { class: "btn", "aria-disabled": "true", text: "이전 문제" }),
@@ -441,14 +664,16 @@
       h("h1", { class: "p-title", text: p.title }),
       h("p", { class: "p-meta" }, [
         LEVEL[p.level] + " · " + KIND[p.kind] + " · " + t.week + "주차 · ",
-        h("a", { href: "#/lesson/" + t.id, text: t.name + " 개념 수업" })
+        p.exam ? h("a", { href: "#/exam/" + p.exam, text: examLabel(p.exam) + " 유형" }) : null,
+        p.exam ? " · " : null,
+        h("a", { href: "#/topic/" + t.id, text: t.name + " 개념 수업" })
       ]),
       h("div", { class: "p-grid" }, [
         h("div", {}, left),
         h("div", { class: "p-side" }, [form, result, extra])
       ]),
       foot
-    ]);
+    ], quiz ? "quiz" : t.id);
   }
 
   // ---------------------------------------------------------------- 개념 수업
@@ -469,38 +694,7 @@
     ok[i] = true;
     lessonState[topicId] = { ok: ok, date: new Date().toISOString().slice(0, 10) };
     save(LESSON_KEY, lessonState);
-  }
-
-  function renderLessons() {
-    var topics = TOPICS.filter(function (t) { return t.lang === ui.lang; });
-    var rows = topics.map(function (t) {
-      var lesson = lessonOf(t.id);
-      var st = "none", note = "개념 요약";
-      if (lesson) {
-        var pr = lessonProgress(lesson);
-        st = pr.done === pr.total ? "ok" : pr.done ? "part" : "none";
-        note = "확인 문제 " + pr.done + "/" + pr.total;
-      }
-      var label = st === "ok" ? "수업 완료" : st === "part" ? "수업 진행 중" : "아직 듣지 않음";
-      return h("li", {}, h("a", { class: "row", href: "#/lesson/" + t.id }, [
-        icon(st, "st st-" + (st === "part" ? "part" : st), label),
-        h("span", { class: "row-t", text: t.name }),
-        h("span", { class: "row-tags" }, [
-          h("span", { text: t.week + "주차" }),
-          h("span", { class: lesson ? "tag" : null, text: note })
-        ])
-      ]));
-    });
-    show("개념 수업", [
-      h("div", { class: "controls" }, [
-        h("h1", { class: "group-h", text: "개념 수업" }),
-        langSeg(renderLessons, function (l) {
-          return TOPICS.filter(function (t) { return t.lang === l; }).length;
-        })
-      ]),
-      h("p", { class: "group-s", text: "항목마다 개념을 하나씩 설명하고, 예제를 한 줄씩 따라간 뒤 확인 문제를 풉니다. 확인 문제를 모두 맞히면 그 항목의 수업이 완료로 표시됩니다." }),
-      h("ul", { class: "rows rows-top" }, rows)
-    ]);
+    refresh();
   }
 
   function walkBlock(walk) {
@@ -573,39 +767,96 @@
     ]));
   }
 
-  function renderLesson(topicId) {
+  // 항목(강의) 화면: 머리말, 탭(개념 수업 | 문제 풀기), 본문
+  function renderTopic(topicId, tab) {
     var t = topicOf(topicId);
     if (!t) {
       show("", [
         h("p", { class: "notice", text: "항목 " + topicId + "을(를) 찾을 수 없습니다." }),
-        h("a", { class: "btn", href: "#/lessons", text: "수업 목록으로" })
-      ]);
+        h("a", { class: "btn", href: "#/", text: "과정 소개로" })
+      ], "home");
       return;
     }
     var lesson = lessonOf(t.id);
     var list = problemsOf(t.id);
-    var progress = h("span", {});
-    var nodes = [
-      crumb("#/lessons", "수업 목록", t.lang + " · " + t.week + "주차"),
-      h("h1", { class: "p-title", text: t.name }),
-      h("p", { class: "p-meta" }, [progress])
-    ];
+    var index = TOPICS.indexOf(t);
+    var meta = h("p", { class: "t-meta" });
+    var count = h("span", { class: "n" });
+    var chkTop = h("div", { class: "t-check" });
+    var chkEnd = h("div", {});
 
     function paintProgress() {
-      if (!lesson) { progress.textContent = "문제 " + list.length + "개"; return; }
-      var pr = lessonProgress(lesson);
-      progress.textContent = "개념 " + pr.total + "개 · 확인 문제 " + pr.done + "/" + pr.total +
-        (pr.done === pr.total ? " · 수업 완료" : "");
+      var st = topicState(t);
+      meta.textContent = t.week + "주차 · " +
+        (lesson ? "개념 " + st.lesson.total + "개 · 확인 문제 " + st.lesson.done + "/" + st.lesson.total + " · " : "") +
+        "문제 " + st.ok + "/" + st.problems;
+      count.textContent = st.ok + "/" + st.problems;
+      chkTop.replaceChildren(checkBtn(t, false));
+      chkEnd.replaceChildren(checkBtn(t, false));
     }
     paintProgress();
 
+    var nodes = [
+      h("nav", { class: "path", "aria-label": "위치" }, [
+        h("a", { href: "#/", text: "과정 홈" }), icon("chev"),
+        h("span", { text: "Chapter " + (LANGS.indexOf(t.lang) + 1) + " · " + t.lang })
+      ]),
+      h("p", { class: "kicker", text: "Lesson " + (index + 1) + " / " + TOPICS.length }),
+      h("div", { class: "t-head" }, [
+        h("div", {}, [h("h1", { class: "t-title", text: t.name }), meta]),
+        chkTop
+      ]),
+      h("nav", { class: "tabs", "aria-label": "보기" }, [
+        h("a", { href: "#/topic/" + t.id, "aria-current": tab === "lesson" ? "page" : null, text: "개념 수업" }),
+        h("a", { href: "#/topic/" + t.id + "/problems", "aria-current": tab === "problems" ? "page" : null }, ["문제 풀기", count])
+      ])
+    ];
+
+    if (tab === "problems") {
+      nodes.push(list.length
+        ? h("ul", { class: "rows rows-top" }, list.map(problemRow))
+        : h("p", { class: "empty", text: "이 항목의 문제는 해당 주차가 시작되기 전에 추가됩니다." }));
+      if (list.length) {
+        nodes.push(h("div", { class: "resume lesson-next" }, [
+          h("div", {}, [
+            h("p", { class: "resume-t", text: "이 항목 퀴즈" }),
+            h("p", { class: "resume-s", text: "이 항목의 문제를 순서대로 풀고 점수를 봅니다." })
+          ]),
+          h("a", { class: "btn btn-primary", href: "#/quiz/start/" + t.id, text: "퀴즈 시작" })
+        ]));
+      }
+    } else {
+      nodes = nodes.concat(lessonNodes(t, lesson, list, paintProgress));
+    }
+
+    nodes.push(h("div", { class: "resume lesson-next" }, [
+      h("div", {}, [
+        h("p", { class: "resume-t", text: "이 항목을 확인했나요?" }),
+        h("p", { class: "resume-s", text: "수업과 문제를 다 봤으면 직접 체크하세요. 목차와 전체 진도에 반영되고, 다시 누르면 취소됩니다." })
+      ]),
+      chkEnd
+    ]));
+    var prev = TOPICS[index - 1];
+    var next = TOPICS[index + 1];
+    nodes.push(h("nav", { class: "pager", "aria-label": "항목 이동" }, [
+      prev ? h("a", { class: "btn", href: "#/topic/" + prev.id, text: "이전: " + prev.name })
+           : h("span", { class: "btn", "aria-disabled": "true", text: "이전 항목" }),
+      next ? h("a", { class: "btn", href: "#/topic/" + next.id, text: "다음: " + next.name })
+           : h("span", { class: "btn", "aria-disabled": "true", text: "다음 항목" })
+    ]));
+    show(t.name + (tab === "problems" ? " 문제" : " 수업"), nodes, t.id);
+    onCheck = paintProgress;
+  }
+
+  function lessonNodes(t, lesson, list, paintProgress) {
+    var nodes = [];
     if (lesson) {
       nodes.push(h("section", { class: "lesson-exam" }, [
         h("h2", { text: "시험에는 이렇게 나옵니다" }),
         rich("p", {}, lesson.exam)
       ]));
       lesson.parts.forEach(function (part, i) {
-        var body = [h("h2", { text: (i + 1) + ". " + part.title })];
+        var body = [h("h2", {}, [h("span", { class: "part-no", "aria-hidden": "true", text: String(i + 1) }), part.title])];
         part.text.forEach(function (para) { body.push(rich("p", {}, para)); });
         (part.tables || []).forEach(function (tb) { body.push(tableBlock(tb)); });
         if (part.code) {
@@ -635,9 +886,54 @@
         h("p", { class: "resume-t", text: "이 항목 문제 풀기" }),
         h("p", { class: "resume-s", text: list.length + "문제 중 " + countOk(list) + "문제 정답" })
       ]),
-      list.length ? h("a", { class: "btn btn-primary", href: "#/quiz/start/" + t.id, text: "퀴즈 시작" }) : null
+      list.length ? h("a", { class: "btn btn-primary", href: "#/topic/" + t.id + "/problems", text: "문제 풀기" }) : null
     ]));
-    show(t.name + " 수업", nodes);
+    return nodes;
+  }
+
+  // ---------------------------------------------------------------- 기출 유형
+  // 복원된 기출의 개념·난이도·함정을 따라 새로 쓴 문제를 회차별로 모아 보여 준다.
+  function renderExam(round) {
+    if (EXAMS.indexOf(round) === -1) {
+      show("", [
+        h("p", { class: "notice", text: "회차 " + round + "을(를) 찾을 수 없습니다." }),
+        h("a", { class: "btn", href: "#/", text: "과정 소개로" })
+      ], "home");
+      return;
+    }
+    var list = examProblems(round);
+    var nodes = [
+      h("nav", { class: "path", "aria-label": "위치" }, [
+        h("a", { href: "#/", text: "과정 홈" }), icon("chev"),
+        h("span", { text: "Chapter " + (LANGS.length + 1) + " · 기출 유형" })
+      ]),
+      h("p", { class: "kicker", text: "Exam " + (EXAMS.length - EXAMS.indexOf(round)) + " / " + EXAMS.length }),
+      h("h1", { class: "t-title", text: examLabel(round) + " 기출 유형" }),
+      h("p", { class: "t-meta", text: "문제 " + countOk(list) + "/" + list.length + " 정답 · 모두 기출 수준" }),
+      h("p", { class: "notice", text: "실제 시험 문제가 아닙니다. 수험생이 복원한 이 회차 문제의 개념, 난이도, 함정을 따라 코드를 새로 쓴 문제입니다." })
+    ];
+    LANGS.forEach(function (lang) {
+      var ps = list.filter(function (p) { return p.lang === lang; });
+      if (!ps.length) return;
+      nodes.push(h("section", { class: "topic" }, [
+        h("div", { class: "topic-h" }, [
+          h("h2", { class: "topic-n", text: lang }),
+          h("span", { class: "topic-p", text: countOk(ps) + "/" + ps.length + " 정답" })
+        ]),
+        h("ul", { class: "rows" }, ps.map(problemRow))
+      ]));
+    });
+    nodes.push(h("div", { class: "resume lesson-next" }, [
+      h("div", {}, [
+        h("p", { class: "resume-t", text: "이 회차 퀴즈" }),
+        h("p", { class: "resume-s", text: list.length + "문제를 순서대로 풀고 점수를 봅니다." })
+      ]),
+      h("button", {
+        type: "button", class: "btn btn-primary", text: "퀴즈 시작",
+        onclick: function () { startQuiz(list, examLabel(round) + " 유형"); }
+      })
+    ]));
+    show(examLabel(round) + " 기출 유형", nodes, "exam:" + round);
   }
 
   // ---------------------------------------------------------------- 퀴즈
@@ -667,7 +963,7 @@
 
   function pickProblems(scope, level, target) {
     return PROBLEMS.filter(function (p) {
-      if (scope !== "all" && p.lang !== scope && p.topic !== scope) return false;
+      if (scope !== "all" && p.lang !== scope && p.topic !== scope && "exam:" + p.exam !== scope) return false;
       if (level !== "all" && String(p.level) !== level) return false;
       var st = statusOf(p.id);
       if (target === "todo") return st !== "ok";
@@ -698,6 +994,11 @@
         return { value: t.id, label: t.name };
       }) };
     }));
+    if (EXAMS.length) {
+      scopeOptions.push({ group: "기출 유형", items: EXAMS.map(function (x) {
+        return { value: "exam:" + x, label: examLabel(x) };
+      }) });
+    }
     var scope = field("범위", "quiz-scope", scopeOptions, "all");
     var level = field("난이도", "quiz-level", [
       { value: "all", label: "전체" }, { value: "1", label: "기초" },
@@ -815,7 +1116,7 @@
         h("div", { class: "topic-h" }, h("h2", { class: "topic-n", text: "다시 볼 수업" })),
         h("ul", { class: "rows" }, weak.map(function (id) {
           var t = topicOf(id);
-          return h("li", {}, h("a", { class: "row", href: "#/lesson/" + t.id }, [
+          return h("li", {}, h("a", { class: "row", href: "#/topic/" + t.id }, [
             icon("ng", "st st-ng"),
             h("span", { class: "row-t", text: t.name }),
             h("span", { class: "row-tags", text: t.lang + " · " + t.week + "주차" })
@@ -831,26 +1132,24 @@
   }
 
   // ---------------------------------------------------------------- 주소
-  function setNav(name) {
-    [].forEach.call(document.querySelectorAll(".top-nav a"), function (a) {
-      if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
-    });
-  }
-
   function route() {
     var hash = location.hash;
     var m;
-    var nav = "home";
+    routeHere = hash.indexOf("#/quiz") === 0 ? "quiz" : "home";
+    setDrawer(false);
+    // 예전 주소는 새 주소로 넘긴다.
+    if (hash === "#/lessons") { location.replace("#/"); return; }
+    if ((m = hash.match(/^#\/lesson\/([\w-]+)$/))) { location.replace("#/topic/" + m[1]); return; }
+
     if ((m = hash.match(/^#\/p\/([\w-]+)$/))) renderProblem(m[1]);
-    else if (hash === "#/lessons") { nav = "lessons"; renderLessons(); }
-    else if ((m = hash.match(/^#\/lesson\/([\w-]+)$/))) { nav = "lessons"; renderLesson(m[1]); }
-    else if (hash === "#/quiz") { nav = "quiz"; renderQuizSetup(); }
+    else if ((m = hash.match(/^#\/topic\/([\w-]+)$/))) renderTopic(m[1], "lesson");
+    else if ((m = hash.match(/^#\/topic\/([\w-]+)\/problems$/))) renderTopic(m[1], "problems");
+    else if ((m = hash.match(/^#\/exam\/([\w-]+)$/))) renderExam(m[1]);
+    else if (hash === "#/quiz") renderQuizSetup();
     else if ((m = hash.match(/^#\/quiz\/start\/([\w-]+)$/))) { startTopicQuiz(m[1]); return; }
-    else if (hash === "#/quiz/run") { nav = "quiz"; renderQuizRun(); }
-    else if (hash === "#/quiz/result") { nav = "quiz"; renderQuizResult(); }
+    else if (hash === "#/quiz/run") renderQuizRun();
+    else if (hash === "#/quiz/result") renderQuizResult();
     else renderHome();
-    setNav(nav);
     window.scrollTo(0, 0);
   }
 

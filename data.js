@@ -742,6 +742,65 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "C25",
+  "topic": "c-misc",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "두 갈래로 갈라지는 재귀",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nint g(int n) {\n    if (n <= 1)\n        return n;\n    return g(n - 2) + g(n - 3);\n}\n\nint main() {\n    printf(\"%d\", g(6));\n    return 0;\n}",
+  "answer": [
+   "1"
+  ],
+  "concept": "재귀 함수는 자기 자신을 다시 부르는 함수다. 더 부르지 않고 값을 돌려주는 조건을 종료 조건이라고 한다. 이 함수는 한 번에 자기를 두 번 부르므로 호출이 나무 모양으로 갈라진다. 종료 조건은 정해진 수가 아니라 받은 n을 그대로 돌려주므로, n이 0이면 0, -1이면 -1을 돌려준다.",
+  "steps": [
+   {
+    "line": 10,
+    "state": "g(6) = g(4) + g(3)",
+    "explain": "6은 1보다 크므로 두 갈래로 갈라진다."
+   },
+   {
+    "line": 6,
+    "state": "g(4) = g(2) + g(1), g(3) = g(1) + g(0)",
+    "explain": "각 갈래를 다시 편다."
+   },
+   {
+    "line": 6,
+    "state": "g(2) = g(0) + g(-1)",
+    "explain": "2에서 3을 빼면 -1이다. 인자가 음수까지 내려간다."
+   },
+   {
+    "line": 5,
+    "state": "g(1)=1, g(0)=0, g(-1)=-1",
+    "explain": "모두 1 이하이므로 받은 값을 그대로 돌려준다."
+   },
+   {
+    "line": 6,
+    "state": "g(2) = 0 + (-1) = -1",
+    "explain": "아래에서부터 값을 채운다."
+   },
+   {
+    "line": 6,
+    "state": "g(4) = -1 + 1 = 0, g(3) = 1 + 0 = 1",
+    "explain": "g(2)와 g(1), g(1)과 g(0)을 더한다."
+   },
+   {
+    "line": 10,
+    "state": "g(6) = 0 + 1 → 출력: 1",
+    "explain": "두 갈래의 값을 더해 출력한다."
+   }
+  ],
+  "trap": "g(-1)은 0이 아니라 -1을 돌려준다. 종료 조건이 return 0 이 아니라 return n 이기 때문이다. 음수를 0으로 보면 g(2)가 0이 되어 답을 2로 틀린다. 호출을 나무 모양으로 모두 적어 빠뜨린 갈래가 없는지 확인한다.",
+  "order": 22,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-2",
+  "verified": "auto"
+ },
+ {
   "id": "C12",
   "topic": "c-struct",
   "lang": "C",
@@ -792,6 +851,134 @@ window.PROBLEMS = [
   "setup": null,
   "set": null,
   "dbms": null,
+  "verified": "auto"
+ },
+ {
+  "id": "C22",
+  "topic": "c-struct",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "구조체 안의 함수 포인터와 16진수 출력",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nstruct Tool {\n    int *(*move)(int *);\n    int base;\n};\n\nint *next(int *p) {\n    return p + 1;\n}\n\nint main() {\n    int v[4] = {12, 26, 171, 64};\n    struct Tool t = {next, 1};\n    int *q = t.move(v + t.base);\n    printf(\"%x %x\", *q, *(q + 1) + t.base);\n    return 0;\n}",
+  "answer": [
+   "ab 41"
+  ],
+  "concept": "구조체는 여러 값을 하나로 묶은 자료형이고, 묶인 값 하나하나를 멤버라고 한다. 함수 포인터는 함수의 위치를 담는 변수로, 이름 뒤에 괄호를 붙이면 그 함수가 호출된다. int *(*move)(int *) 는 'int 포인터를 받아 int 포인터를 돌려주는 함수'를 가리키는 멤버다. 포인터에 1을 더하면 다음 칸을 가리킨다. %x 는 정수를 16진수로 출력하는 서식이다. 16진수는 한 자리에 0~15를 쓰는 방법으로, 10~15는 a~f로 적는다.",
+  "steps": [
+   {
+    "line": 13,
+    "state": "v = {12, 26, 171, 64}",
+    "explain": "네 칸짜리 배열이다."
+   },
+   {
+    "line": 14,
+    "state": "t.move → next, t.base = 1",
+    "explain": "멤버 move에 함수 next의 위치를 넣는다."
+   },
+   {
+    "line": 15,
+    "state": "v + t.base → v[1]",
+    "explain": "v + 1 은 두 번째 칸의 위치다. 이것을 t.move 에 넘긴다."
+   },
+   {
+    "line": 9,
+    "state": "반환값: v[1]의 다음 칸 → v[2]",
+    "explain": "t.move 는 next 이므로 next가 실행되어 한 칸 뒤의 위치를 돌려준다."
+   },
+   {
+    "line": 15,
+    "state": "q → v[2], *q = 171",
+    "explain": "q는 세 번째 칸을 가리킨다."
+   },
+   {
+    "line": 16,
+    "state": "*(q + 1) + t.base = 64 + 1 = 65",
+    "explain": "q + 1 은 v[3]이다. 그 값 64에 1을 더한다."
+   },
+   {
+    "line": 16,
+    "state": "171 = 16×10 + 11 → ab, 65 = 16×4 + 1 → 41",
+    "explain": "16으로 나눈 몫과 나머지를 적는다. 10은 a, 11은 b다."
+   },
+   {
+    "line": 16,
+    "state": "출력: ab 41",
+    "explain": "%x 는 0x를 붙이지 않고 소문자로 출력한다."
+   }
+  ],
+  "trap": "10진수 그대로 171 65 라고 쓰면 틀린다. %x 는 16진수로 출력한다. 앞에 0x도 붙지 않으므로 0xab 가 아니라 ab 다. 또 한 칸은 v + t.base 에서, 또 한 칸은 next 안에서 움직이므로 q는 v[1]이 아니라 v[2]를 가리킨다.",
+  "order": 11,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-1",
+  "verified": "auto"
+ },
+ {
+  "id": "C26",
+  "topic": "c-struct",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "구조체 배열과 포인터 복사",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nstruct Item {\n    int qty;\n    int (*calc)(int);\n};\n\nint twice(int x) { return x * 2; }\nint plus3(int x) { return x + 3; }\n\nint main() {\n    struct Item box[3] = {{4, twice}, {7, plus3}, {5, twice}};\n    struct Item *p = box;\n    struct Item *q;\n    p++;\n    p++;\n    q = p;\n    p--;\n    p->qty = p->calc(p->qty);\n    q->qty = q->calc(p->qty);\n    printf(\"%d %d %d\\n\", box[0].qty, box[1].qty, box[2].qty);\n    printf(\"%d\", q->calc(q->qty) - p->qty);\n    return 0;\n}",
+  "answer": [
+   "4 10 20\n30"
+  ],
+  "concept": "구조체는 여러 값을 하나로 묶은 자료형이다. 여기서는 숫자 qty와 함수 포인터 calc를 묶었다. 함수 포인터는 함수의 위치를 담는 변수로, p->calc(값) 처럼 쓰면 담겨 있는 함수가 불린다. 포인터에 ++ 를 하면 배열의 다음 칸을, -- 를 하면 앞 칸을 가리킨다. q = p 는 p가 그때 가리키던 위치를 q에 복사할 뿐이라, 그 뒤에 p를 옮겨도 q는 움직이지 않는다.",
+  "steps": [
+   {
+    "line": 13,
+    "state": "p → box[0]",
+    "explain": "배열 이름은 첫 칸의 위치다."
+   },
+   {
+    "line": 16,
+    "state": "p → box[2]",
+    "explain": "++ 를 두 번 해서 두 칸 뒤로 갔다."
+   },
+   {
+    "line": 17,
+    "state": "p → box[2], q → box[2]",
+    "explain": "p가 지금 가리키는 위치를 q에 복사한다."
+   },
+   {
+    "line": 18,
+    "state": "p → box[1], q → box[2]",
+    "explain": "p만 한 칸 앞으로 돌아간다. q는 그대로다."
+   },
+   {
+    "line": 19,
+    "state": "box[1].qty = plus3(7) = 10",
+    "explain": "box[1]에 담긴 함수는 plus3이다."
+   },
+   {
+    "line": 20,
+    "state": "box[2].qty = twice(10) = 20",
+    "explain": "함수는 q쪽(box[2])의 twice, 넣는 값은 p쪽(box[1])의 qty인 10이다. box[2]에 있던 5는 쓰이지 않는다."
+   },
+   {
+    "line": 21,
+    "state": "출력: 4 10 20",
+    "explain": "box[0]은 한 번도 바뀌지 않았다."
+   },
+   {
+    "line": 22,
+    "state": "twice(20) - 10 = 30 / 출력: 4 10 20 / 30",
+    "explain": "q->calc(q->qty)는 40이고 p->qty는 10이다. 계산만 하고 저장하지 않으므로 box[2].qty는 20 그대로다."
+   }
+  ],
+  "trap": "q = p 뒤에 p-- 를 해도 q는 따라 움직이지 않는다. q도 box[1]을 가리킨다고 보면 20행에서 box[1]을 다시 고치게 되어 답이 달라진다. 또 20행에서 부르는 함수는 q쪽 것이고 넣는 값은 p쪽 것이다.",
+  "order": 30,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-3",
   "verified": "auto"
  },
  {
@@ -1055,6 +1242,178 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "C21",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "배열 표기와 포인터 표기로 구한 평균",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\ndouble avg_arr(int a[], int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++)\n        s += a[i];\n    return (double)s / n;\n}\n\ndouble avg_ptr(int *p, int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++)\n        s += *(p + i);\n    return (double)s / n;\n}\n\nint main() {\n    int d[4] = {7, 2, 9, 5};\n    double r = avg_arr(d, 4) + avg_ptr(d, 4);\n    printf(\"%.2f\", r);\n    return 0;\n}",
+  "answer": [
+   "11.50"
+  ],
+  "concept": "포인터는 값이 있는 위치를 담는 변수다. 배열을 함수에 넘기면 첫 칸의 위치가 넘어간다. 그래서 매개변수를 int a[] 로 쓰든 int *p 로 쓰든 같은 배열을 본다. a[i] 와 *(p + i) 는 둘 다 'i번째 칸의 값'이다. (double)s 는 정수 s를 실수로 바꿔 나눗셈에서 소수점 아래가 버려지지 않게 한다. %.2f 는 실수를 소수 둘째 자리까지 출력하는 서식이다.",
+  "steps": [
+   {
+    "line": 18,
+    "state": "d = {7, 2, 9, 5}",
+    "explain": "네 칸짜리 배열을 만든다."
+   },
+   {
+    "line": 6,
+    "state": "avg_arr: s = 7 + 2 + 9 + 5 = 23",
+    "explain": "a[i] 로 네 칸을 차례로 더한다."
+   },
+   {
+    "line": 7,
+    "state": "avg_arr 반환값: 23.0 / 4 = 5.75",
+    "explain": "s를 실수로 바꾼 뒤 나누므로 소수점 아래가 남는다."
+   },
+   {
+    "line": 13,
+    "state": "avg_ptr: s = 23",
+    "explain": "*(p + i) 는 p에서 i칸 뒤의 값이다. a[i] 와 같은 값을 더한다."
+   },
+   {
+    "line": 14,
+    "state": "avg_ptr 반환값: 5.75",
+    "explain": "같은 배열, 같은 계산이므로 결과도 같다."
+   },
+   {
+    "line": 19,
+    "state": "r = 5.75 + 5.75 = 11.5",
+    "explain": "두 평균을 더한다."
+   },
+   {
+    "line": 20,
+    "state": "출력: 11.50",
+    "explain": "%.2f 이므로 소수 둘째 자리까지 채워 쓴다."
+   }
+  ],
+  "trap": "두 함수는 쓰는 방법만 다르고 같은 평균 5.75를 돌려준다. 그래서 답은 5.75가 아니라 두 배인 11.5다. 또 %.2f 는 둘째 자리까지 꼭 쓰므로 11.5가 아니라 11.50으로 적어야 한다.",
+  "order": 10,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-1",
+  "verified": "auto"
+ },
+ {
+  "id": "C24",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "값 전달과 주소 전달",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nvoid addTen(int v) {\n    v = v + 10;\n}\n\nvoid doubleIt(int *p) {\n    *p = *p * 2;\n}\n\nvoid shift(int *arr, int n) {\n    *(arr + n) = *arr + *(arr + n);\n}\n\nint main() {\n    int x = 7, y = 7;\n    int d[4] = {3, 5, 8, 2};\n    addTen(x);\n    doubleIt(&y);\n    shift(d, 2);\n    shift(d + 1, 2);\n    printf(\"1: %d\\n\", x);\n    printf(\"2: %d\\n\", y);\n    printf(\"3: %d\\n\", *(d + 2));\n    printf(\"4: %d\\n\", d[3] + *d);\n    return 0;\n}",
+  "answer": [
+   "1: 7\n2: 14\n3: 11\n4: 10"
+  ],
+  "concept": "함수에 변수의 값을 넘기면(값 전달) 함수는 복사본을 받는다. 복사본을 바꿔도 원래 변수는 그대로다. 변수의 주소를 넘기면(주소 전달) 함수가 *p 로 원래 변수를 직접 바꾼다. 포인터는 주소를 담는 변수이고, *p 는 그 주소에 있는 값이다. 배열 이름을 넘기면 첫 칸의 주소가 넘어간다. *(arr + n) 은 arr이 가리키는 칸에서 n칸 뒤의 값이다.",
+  "steps": [
+   {
+    "line": 18,
+    "state": "x=7 (함수 안의 v만 17)",
+    "explain": "v는 x의 복사본이다. v가 17이 되어도 함수가 끝나면 사라지고 x는 7이다."
+   },
+   {
+    "line": 19,
+    "state": "y=14",
+    "explain": "y의 주소를 넘겼다. *p 는 y 자체이므로 y가 두 배가 된다."
+   },
+   {
+    "line": 20,
+    "state": "arr → d[0], d = {3, 5, 11, 2}",
+    "explain": "*arr 은 d[0]=3, *(arr + 2) 는 d[2]=8 이다. d[2]에 3 + 8 = 11을 넣는다."
+   },
+   {
+    "line": 21,
+    "state": "arr → d[1], d = {3, 5, 11, 7}",
+    "explain": "d + 1 은 d[1]의 주소다. *arr 은 d[1]=5, *(arr + 2) 는 d[3]=2 이다. d[3]에 5 + 2 = 7을 넣는다."
+   },
+   {
+    "line": 24,
+    "state": "*(d + 2) = d[2] = 11",
+    "explain": "d에서 2칸 뒤의 값이다."
+   },
+   {
+    "line": 25,
+    "state": "출력: 1: 7 / 2: 14 / 3: 11 / 4: 10",
+    "explain": "d[3] + *d 는 7 + 3 = 10 이다. 네 줄이 출력된다."
+   }
+  ],
+  "trap": "addTen은 값을 받았으므로 x를 바꾸지 못한다. 1번을 17로 쓰면 틀린다. 함수 이름이나 하는 일이 아니라 매개변수에 * 가 있는지, 호출할 때 & 를 붙였는지를 본다. 두 번째 shift는 d + 1 에서 시작하므로 2칸 뒤가 d[2]가 아니라 d[3]이다.",
+  "order": 21,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-2",
+  "verified": "auto"
+ },
+ {
+  "id": "C28",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "이중 포인터와 누적",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nstruct Acc {\n    int sum;\n    int times;\n};\n\nint put(struct Acc **pp, int n) {\n    (*pp)->sum += n;\n    (*pp)->times++;\n    return (*pp)->sum * (*pp)->times;\n}\n\nint main() {\n    struct Acc box = {10, 0};\n    struct Acc *p = &box;\n    struct Acc **pp = &p;\n    int (*fp)(struct Acc **, int) = put;\n    int r;\n    r = fp(pp, 5);\n    r = fp(pp, 7);\n    printf(\"%d %d\", r, box.sum);\n    return 0;\n}",
+  "answer": [
+   "44 22"
+  ],
+  "concept": "포인터는 변수의 위치를 담는 변수다. 이중 포인터는 '포인터 변수의 위치'를 담는 변수다. pp가 p를 가리키고 p가 box를 가리키면 *pp 는 p이고, (*pp)->sum 은 box.sum 이다. 함수 포인터는 함수의 위치를 담는 변수로, fp(…) 라고 쓰면 담겨 있는 함수 put이 불린다. 위치를 넘겨받은 함수가 값을 고치면 원본 box가 바뀐다.",
+  "steps": [
+   {
+    "line": 17,
+    "state": "pp → p → box{sum=10, times=0}",
+    "explain": "두 번 따라가면 box에 닿는다."
+   },
+   {
+    "line": 18,
+    "state": "fp → put",
+    "explain": "fp를 부르면 put이 실행된다."
+   },
+   {
+    "line": 20,
+    "state": "box{sum=15, times=1}, r=15",
+    "explain": "10+5=15, 15*1=15. 원본 box가 바뀌었다."
+   },
+   {
+    "line": 9,
+    "state": "두 번째 호출: sum = 15 + 7 = 22",
+    "explain": "처음 값 10이 아니라 바뀐 15에 더한다."
+   },
+   {
+    "line": 11,
+    "state": "times=2, 돌려주는 값 22 * 2 = 44",
+    "explain": "times도 원본에 쌓여 2가 된다."
+   },
+   {
+    "line": 21,
+    "state": "r=44",
+    "explain": "앞에서 넣은 15는 덮어써진다."
+   },
+   {
+    "line": 22,
+    "state": "출력: 44 22",
+    "explain": "r과 box.sum을 출력한다."
+   }
+  ],
+  "trap": "함수를 두 번 불렀고, 두 번 모두 같은 box를 고친다. 두 번째 호출을 10+7=17 에서 시작하면 틀린다. r에는 마지막(두 번째) 호출의 결과만 남는다.",
+  "order": 32,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-3",
+  "verified": "auto"
+ },
+ {
   "id": "C16",
   "topic": "c-ds",
   "lang": "C",
@@ -1219,6 +1578,134 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "C23",
+  "topic": "c-ds",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "후위 순회에서 네 번째로 센 노드",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nstruct Node {\n    int key;\n    struct Node *left, *right;\n};\n\nint seq = 0, found = 0;\n\nvoid walk(struct Node *t) {\n    if (t == NULL)\n        return;\n    walk(t->left);\n    walk(t->right);\n    if (++seq == 4)\n        found = t->key;\n}\n\nint main() {\n    struct Node n1 = {12, NULL, NULL}, n2 = {35, NULL, NULL}, n3 = {27, NULL, NULL};\n    struct Node n4 = {18, &n1, &n2}, n5 = {41, NULL, &n3};\n    struct Node root = {50, &n4, &n5};\n    walk(&root);\n    printf(\"%d %d\", found, seq);\n    return 0;\n}",
+  "answer": [
+   "27 6"
+  ],
+  "concept": "구조체 안에 자기와 같은 구조체를 가리키는 포인터를 두면(자기 참조 구조체) 노드를 이어 트리를 만들 수 있다. 이 함수는 왼쪽 자식과 오른쪽 자식을 모두 돈 다음에야 자기 자신을 센다. 이런 순서를 후위 순회라고 한다. 함수 밖에서 선언한 seq는 모든 호출이 함께 쓰는 전역 변수다. ++seq 는 먼저 1을 늘리고, 늘어난 값으로 비교한다.",
+  "steps": [
+   {
+    "line": 22,
+    "state": "root(50): 왼쪽 n4(18), 오른쪽 n5(41) / n4: 왼쪽 n1(12), 오른쪽 n2(35) / n5: 오른쪽 n3(27)",
+    "explain": "트리 모양을 먼저 그린다. n5의 왼쪽은 NULL이다."
+   },
+   {
+    "line": 13,
+    "state": "walk(root) → walk(n4) → walk(n1)",
+    "explain": "자기를 세기 전에 왼쪽으로 끝까지 내려간다."
+   },
+   {
+    "line": 15,
+    "state": "n1(12): seq=1",
+    "explain": "n1의 두 자식은 NULL이라 바로 돌아오고, n1을 센다. 1은 4가 아니다."
+   },
+   {
+    "line": 15,
+    "state": "n2(35): seq=2",
+    "explain": "n4로 돌아와 오른쪽 n2로 간다. n4는 아직 세지 않는다."
+   },
+   {
+    "line": 15,
+    "state": "n4(18): seq=3",
+    "explain": "두 자식이 모두 끝났으니 이제 n4를 센다."
+   },
+   {
+    "line": 14,
+    "state": "walk(root)의 오른쪽 → walk(n5) → walk(n3)",
+    "explain": "root도 아직 세지 않고 오른쪽 n5로 간다. n5의 왼쪽은 NULL이라 n3으로 간다."
+   },
+   {
+    "line": 16,
+    "state": "n3(27): seq=4, found=27",
+    "explain": "seq를 먼저 늘려 4가 되었고, 4와 같으므로 이 노드의 값을 저장한다."
+   },
+   {
+    "line": 15,
+    "state": "n5(41): seq=5, root(50): seq=6",
+    "explain": "n5를 세고, 마지막으로 root를 센다."
+   },
+   {
+    "line": 24,
+    "state": "출력: 27 6",
+    "explain": "네 번째로 센 노드의 값과 전체 노드 수를 출력한다."
+   }
+  ],
+  "trap": "세는 순서는 12, 35, 18, 27, 41, 50 이다. 세는 줄이 두 자식 호출보다 뒤에 있어서, 맨 위의 root가 가장 마지막에 세어진다. 위에서부터 50, 18, 12, 35 로 세면 35라고 틀린다. ++seq 는 늘린 뒤에 비교하므로 seq가 3일 때 들어온 노드가 네 번째다.",
+  "order": 20,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-2",
+  "verified": "auto"
+ },
+ {
+  "id": "C27",
+  "topic": "c-ds",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "트리 전위 순회의 세 번째 노드",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nstruct Node {\n    char name;\n    struct Node *left, *right;\n};\n\nint seq = 0;\n\nvoid walk(struct Node *t) {\n    if (t == NULL)\n        return;\n    seq++;\n    if (seq == 3)\n        printf(\"%c\", t->name);\n    walk(t->left);\n    walk(t->right);\n}\n\nint main() {\n    struct Node g = {'G', NULL, NULL}, k = {'K', NULL, NULL};\n    struct Node m = {'M', NULL, &g}, r = {'R', &k, NULL};\n    struct Node t = {'T', &m, &r};\n    walk(&t);\n    return 0;\n}",
+  "answer": [
+   "G"
+  ],
+  "concept": "트리는 한 노드에서 자식 노드로 가지를 뻗는 자료구조이고, 노드는 값과 자식의 위치를 묶은 한 덩어리다. 이 함수는 자기 자신을 먼저 세고, 그 다음 왼쪽 자식, 마지막에 오른쪽 자식으로 간다. 이런 순서를 전위 순회라고 한다. 자기 안에서 자기를 다시 부르는 함수를 재귀 함수라 한다. 함수 밖에서 선언한 seq는 모든 호출이 함께 쓴다.",
+  "steps": [
+   {
+    "line": 23,
+    "state": "T: 왼쪽 M, 오른쪽 R / M: 오른쪽 G / R: 왼쪽 K",
+    "explain": "트리 모양을 먼저 그린다. M은 왼쪽 자식이 없고, R은 오른쪽 자식이 없다."
+   },
+   {
+    "line": 13,
+    "state": "T: seq=1",
+    "explain": "walk(T). 내려가기 전에 자기부터 센다."
+   },
+   {
+    "line": 13,
+    "state": "M: seq=2",
+    "explain": "T의 왼쪽인 M으로 간다."
+   },
+   {
+    "line": 12,
+    "state": "M의 왼쪽은 NULL: seq=2 그대로",
+    "explain": "NULL이면 세기 전에 돌아온다."
+   },
+   {
+    "line": 15,
+    "state": "G: seq=3, G 출력",
+    "explain": "M의 오른쪽인 G가 세 번째다."
+   },
+   {
+    "line": 17,
+    "state": "R: seq=4, K: seq=5",
+    "explain": "T의 왼쪽이 모두 끝난 뒤에야 오른쪽 R로 가고, 이어서 R의 왼쪽 K로 간다."
+   },
+   {
+    "line": 24,
+    "state": "출력: G",
+    "explain": "seq가 3일 때만 출력하므로 한 글자만 나온다."
+   }
+  ],
+  "trap": "방문 순서는 T, M, G, R, K 다. 위에서부터 층별로 T, M, R 로 세면 R이 되어 틀린다. seq++ 가 두 재귀 호출보다 앞에 있으니 자기를 먼저 센다. M의 왼쪽처럼 NULL인 자리는 12행에서 바로 돌아가므로 세지 않는다.",
+  "order": 31,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-3",
+  "verified": "auto"
+ },
+ {
   "id": "J1",
   "topic": "java-basic",
   "lang": "Java",
@@ -1259,6 +1746,65 @@ window.PROBLEMS = [
   "setup": null,
   "set": null,
   "dbms": null,
+  "verified": "auto"
+ },
+ {
+  "id": "J14",
+  "topic": "java-basic",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "덧셈과 문자열 연결의 순서",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 3, b = 4;\n        String s = \"R\";\n        System.out.println(a + b + s + a + b);\n        System.out.println(s + (a + b) + a * b);\n        s += a + b;\n        System.out.println(s + 1);\n    }\n}",
+  "answer": [
+   "7R34\nR712\nR71"
+  ],
+  "concept": "+ 는 양쪽이 모두 숫자면 덧셈이고, 한쪽이라도 문자열이면 두 값을 이어 붙인다. 이것을 문자열 연결이라고 한다. + 가 여러 개 있으면 왼쪽부터 하나씩 계산한다. 괄호와 곱셈은 + 보다 먼저 계산한다. s += x 는 오른쪽 x를 먼저 계산한 다음 s 뒤에 붙인다.",
+  "steps": [
+   {
+    "line": 5,
+    "state": "a + b = 7",
+    "explain": "맨 왼쪽은 숫자끼리라 덧셈이다."
+   },
+   {
+    "line": 5,
+    "state": "7 + \"R\" = \"7R\" → \"7R3\" → \"7R34\"",
+    "explain": "문자열이 한 번 나온 뒤로는 계속 이어 붙인다. 3과 4는 더해지지 않는다."
+   },
+   {
+    "line": 6,
+    "state": "(a + b) = 7, a * b = 12",
+    "explain": "괄호와 곱셈을 먼저 계산한다."
+   },
+   {
+    "line": 6,
+    "state": "\"R\" + 7 = \"R7\" → \"R7\" + 12 = \"R712\"",
+    "explain": "왼쪽이 문자열이므로 이어 붙인다."
+   },
+   {
+    "line": 7,
+    "state": "s = \"R\" + 7 = \"R7\"",
+    "explain": "오른쪽 a + b 를 먼저 7로 계산한 뒤 s에 붙인다."
+   },
+   {
+    "line": 8,
+    "state": "\"R7\" + 1 = \"R71\"",
+    "explain": "문자열과 숫자이므로 이어 붙인다. 8이 되지 않는다."
+   },
+   {
+    "line": 8,
+    "state": "출력: 7R34 / R712 / R71",
+    "explain": "세 줄이 출력된다."
+   }
+  ],
+  "trap": "5행을 34R34 로 쓰면 틀린다. 문자열보다 앞에 있는 3과 4는 숫자끼리라 먼저 더해져 7이 된다. 반대로 문자열 뒤의 3과 4는 더해지지 않고 차례로 붙는다.",
+  "order": 13,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-1",
   "verified": "auto"
  },
  {
@@ -1613,6 +2159,70 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "J18",
+  "topic": "java-ref",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "행을 함께 쓰는 두 배열",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    public static void main(String[] args) {\n        int[][] a = {{1, 2}, {3, 4}};\n        int[][] b = new int[2][];\n        b[0] = a[0];\n        b[1] = a[1];\n        a[0][1] = 9;\n        b[1] = new int[]{7, 8};\n        b[1][0] = 5;\n        b[0][0] = 6;\n        a[1][1] += b[1][1];\n        System.out.println(\"\" + a[0][0] + a[0][1] + a[1][0] + a[1][1]);\n        System.out.println(\"\" + b[0][0] + b[0][1] + b[1][0] + b[1][1]);\n    }\n}",
+  "answer": [
+   "69312\n6958"
+  ],
+  "concept": "Java의 2차원 배열은 '행 배열들의 위치를 담은 배열'이다. b[0] = a[0] 은 값을 베끼는 것이 아니라 같은 행을 함께 가리키게 한다. 함께 가리키는 행의 값을 바꾸면 양쪽에서 보인다. 반면 b[1] = new int[]{…} 는 b의 칸이 새 행을 가리키게 바꾸는 것이라 a에는 아무 영향이 없다. \"\" + 숫자 는 숫자를 글자로 이어 붙인다.",
+  "steps": [
+   {
+    "line": 6,
+    "state": "a[0], b[0] → {1,2} / a[1], b[1] → {3,4}",
+    "explain": "바깥 배열은 따로지만 행 두 개는 함께 쓴다."
+   },
+   {
+    "line": 7,
+    "state": "함께 쓰는 첫 행: {1,9}",
+    "explain": "b[0]으로 봐도 9다."
+   },
+   {
+    "line": 8,
+    "state": "b[1] → 새 {7,8}, a[1] → {3,4}",
+    "explain": "b의 둘째 칸만 새 행으로 바뀌었다."
+   },
+   {
+    "line": 9,
+    "state": "b[1]: {5,8}, a[1]: {3,4}",
+    "explain": "새 행만 바뀐다."
+   },
+   {
+    "line": 10,
+    "state": "함께 쓰는 첫 행: {6,9}",
+    "explain": "a[0][0]도 6이 된다."
+   },
+   {
+    "line": 11,
+    "state": "a[1]: {3, 4+8} = {3,12}",
+    "explain": "서로 다른 행이라 4와 8이 따로 있다."
+   },
+   {
+    "line": 12,
+    "state": "출력: 69312",
+    "explain": "6, 9, 3, 12를 더하지 않고 글자로 이어 붙인다."
+   },
+   {
+    "line": 13,
+    "state": "출력: 69312 / 6958",
+    "explain": "b는 6, 9, 5, 8이다."
+   }
+  ],
+  "trap": "첫 행은 a와 b가 함께 써서 한쪽에서 고치면 양쪽에 보인다. 둘째 행은 8행에서 b만 새 배열로 바꿨으므로 그 뒤로는 서로 남남이다. 또 맨 앞의 \"\" 때문에 숫자를 더하지 않고 이어 붙인다. 30이나 28처럼 합을 쓰면 틀린다.",
+  "order": 34,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-3",
+  "verified": "auto"
+ },
+ {
   "id": "J7",
   "topic": "java-exception",
   "lang": "Java",
@@ -1663,6 +2273,60 @@ window.PROBLEMS = [
   "setup": null,
   "set": null,
   "dbms": null,
+  "verified": "auto"
+ },
+ {
+  "id": "J19",
+  "topic": "java-exception",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "오버로딩과 비어 있는 Integer",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    static Integer bonus;\n\n    static void rate(int score) {\n        if (score > 80)\n            bonus = 5;\n    }\n\n    static void rate(double score) {\n        if (score >= 80)\n            bonus = 9;\n    }\n\n    public static void main(String[] args) {\n        try {\n            rate(80);\n            int total = bonus + 100;\n            System.out.println(\"T\" + total);\n        } catch (NullPointerException e) {\n            System.out.println(\"N\");\n        } finally {\n            System.out.println(\"F\");\n        }\n    }\n}",
+  "answer": [
+   "N\nF"
+  ],
+  "concept": "이름은 같고 매개변수의 타입이 다른 메서드를 여러 개 두는 것을 오버로딩이라 하며, 넘긴 값의 타입과 꼭 맞는 쪽이 불린다. Integer는 int 값을 객체로 감싼 타입(래퍼 타입)이라, 값을 넣지 않으면 0이 아니라 '아무것도 가리키지 않음'을 뜻하는 null이다. null인 Integer로 덧셈을 하려고 하면 꺼낼 숫자가 없어 NullPointerException이라는 예외(실행 중 오류)가 난다. 예외가 나면 try의 남은 줄은 건너뛰고 catch로 가며, finally는 언제나 실행된다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "bonus = null",
+    "explain": "값을 넣지 않은 Integer는 null이다."
+   },
+   {
+    "line": 16,
+    "state": "80은 int → rate(int) 선택",
+    "explain": "정수를 넘겼으니 int를 받는 쪽이 불린다."
+   },
+   {
+    "line": 5,
+    "state": "80 > 80 은 거짓, bonus = null 그대로",
+    "explain": "같은 값은 '초과'가 아니다. 대입이 일어나지 않는다."
+   },
+   {
+    "line": 17,
+    "state": "NullPointerException 발생",
+    "explain": "null에서 숫자를 꺼낼 수 없다. 아래의 T 출력은 건너뛴다."
+   },
+   {
+    "line": 20,
+    "state": "출력: N",
+    "explain": "NullPointerException을 받는 catch가 실행된다."
+   },
+   {
+    "line": 22,
+    "state": "출력: N / F",
+    "explain": "finally는 예외가 나든 안 나든 실행된다."
+   }
+  ],
+  "trap": "80 > 80 은 거짓이라 bonus에 5가 들어가지 않는다. rate(double)의 >= 를 보고 9가 들어간다고 생각해도 틀린다. 정수 80은 rate(int)로 간다. 그리고 bonus가 null이라고 해서 Tnull 이나 T100 이 출력되지 않는다. null로 덧셈을 하려는 순간 예외가 나서 T를 출력하는 줄은 건너뛰고 catch로 넘어간다.",
+  "order": 35,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-3",
   "verified": "auto"
  },
  {
@@ -1820,6 +2484,237 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "J13",
+  "topic": "java-inherit",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "오버로딩과 오버라이딩이 정해지는 때",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Item {}\nclass Book extends Item {}\n\nclass Desk {\n    void put(Item x) { System.out.print(\"A\"); }\n}\n\nclass Shelf extends Desk {\n    void put(Item x) { System.out.print(\"B\"); }\n    void put(Book x) { System.out.print(\"C\"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Desk d = new Shelf();\n        Shelf s = new Shelf();\n        Book b = new Book();\n        Item i = b;\n        d.put(b);\n        s.put(b);\n        s.put(i);\n    }\n}",
+  "answer": [
+   "BCB"
+  ],
+  "concept": "오버로딩은 이름은 같고 매개변수가 다른 메서드를 여러 개 두는 것이다. 그중 어느 것을 부를지는 실행하기 전(컴파일할 때) 변수를 선언한 타입만 보고 정한다. 오버라이딩은 부모의 메서드를 자식이 같은 이름, 같은 매개변수로 다시 쓰는 것이다. 이때는 실행할 때 실제로 만들어진 객체의 메서드가 불린다. 그래서 먼저 선언 타입으로 '어떤 모양의 메서드인지' 고르고, 그 다음 실제 객체에서 그 모양의 메서드를 찾는다.",
+  "steps": [
+   {
+    "line": 15,
+    "state": "d: 선언 타입 Desk, 실제 객체 Shelf",
+    "explain": "부모 타입 변수에 자식 객체를 담았다."
+   },
+   {
+    "line": 18,
+    "state": "b: 선언 타입 Book / i: 선언 타입 Item, 실제 객체는 같은 Book",
+    "explain": "i와 b는 같은 객체를 가리키지만 선언 타입이 다르다."
+   },
+   {
+    "line": 19,
+    "state": "d.put(b): Desk에는 put(Item)뿐 → put(Item)으로 결정",
+    "explain": "d의 선언 타입 Desk에서 고른다. Book은 Item의 자식이라 put(Item)에 넘길 수 있다."
+   },
+   {
+    "line": 9,
+    "state": "실제 객체 Shelf의 put(Item) 실행 → B",
+    "explain": "Shelf가 put(Item)을 다시 썼으므로 Shelf의 것이 실행된다."
+   },
+   {
+    "line": 20,
+    "state": "s.put(b): Shelf에서 put(Book)으로 결정 → C",
+    "explain": "s의 선언 타입은 Shelf라 put(Book)도 고를 수 있다. b의 선언 타입 Book에 딱 맞는 것을 고른다."
+   },
+   {
+    "line": 21,
+    "state": "s.put(i): i의 선언 타입 Item → put(Item) → B",
+    "explain": "i가 실제로는 Book이어도 선언 타입이 Item이므로 put(Item)이 골라진다."
+   },
+   {
+    "line": 21,
+    "state": "출력: BCB",
+    "explain": "줄바꿈 없이 이어서 출력된다."
+   }
+  ],
+  "trap": "d.put(b) 에서 C가 나온다고 생각하기 쉽다. d의 선언 타입 Desk에는 put(Book)이 없으므로 put(Item)으로 정해지고, 실행할 때 Shelf의 put(Item)이 불려 B가 나온다. s.put(i) 도 i의 선언 타입이 Item이라 C가 아니라 B다.",
+  "order": 12,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-1",
+  "verified": "auto"
+ },
+ {
+  "id": "J15",
+  "topic": "java-inherit",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "super 생성자와 super.메서드",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Device {\n    int power;\n    Device(int power) {\n        this.power = power;\n    }\n    void show() {\n        System.out.print(power + 1 + \"W\");\n    }\n}\n\nclass Lamp extends Device {\n    int level;\n    Lamp(int power, int level) {\n        super(power * 2);\n        this.level = level;\n    }\n    void show() {\n        super.show();\n        System.out.print(level + power + \"L\" + level + power);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Device d = new Lamp(4, 3);\n        d.show();\n        System.out.print(\"-\");\n        new Device(5).show();\n    }\n}",
+  "answer": [
+   "9W11L38-6W"
+  ],
+  "concept": "상속은 부모 클래스의 필드와 메서드를 자식 클래스가 물려받는 것이다. 자식 생성자의 super(값) 은 부모 생성자를 부른다. 부모에 있는 메서드를 자식이 같은 이름으로 다시 만드는 것을 오버라이딩이라고 하고, 그 안에서 super.show() 라고 쓰면 부모의 show를 부른다. + 는 왼쪽부터 계산한다. 숫자끼리는 더하고, 문자열을 만난 뒤로는 이어 붙인다. print는 줄을 바꾸지 않는다.",
+  "steps": [
+   {
+    "line": 14,
+    "state": "power = 8",
+    "explain": "new Lamp(4, 3) 에서 부모 생성자에 4 * 2 = 8을 넘긴다. 부모 생성자가 power에 8을 넣는다."
+   },
+   {
+    "line": 15,
+    "state": "power = 8, level = 3",
+    "explain": "자식의 필드 level에 3을 넣는다."
+   },
+   {
+    "line": 26,
+    "state": "Lamp의 show 실행",
+    "explain": "d가 가리키는 객체는 Lamp다. Lamp가 다시 만든 show가 실행된다."
+   },
+   {
+    "line": 7,
+    "state": "화면: 9W",
+    "explain": "super.show() 로 부모의 show가 먼저 실행된다. 8 + 1 = 9를 계산한 뒤 \"W\"를 붙인다."
+   },
+   {
+    "line": 19,
+    "state": "화면: 9W11L38",
+    "explain": "3 + 8 = 11을 먼저 계산하고 \"L\"을 붙인다. 그 뒤의 level과 power는 더하지 않고 3, 8을 차례로 붙인다."
+   },
+   {
+    "line": 27,
+    "state": "화면: 9W11L38-",
+    "explain": "줄을 바꾸지 않고 바로 뒤에 붙는다."
+   },
+   {
+    "line": 28,
+    "state": "출력: 9W11L38-6W",
+    "explain": "새 Device 객체는 power가 5다. 부모의 show만 실행되어 5 + 1 = 6에 \"W\"를 붙인다."
+   }
+  ],
+  "trap": "super.show() 가 자식의 출력보다 앞에 있으므로 9W가 먼저 나온다. \"L\" 앞의 level + power 는 숫자 덧셈이라 11이지만, \"L\" 뒤에서는 이미 문자열이라 38로 이어 붙는다. print는 줄을 바꾸지 않으므로 답은 한 줄이다. power는 4가 아니라 생성자에서 두 배가 된 8이다.",
+  "order": 23,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-2",
+  "verified": "auto"
+ },
+ {
+  "id": "J16",
+  "topic": "java-inherit",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "접근 제한자와 오버라이딩한 계산",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Item {\n    int base;\n    private int fee = 5;\n    protected int extra;\n    void set(int b, int e) {\n        base = b;\n        extra = e;\n    }\n    int total() {\n        return base + fee + extra;\n    }\n}\n\nclass Gift extends Item {\n    int wrap = 2;\n    int total() {\n        return base + extra * wrap;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Item a = new Item();\n        Item b = new Gift();\n        a.set(10, 3);\n        b.set(10, 3);\n        System.out.println(a.total() + b.total());\n    }\n}",
+  "answer": [
+   "34"
+  ],
+  "concept": "필드 앞의 private은 그 클래스 안에서만 쓸 수 있다는 뜻이고, protected는 자식 클래스에서도 쓸 수 있다는 뜻이다. 아무것도 붙이지 않은 필드는 같은 묶음(패키지)의 클래스에서 쓸 수 있다. 자식은 부모의 메서드를 물려받아 그대로 쓴다. 부모에 있는 메서드를 자식이 같은 이름으로 다시 만드는 것을 오버라이딩이라고 하고, 어떤 메서드가 실행될지는 변수의 타입이 아니라 실제 객체가 정한다.",
+  "steps": [
+   {
+    "line": 23,
+    "state": "a → Item 객체: base=0, fee=5, extra=0",
+    "explain": "값을 주지 않은 int 필드는 0이다."
+   },
+   {
+    "line": 24,
+    "state": "b → Gift 객체: base=0, fee=5, extra=0, wrap=2",
+    "explain": "변수의 타입은 Item이지만 실제 객체는 Gift다."
+   },
+   {
+    "line": 25,
+    "state": "a: base=10, extra=3",
+    "explain": "set으로 두 필드를 넣는다."
+   },
+   {
+    "line": 26,
+    "state": "b: base=10, extra=3",
+    "explain": "Gift에는 set이 없으므로 물려받은 Item의 set이 실행된다."
+   },
+   {
+    "line": 10,
+    "state": "a.total() = 10 + 5 + 3 = 18",
+    "explain": "a는 Item 객체이므로 Item의 total을 쓴다."
+   },
+   {
+    "line": 17,
+    "state": "b.total() = 10 + 3 * 2 = 16",
+    "explain": "b는 Gift 객체이므로 Gift가 다시 만든 total을 쓴다. 곱셈을 먼저 한다. fee는 이 식에 없다."
+   },
+   {
+    "line": 27,
+    "state": "출력: 34",
+    "explain": "두 값이 모두 숫자이므로 18 + 16 = 34를 출력한다."
+   }
+  ],
+  "trap": "b의 타입이 Item이라고 Item의 total을 쓰면 18 + 18 = 36으로 틀린다. 실제 객체가 Gift이므로 Gift의 total이 실행된다. private인 fee는 Gift 안에서 쓸 수 없고 Gift의 식에도 없으므로 b의 계산에는 5가 들어가지 않는다.",
+  "order": 24,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-2",
+  "verified": "auto"
+ },
+ {
+  "id": "J17",
+  "topic": "java-inherit",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "부모 타입 변수와 실제 객체",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Device {\n    int power = 10;\n    int level() {\n        return power;\n    }\n    String info() {\n        return \"D\" + level();\n    }\n}\n\nclass Phone extends Device {\n    int bonus = 5;\n    int level() {\n        return super.power * 2 + bonus;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Device d = new Phone();\n        Device e = new Device();\n        System.out.println(d.level() + \" \" + d.info());\n        System.out.println(e.level() + \" \" + e.info());\n    }\n}",
+  "answer": [
+   "25 D25\n10 D10"
+  ],
+  "concept": "상속은 부모 클래스의 필드와 메서드를 자식 클래스가 물려받는 것이다. 자식이 부모와 같은 이름·같은 모양의 메서드를 다시 쓰는 것을 오버라이딩이라 한다. 부모 타입 변수에 자식 객체를 담을 수 있는데, 메서드를 부르면 변수의 타입이 아니라 실제로 만들어진 객체의 메서드가 실행된다. 이것을 동적 바인딩이라 한다. super.power 는 부모에게서 물려받은 필드 power를 읽는다.",
+  "steps": [
+   {
+    "line": 20,
+    "state": "d: 변수 타입 Device, 실제 객체 Phone",
+    "explain": "new 뒤에 쓴 것이 실제 객체다."
+   },
+   {
+    "line": 14,
+    "state": "d.level() = 10 * 2 + 5 = 25",
+    "explain": "실제 객체가 Phone이라 Phone의 level()이 실행된다."
+   },
+   {
+    "line": 7,
+    "state": "d.info() = \"D\" + 25 = D25",
+    "explain": "info()는 부모에만 있지만, 그 안에서 부르는 level()도 실제 객체인 Phone의 것이다."
+   },
+   {
+    "line": 22,
+    "state": "출력: 25 D25",
+    "explain": "첫 줄을 출력한다."
+   },
+   {
+    "line": 4,
+    "state": "e.level() = 10, e.info() = D10",
+    "explain": "e의 실제 객체는 Device라 부모의 level()이 실행된다."
+   },
+   {
+    "line": 23,
+    "state": "출력: 25 D25 / 10 D10",
+    "explain": "두 줄이 출력된다."
+   }
+  ],
+  "trap": "d의 변수 타입이 Device라고 해서 Device의 level()이 불리는 것이 아니다. 실제 객체가 Phone이므로 Phone의 level()이 불린다. 부모의 info() 안에서 부르는 level()도 마찬가지라 D10이 아니라 D25다.",
+  "order": 33,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-3",
+  "verified": "auto"
+ },
+ {
   "id": "P1",
   "topic": "py-slice",
   "lang": "Python",
@@ -1918,6 +2813,158 @@ window.PROBLEMS = [
   "setup": null,
   "set": null,
   "dbms": null,
+  "verified": "auto"
+ },
+ {
+  "id": "P11",
+  "topic": "py-slice",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "뒤집은 문자열에서 글자 걸러 내기",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "s = \"Banana Bread\"\ndrop = \"ab\"\nr = s[::-1]\nt = \"\".join(c for c in r if c not in drop)\nprint(t)\nprint(len(r) - len(t))",
+  "answer": [
+   "derB nnB\n4"
+  ],
+  "concept": "슬라이스는 [시작:끝:간격] 으로 일부를 잘라 내는 방법이다. s[::-1] 은 간격이 -1이라 문자열을 뒤에서부터 읽어 뒤집는다. c not in drop 은 글자 c가 drop 안에 없으면 참이다. (c for c in r if 조건) 은 r의 글자를 하나씩 꺼내 조건이 참인 것만 내놓는 식으로, 제너레이터 식이라고 한다. \"\".join(...) 은 내놓은 글자들을 사이에 아무것도 넣지 않고 하나의 문자열로 붙인다.",
+  "steps": [
+   {
+    "line": 3,
+    "state": "r = \"daerB ananaB\"",
+    "explain": "s를 뒤에서부터 읽은 문자열이다. 길이는 12 그대로다."
+   },
+   {
+    "line": 4,
+    "state": "지울 글자: 소문자 a, 소문자 b",
+    "explain": "drop 안에 있는 글자는 건너뛴다. 대문자 B는 drop에 없다."
+   },
+   {
+    "line": 4,
+    "state": "d, e, r, B, 공백, n, n, B 가 남음",
+    "explain": "a가 나올 때마다 모두 빠진다. a는 네 번 나온다."
+   },
+   {
+    "line": 4,
+    "state": "t = \"derB nnB\"",
+    "explain": "남은 글자를 차례로 붙인다. 공백도 글자이므로 남는다."
+   },
+   {
+    "line": 6,
+    "state": "len(r) - len(t) = 12 - 8 = 4",
+    "explain": "빠진 글자의 수다."
+   },
+   {
+    "line": 6,
+    "state": "출력: derB nnB / 4",
+    "explain": "두 줄이 출력된다."
+   }
+  ],
+  "trap": "a는 한 번만 지워지는 것이 아니라 나올 때마다 모두 지워진다. 그리고 대문자와 소문자는 다른 글자다. drop에는 소문자 b만 있으므로 대문자 B는 남는다.",
+  "order": 14,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-1",
+  "verified": "auto"
+ },
+ {
+  "id": "P12",
+  "topic": "py-slice",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "음수 간격 슬라이스와 end",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "nums = list(range(2, 20, 3))\nfor x in nums[::-2]:\n    print(x, end=\"-\")\nprint(len(nums))",
+  "answer": [
+   "17-11-5-6"
+  ],
+  "concept": "range(시작, 끝, 간격) 은 시작부터 간격만큼 건너뛰며 끝 바로 앞까지의 수를 만든다. 슬라이스는 [시작:끝:간격] 으로 일부를 잘라 내는 방법이다. 간격이 음수이고 시작을 비우면 맨 끝 원소에서 출발해 앞쪽으로 간다. print 는 값을 출력한 뒤 원래 줄을 바꾸는데, end 를 주면 줄바꿈 대신 그 글자를 붙인다.",
+  "steps": [
+   {
+    "line": 1,
+    "state": "nums = [2, 5, 8, 11, 14, 17]",
+    "explain": "2부터 3씩 늘린다. 20은 끝이라 들어가지 않고, 17 다음은 20이라 멈춘다."
+   },
+   {
+    "line": 2,
+    "state": "nums[::-2] = [17, 11, 5]",
+    "explain": "맨 끝 17에서 출발해 두 칸씩 앞으로 간다."
+   },
+   {
+    "line": 3,
+    "state": "화면: 17-11-5-",
+    "explain": "값마다 뒤에 - 가 붙고 줄은 바뀌지 않는다. 마지막 5 뒤에도 붙는다."
+   },
+   {
+    "line": 4,
+    "state": "len(nums) = 6",
+    "explain": "nums 자체는 바뀌지 않아 여섯 개다."
+   },
+   {
+    "line": 4,
+    "state": "출력: 17-11-5-6",
+    "explain": "앞에서 줄이 바뀌지 않았으므로 같은 줄에 이어 출력된다."
+   }
+  ],
+  "trap": "nums[::-2] 는 맨 앞 2가 아니라 맨 끝 17에서 시작한다. 또 end=\"-\" 는 값 사이에만 붙는 것이 아니라 값마다 뒤에 붙으므로 마지막 5 뒤에도 - 가 있다. 그래서 6이 다음 줄이 아니라 바로 뒤에 붙는다.",
+  "order": 15,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-1",
+  "verified": "auto"
+ },
+ {
+  "id": "P15",
+  "topic": "py-slice",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "슬라이스 세 조각 이어 붙이기",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "s = \"read_me_first.txt\"\na = s[:4]\nb = s[7:10]\nc = s[-6:]\nprint(a + b + c)",
+  "answer": [
+   "read_fist.txt"
+  ],
+  "concept": "슬라이스는 문자열의 일부를 잘라 내는 것으로 s[시작:끝] 으로 쓴다. 번호(인덱스)는 0부터 세고, 끝 번호의 글자는 들어가지 않는다. 시작을 비우면 맨 앞부터, 끝을 비우면 맨 뒤까지다. 음수 번호는 뒤에서부터 세며 -1이 마지막 글자다.",
+  "steps": [
+   {
+    "line": 1,
+    "state": "r0 e1 a2 d3 _4 m5 e6 _7 f8 i9 r10 s11 t12 .13 t14 x15 t16",
+    "explain": "글자마다 번호를 적는다. 밑줄과 점도 한 글자다. 모두 17글자다."
+   },
+   {
+    "line": 2,
+    "state": "a = \"read\"",
+    "explain": "0번부터 3번까지다. 4번 밑줄은 들어가지 않는다."
+   },
+   {
+    "line": 3,
+    "state": "b = \"_fi\"",
+    "explain": "7번부터 9번까지다. 7번은 밑줄이고 10번 r은 들어가지 않는다."
+   },
+   {
+    "line": 4,
+    "state": "c = \"st.txt\"",
+    "explain": "-6번은 뒤에서 여섯 번째인 11번 s다. 거기서 끝까지다."
+   },
+   {
+    "line": 5,
+    "state": "출력: read_fist.txt",
+    "explain": "세 조각을 차례로 이어 붙인다."
+   }
+  ],
+  "trap": "끝 번호의 글자는 포함하지 않는다. s[7:10] 을 7번부터 10번까지로 보면 _fir 이 되어 틀린다. 밑줄도 한 글자로 세어야 번호가 밀리지 않는다.",
+  "order": 26,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-2",
   "verified": "auto"
  },
  {
@@ -2080,6 +3127,60 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "P13",
+  "topic": "py-list",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "중첩 리스트의 얕은 복사",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "base = [[1, 2], [3]]\ndup = base.copy()\ndup[0] += [5]\ndup[1] = [9]\ndup.append([7])\nprint(base)\nprint(dup)",
+  "answer": [
+   "[[1, 2, 5], [3]]\n[[1, 2, 5], [9], [7]]"
+  ],
+  "concept": "리스트 안에 리스트가 들어 있는 것을 중첩 리스트라고 한다. copy() 는 바깥 리스트만 새로 만들고, 안쪽 리스트는 원본과 함께 가리킨다. 이런 복사를 얕은 복사라고 한다. 리스트에서 += 는 새 리스트를 만들지 않고 그 리스트 자체를 늘린다. 반면 dup[1] = [9] 처럼 칸에 새 리스트를 넣으면 그 칸이 가리키는 대상만 바뀐다.",
+  "steps": [
+   {
+    "line": 1,
+    "state": "base = [[1, 2], [3]]",
+    "explain": "바깥 리스트 안에 안쪽 리스트가 둘 있다."
+   },
+   {
+    "line": 2,
+    "state": "dup: 바깥은 새것, 안쪽 [1, 2] 와 [3] 은 base와 공유",
+    "explain": "바깥 리스트만 복사되었다."
+   },
+   {
+    "line": 3,
+    "state": "base[0], dup[0] = [1, 2, 5]",
+    "explain": "+= 는 함께 가리키는 안쪽 리스트를 직접 늘린다. base에서도 보인다."
+   },
+   {
+    "line": 4,
+    "state": "dup[1] = [9], base[1] = [3]",
+    "explain": "dup의 둘째 칸에 새 리스트를 넣었다. base의 둘째 칸은 그대로다."
+   },
+   {
+    "line": 5,
+    "state": "dup = [[1, 2, 5], [9], [7]]",
+    "explain": "바깥 리스트는 따로이므로 dup만 길어진다."
+   },
+   {
+    "line": 7,
+    "state": "출력: [[1, 2, 5], [3]] / [[1, 2, 5], [9], [7]]",
+    "explain": "base가 첫 줄, dup이 둘째 줄이다."
+   }
+  ],
+  "trap": "복사본 dup만 바뀐다고 생각해 base를 [[1, 2], [3]] 으로 쓰면 틀린다. 안쪽 리스트 [1, 2] 는 둘이 함께 가리키고 있어서 3행의 += 가 base에도 보인다. 4행과 5행은 dup의 바깥 리스트만 바꾸므로 base에는 보이지 않는다.",
+  "order": 16,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-1",
+  "verified": "auto"
+ },
+ {
   "id": "P6",
   "topic": "py-dict",
   "lang": "Python",
@@ -2183,6 +3284,65 @@ window.PROBLEMS = [
   "setup": null,
   "set": null,
   "dbms": null,
+  "verified": "auto"
+ },
+ {
+  "id": "P14",
+  "topic": "py-dict",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "클래스 변수 딕셔너리 순회",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Menu:\n    price = {\"tea\": \"low\", \"cake\": \"mid\", \"soup\": \"high\"}\n\n    def code(self):\n        out = \"\"\n        for name, grade in Menu.price.items():\n            out += name[-1] + grade[0]\n        return out\n\nm = Menu()\nMenu.price[\"rice\"] = \"mid\"\nprint(m.code())",
+  "answer": [
+   "alemphem"
+  ],
+  "concept": "딕셔너리는 키와 값을 짝지어 담는 자료다. 클래스 안에서 메서드 밖에 만든 변수는 클래스 변수라고 하며, 그 클래스로 만든 모든 객체가 함께 쓴다. .items() 로 순회하면 (키, 값) 짝이 넣은 순서대로 하나씩 나온다. 문자열의 [0] 은 첫 글자, [-1] 은 마지막 글자다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "price: tea→low, cake→mid, soup→high",
+    "explain": "클래스 변수로 딕셔너리를 만든다."
+   },
+   {
+    "line": 11,
+    "state": "price: tea→low, cake→mid, soup→high, rice→mid",
+    "explain": "새 키는 맨 뒤에 들어간다. 객체 m을 먼저 만들었어도 같은 딕셔너리를 본다."
+   },
+   {
+    "line": 7,
+    "state": "tea, low → out = \"al\"",
+    "explain": "tea의 마지막 글자 a와 low의 첫 글자 l을 붙인다."
+   },
+   {
+    "line": 7,
+    "state": "cake, mid → out = \"alem\"",
+    "explain": "cake의 마지막 글자 e와 mid의 첫 글자 m을 붙인다."
+   },
+   {
+    "line": 7,
+    "state": "soup, high → out = \"alemph\"",
+    "explain": "soup의 마지막 글자 p와 high의 첫 글자 h를 붙인다."
+   },
+   {
+    "line": 7,
+    "state": "rice, mid → out = \"alemphem\"",
+    "explain": "나중에 넣은 rice도 순회에 나온다."
+   },
+   {
+    "line": 12,
+    "state": "출력: alemphem",
+    "explain": "이어 붙인 문자열을 출력한다."
+   }
+  ],
+  "trap": "딕셔너리는 글자 순서가 아니라 넣은 순서대로 순회한다. 키를 cake, rice, soup, tea 로 정렬해서 읽으면 틀린다. name[-1] 은 첫 글자가 아니라 마지막 글자다. 11행에서 넣은 rice를 빠뜨리지 않는다.",
+  "order": 25,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-2",
   "verified": "auto"
  },
  {
@@ -2337,6 +3497,119 @@ window.PROBLEMS = [
   "setup": null,
   "set": null,
   "dbms": null,
+  "verified": "auto"
+ },
+ {
+  "id": "P16",
+  "topic": "py-func",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "상속받은 리스트 고치기",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Shelf:\n    def __init__(self):\n        self.books = [3, 1, 4, 2]\n\n    def add(self, i, n):\n        self.books[i] += n\n\n\nclass Store(Shelf):\n    def __init__(self, extra):\n        super().__init__()\n        self.books.append(extra)\n\n    def sell(self, i):\n        self.books[i] -= 1\n\n    def double(self, i):\n        self.books[i] *= 2\n\n\ns = Store(5)\ns.add(1, 6)\ns.sell(3)\ns.double(2)\nprint(s.books[2], sum(s.books))",
+  "answer": [
+   "8 24"
+  ],
+  "concept": "class Store(Shelf) 는 Shelf의 메서드를 물려받는 클래스를 만든다(상속). __init__ 은 객체를 만들 때 자동으로 실행되는 메서드다. 자식이 __init__ 을 따로 쓰면 부모 것은 자동으로 실행되지 않으므로 super().__init__() 으로 직접 불러야 부모가 만드는 self.books가 생긴다. 리스트의 위치 번호(인덱스)는 0부터 센다. sum(리스트) 는 모든 값을 더한다.",
+  "steps": [
+   {
+    "line": 11,
+    "state": "books = [3, 1, 4, 2]",
+    "explain": "부모의 __init__ 이 리스트를 만든다."
+   },
+   {
+    "line": 12,
+    "state": "books = [3, 1, 4, 2, 5]",
+    "explain": "끝에 5를 붙인다."
+   },
+   {
+    "line": 22,
+    "state": "books = [3, 7, 4, 2, 5]",
+    "explain": "인덱스 1은 둘째 칸이다. 1 + 6 = 7. add는 부모에게서 물려받았다."
+   },
+   {
+    "line": 23,
+    "state": "books = [3, 7, 4, 1, 5]",
+    "explain": "인덱스 3은 넷째 칸이다. 2 - 1 = 1."
+   },
+   {
+    "line": 24,
+    "state": "books = [3, 7, 8, 1, 5]",
+    "explain": "인덱스 2는 셋째 칸이다. 4 * 2 = 8."
+   },
+   {
+    "line": 25,
+    "state": "3+7+8+1+5 = 24 / 출력: 8 24",
+    "explain": "books[2]와 합계를 출력한다."
+   }
+  ],
+  "trap": "인덱스는 0부터 센다. add(1, 6)이 첫 칸 3을 고친다고 보면 틀린다. 고치는 메서드가 add, sell, double 세 개이니 하나도 빠뜨리지 말고 차례로 적용한다. 생성자에서 5를 붙인 것도 합계에 들어간다.",
+  "order": 36,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-3",
+  "verified": "auto"
+ },
+ {
+  "id": "P17",
+  "topic": "py-func",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "기본값 리스트는 하나뿐",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "def keep(v, box=[]):\n    box.append(v)\n    return box\n\n\ndef diff(a, b):\n    return a - b\n\n\nkeep(5)\nother = keep(9, [7])\nkeep(2)\nr = diff(min(keep(4)), max(keep(1)))\nprint(r, len(other), len(keep(0)))",
+  "answer": [
+   "-3 2 5"
+  ],
+  "concept": "매개변수에 box=[] 처럼 기본값을 적어 두면, 그 자리에 값을 넘기지 않았을 때 기본값이 쓰인다. 이 기본값 리스트는 함수를 정의할 때 한 번만 만들어지고, 값을 넘기지 않은 모든 호출이 그 리스트 하나를 함께 쓴다. 그래서 앞 호출에서 넣은 값이 남아 있다. 함수를 부를 때 괄호 안의 값들은 왼쪽부터 차례로 계산된다. min은 가장 작은 값, max는 가장 큰 값을 돌려준다.",
+  "steps": [
+   {
+    "line": 10,
+    "state": "기본 리스트 = [5]",
+    "explain": "box를 넘기지 않아 기본 리스트에 5가 들어간다."
+   },
+   {
+    "line": 11,
+    "state": "other = [7, 9], 기본 리스트 = [5]",
+    "explain": "리스트를 직접 넘겼으니 기본 리스트와는 관계없다."
+   },
+   {
+    "line": 12,
+    "state": "기본 리스트 = [5, 2]",
+    "explain": "앞에서 넣은 5가 남아 있다."
+   },
+   {
+    "line": 13,
+    "state": "왼쪽 먼저: keep(4) → [5, 2, 4], min = 2",
+    "explain": "왼쪽 값부터 계산한다. 이때는 아직 1이 들어가지 않았다."
+   },
+   {
+    "line": 13,
+    "state": "그 다음: keep(1) → [5, 2, 4, 1], max = 5",
+    "explain": "오른쪽 값을 계산한다."
+   },
+   {
+    "line": 7,
+    "state": "r = 2 - 5 = -3",
+    "explain": "작은 수에서 큰 수를 빼서 음수다."
+   },
+   {
+    "line": 14,
+    "state": "keep(0) → [5, 2, 4, 1, 0], 길이 5 / 출력: -3 2 5",
+    "explain": "other는 [7, 9] 그대로라 길이가 2다."
+   }
+  ],
+  "trap": "keep을 부를 때마다 빈 리스트로 새로 시작한다고 보면 min은 4, max는 1이 되어 3이라고 쓰게 된다. 기본 리스트는 하나뿐이라 값이 계속 쌓인다. 또 왼쪽의 min을 계산할 때는 아직 1이 들어가기 전이므로 min은 1이 아니라 2다. 답의 부호(-)도 빠뜨리지 않는다.",
+  "order": 37,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2026-3",
   "verified": "auto"
  },
  {
@@ -2624,6 +3897,116 @@ window.PROBLEMS = [
   ]
  },
  {
+  "id": "S11",
+  "topic": "sql-agg",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "DISTINCT와 결과 행의 수",
+  "question": "sale 테이블이 아래와 같을 때, 다음 세 SQL문이 각각 돌려주는 행의 수를 (1), (2), (3) 순서대로 공백으로 구분해 쓰시오.",
+  "code": "-- (1)\nSELECT DISTINCT city FROM sale;\n-- (2)\nSELECT COUNT(DISTINCT city) FROM sale;\n-- (3)\nSELECT DISTINCT item FROM sale WHERE qty >= 10;",
+  "answer": [
+   "4 1 2"
+  ],
+  "concept": "DISTINCT는 결과에서 값이 같은 행을 하나만 남긴다. COUNT처럼 여러 행을 값 하나로 줄이는 함수를 집계 함수라고 한다. GROUP BY 없이 집계 함수만 쓰면 결과는 항상 한 행이다. COUNT(DISTINCT 열) 은 서로 다른 값이 몇 가지인지 센다. WHERE는 조건에 맞는 행만 남기며, DISTINCT보다 먼저 적용된다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "city: Seoul, Busan, Seoul, Daegu, Busan, Incheon, Seoul",
+    "explain": "일곱 행의 city를 꺼낸다."
+   },
+   {
+    "line": 2,
+    "state": "(1) Seoul, Busan, Daegu, Incheon → 4행",
+    "explain": "같은 값은 하나만 남긴다."
+   },
+   {
+    "line": 4,
+    "state": "(2) 값은 4, 행의 수는 1행",
+    "explain": "서로 다른 city가 4가지라 4라는 값 하나가 나온다. 묻는 것은 행의 수이므로 1이다."
+   },
+   {
+    "line": 6,
+    "state": "qty >= 10: pen(12), pen(20), cup(15)",
+    "explain": "WHERE로 먼저 세 행을 고른다."
+   },
+   {
+    "line": 6,
+    "state": "(3) pen, cup → 2행",
+    "explain": "고른 행의 item에서 같은 값을 하나로 줄인다."
+   },
+   {
+    "line": 6,
+    "state": "행의 수: 4 1 2",
+    "explain": "(1), (2), (3) 순서다."
+   }
+  ],
+  "trap": "(2)를 4라고 쓰면 틀린다. 4는 결과 안에 들어 있는 값이고, 결과는 한 행뿐이다. (3)은 조건에 맞는 행이 3개지만 pen이 두 번 나와 DISTINCT 뒤에는 2행이다.",
+  "order": 17,
+  "expected": null,
+  "setup": "CREATE TABLE sale (sid INTEGER, item TEXT, city TEXT, qty INTEGER);\nINSERT INTO sale VALUES (1,'pen','Seoul',12),(2,'cup','Busan',5),(3,'pen','Seoul',20),(4,'bag','Daegu',8),(5,'cup','Busan',15),(6,'pen','Incheon',3),(7,'bag','Seoul',9);",
+  "check": "SELECT (SELECT COUNT(*) FROM (SELECT DISTINCT city FROM sale)), (SELECT COUNT(*) FROM (SELECT COUNT(DISTINCT city) FROM sale)), (SELECT COUNT(*) FROM (SELECT DISTINCT item FROM sale WHERE qty >= 10))",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2026-1",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "sale",
+    "columns": [
+     "sid",
+     "item",
+     "city",
+     "qty"
+    ],
+    "rows": [
+     [
+      1,
+      "pen",
+      "Seoul",
+      12
+     ],
+     [
+      2,
+      "cup",
+      "Busan",
+      5
+     ],
+     [
+      3,
+      "pen",
+      "Seoul",
+      20
+     ],
+     [
+      4,
+      "bag",
+      "Daegu",
+      8
+     ],
+     [
+      5,
+      "cup",
+      "Busan",
+      15
+     ],
+     [
+      6,
+      "pen",
+      "Incheon",
+      3
+     ],
+     [
+      7,
+      "bag",
+      "Seoul",
+      9
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "S4",
   "topic": "sql-order",
   "lang": "SQL",
@@ -2705,6 +4088,168 @@ window.PROBLEMS = [
       "C",
       200,
       "NULL"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S14",
+  "topic": "sql-order",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "blank",
+  "title": "LIKE 패턴과 내림차순 정렬",
+  "question": "product 테이블에서 상품명(pname)이 P로 시작하는 상품을 모두 찾아, 가격(price)이 높은 것부터 출력하려고 한다. 빈칸에 들어갈 패턴을 쓰시오.",
+  "code": "SELECT pname, price\nFROM product\nWHERE pname LIKE '____'\nORDER BY price DESC;",
+  "answer": [
+   "P%"
+  ],
+  "concept": "LIKE는 문자열이 어떤 모양(패턴)과 맞는지 검사한다. 패턴에서 % 는 0글자 이상의 아무 글자들을, _ 는 정확히 한 글자를 뜻한다. ORDER BY는 결과를 정렬한다. 열 이름 뒤에 DESC를 쓰면 큰 값부터(내림차순), 쓰지 않거나 ASC를 쓰면 작은 값부터(오름차순) 정렬한다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "product: Pen 300, Pencil 500, Paper 200, Pin 400, Cup 900, Pad 150",
+    "explain": "product 테이블의 여섯 행에서 시작한다."
+   },
+   {
+    "line": 3,
+    "state": "Pen, Pencil, Paper, Pin, Pad",
+    "explain": "P 뒤에 몇 글자가 오든 맞아야 하므로 P% 다. Cup은 P로 시작하지 않아 빠진다."
+   },
+   {
+    "line": 1,
+    "state": "Pen 300, Pencil 500, Paper 200, Pin 400, Pad 150",
+    "explain": "남은 행에서 상품명과 가격을 고른다."
+   },
+   {
+    "line": 4,
+    "state": "결과: Pencil 500\nPin 400\nPen 300\nPaper 200\nPad 150",
+    "explain": "DESC이므로 가격이 큰 것부터 나온다."
+   }
+  ],
+  "trap": "% 와 _ 를 헷갈리지 않는다. _ 는 한 글자만 대신하므로 P__ 로 쓰면 세 글자인 Pen, Pin, Pad만 나오고 Pencil과 Paper가 빠진다. 큰 값부터 정렬하는 키워드는 DESC이고, ASC는 작은 값부터다.",
+  "order": 27,
+  "expected": "Pencil 500\nPin 400\nPen 300\nPaper 200\nPad 150",
+  "setup": "CREATE TABLE product (pid INTEGER, pname TEXT, price INTEGER);\nINSERT INTO product VALUES (1,'Pen',300),(2,'Pencil',500),(3,'Paper',200),(4,'Pin',400),(5,'Cup',900),(6,'Pad',150);",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2026-2",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "product",
+    "columns": [
+     "pid",
+     "pname",
+     "price"
+    ],
+    "rows": [
+     [
+      1,
+      "Pen",
+      300
+     ],
+     [
+      2,
+      "Pencil",
+      500
+     ],
+     [
+      3,
+      "Paper",
+      200
+     ],
+     [
+      4,
+      "Pin",
+      400
+     ],
+     [
+      5,
+      "Cup",
+      900
+     ],
+     [
+      6,
+      "Pad",
+      150
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S19",
+  "topic": "sql-order",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "blank",
+  "title": "가격이 높은 순으로 정렬",
+  "question": "product 테이블에서 상품 이름(pname)과 가격(price)을 가격이 높은 것부터 차례로 출력하려고 한다. 빈칸에는 ① 정렬을 뜻하는 키워드, ② 정렬 기준이 되는 열 이름, ③ 정렬 방향이 차례로 들어간다. 빈칸에 들어갈 내용을 ①, ②, ③ 순서대로 공백으로 구분해 쓰시오.",
+  "code": "SELECT pname, price\nFROM product\n____;",
+  "answer": [
+   "ORDER BY price DESC"
+  ],
+  "concept": "ORDER BY는 결과의 행을 정렬하는 키워드다. 'ORDER BY 열 이름 방향' 순서로 쓴다. 방향은 ASC(오름차순, 작은 값부터)와 DESC(내림차순, 큰 값부터) 두 가지이고, 쓰지 않으면 ASC다. ORDER BY는 SELECT문의 맨 끝에 온다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "pen 1200 / note 3500 / tape 800 / bag 9000",
+    "explain": "정렬하기 전의 네 행이다."
+   },
+   {
+    "line": 3,
+    "state": "① ORDER BY ② price ③ DESC",
+    "explain": "가격이 기준이므로 열은 price, 높은 것부터이므로 방향은 DESC다."
+   },
+   {
+    "line": 3,
+    "state": "9000 → 3500 → 1200 → 800",
+    "explain": "큰 값부터 늘어놓는다."
+   },
+   {
+    "line": 1,
+    "state": "결과: bag 9000 / note 3500 / pen 1200 / tape 800",
+    "explain": "이름과 가격 두 열을 출력한다."
+   }
+  ],
+  "trap": "높은 것부터는 DESC다. 방향을 쓰지 않거나 ASC를 쓰면 낮은 것부터 나온다. 키워드는 ORDER 하나가 아니라 ORDER BY 두 단어이고, SORT BY나 DESCENDING이라고 쓰지 않는다. 열 이름은 pname이 아니라 정렬 기준인 price다.",
+  "order": 39,
+  "expected": "bag 9000\nnote 3500\npen 1200\ntape 800",
+  "setup": "CREATE TABLE product (pid INTEGER, pname TEXT, price INTEGER);\nINSERT INTO product VALUES (1,'pen',1200),(2,'note',3500),(3,'tape',800),(4,'bag',9000);",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2026-3",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "product",
+    "columns": [
+     "pid",
+     "pname",
+     "price"
+    ],
+    "rows": [
+     [
+      1,
+      "pen",
+      1200
+     ],
+     [
+      2,
+      "note",
+      3500
+     ],
+     [
+      3,
+      "tape",
+      800
+     ],
+     [
+      4,
+      "bag",
+      9000
      ]
     ]
    }
@@ -2942,6 +4487,245 @@ window.PROBLEMS = [
   ]
  },
  {
+  "id": "S16",
+  "topic": "sql-join",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "외부 조인으로 짝 없는 행 세기",
+  "question": "member, rental 테이블에 다음 SQL문을 실행했을 때 출력되는 결과를 쓰시오.\n\nmember(mid, name)\n1 Ahn\n2 Bae\n3 Cho\n4 Do\n5 Eom\n6 Go\n\nrental(rid, mid, book)\n11 1 DB\n12 1 OS\n13 3 C\n14 3 Java\n15 3 SQL\n16 5 Net\n17 9 Web",
+  "code": "SELECT COUNT(*)\nFROM rental r RIGHT OUTER JOIN member m\n  ON r.mid = m.mid\nWHERE r.rid IS NULL;",
+  "answer": [
+   "3"
+  ],
+  "concept": "조인은 두 표의 행을 조건이 맞는 것끼리 옆으로 붙이는 것이다. 외부 조인은 짝이 없는 행도 버리지 않고 남긴다. RIGHT OUTER JOIN은 JOIN의 오른쪽에 쓴 표의 행을 모두 남기고, 짝이 없으면 왼쪽 표의 열을 NULL(값이 없음)로 채운다. NULL인지는 = 가 아니라 IS NULL로 검사한다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "남기는 표: member (오른쪽)",
+    "explain": "RIGHT이므로 JOIN 오른쪽에 쓴 member의 여섯 행은 모두 남는다."
+   },
+   {
+    "line": 3,
+    "state": "Ahn 2행, Cho 3행, Eom 1행",
+    "explain": "mid가 같은 대여마다 한 행씩 생긴다. 대여가 여러 건인 회원은 행이 늘어난다."
+   },
+   {
+    "line": 3,
+    "state": "Bae, Do, Go: 각 1행 (r 쪽은 NULL)",
+    "explain": "대여가 없는 회원도 한 행씩 남고, rental의 열은 NULL이 된다. mid가 9인 대여는 맞는 회원이 없어 버려진다."
+   },
+   {
+    "line": 3,
+    "state": "조인 결과: 2 + 3 + 1 + 3 = 9행",
+    "explain": "조건으로 거르기 전의 행 수다."
+   },
+   {
+    "line": 4,
+    "state": "r.rid가 NULL인 행: Bae, Do, Go",
+    "explain": "짝이 없어 NULL로 채워진 행만 남긴다."
+   },
+   {
+    "line": 1,
+    "state": "결과: 3",
+    "explain": "남은 행의 수를 센다."
+   }
+  ],
+  "trap": "남는 쪽은 RIGHT라는 말 그대로 JOIN 오른쪽의 member다. 왼쪽의 rental을 남긴다고 보면 mid가 9인 대여 한 건만 남아 1로 틀린다. 조인 결과는 회원 수 6행이 아니라 대여 건수만큼 늘어난 9행이라는 것도 확인한다.",
+  "order": 29,
+  "expected": null,
+  "setup": "CREATE TABLE member (mid INTEGER, name TEXT);\nINSERT INTO member VALUES (1,'Ahn'),(2,'Bae'),(3,'Cho'),(4,'Do'),(5,'Eom'),(6,'Go');\nCREATE TABLE rental (rid INTEGER, mid INTEGER, book TEXT);\nINSERT INTO rental VALUES (11,1,'DB'),(12,1,'OS'),(13,3,'C'),(14,3,'Java'),(15,3,'SQL'),(16,5,'Net'),(17,9,'Web');",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2026-2",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "member",
+    "columns": [
+     "mid",
+     "name"
+    ],
+    "rows": [
+     [
+      1,
+      "Ahn"
+     ],
+     [
+      2,
+      "Bae"
+     ],
+     [
+      3,
+      "Cho"
+     ],
+     [
+      4,
+      "Do"
+     ],
+     [
+      5,
+      "Eom"
+     ],
+     [
+      6,
+      "Go"
+     ]
+    ]
+   },
+   {
+    "name": "rental",
+    "columns": [
+     "rid",
+     "mid",
+     "book"
+    ],
+    "rows": [
+     [
+      11,
+      1,
+      "DB"
+     ],
+     [
+      12,
+      1,
+      "OS"
+     ],
+     [
+      13,
+      3,
+      "C"
+     ],
+     [
+      14,
+      3,
+      "Java"
+     ],
+     [
+      15,
+      3,
+      "SQL"
+     ],
+     [
+      16,
+      5,
+      "Net"
+     ],
+     [
+      17,
+      9,
+      "Web"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S18",
+  "topic": "sql-join",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "빌린 적 없는 회원 수",
+  "question": "member 테이블과 rental 테이블이 아래와 같을 때, 다음 SQL문의 실행 결과를 쓰시오.",
+  "code": "SELECT COUNT(*)\nFROM member m\nLEFT JOIN rental r ON m.mid = r.mid\nWHERE r.mid IS NULL;",
+  "answer": [
+   "2"
+  ],
+  "concept": "JOIN은 두 테이블의 행을 조건에 맞춰 옆으로 붙이는 것이다. LEFT JOIN은 왼쪽 테이블(member)의 행을 모두 남긴다. 오른쪽(rental)에 짝이 없는 행은 오른쪽 열을 모두 NULL(값 없음)로 채워 한 행으로 남긴다. 그래서 '오른쪽 열 IS NULL' 조건을 걸면 짝이 없는 행만 고를 수 있다. COUNT(*)는 남은 행의 수를 센다.",
+  "steps": [
+   {
+    "line": 3,
+    "state": "Han-없음 / Seo-tent / Seo-chair / Yoon-없음 / Bae-lamp / Noh-stove",
+    "explain": "Seo는 두 번 빌려 두 행이 된다. 붙인 결과는 모두 6행이다."
+   },
+   {
+    "line": 3,
+    "state": "Han, Yoon 행의 r.mid = NULL",
+    "explain": "짝이 없는 회원은 rental 쪽 열이 NULL로 채워진다."
+   },
+   {
+    "line": 4,
+    "state": "남는 행: Han, Yoon",
+    "explain": "r.mid가 NULL인 행만 남긴다."
+   },
+   {
+    "line": 1,
+    "state": "결과: 2",
+    "explain": "남은 행은 2개다."
+   }
+  ],
+  "trap": "member의 전체 행 수 5, 붙인 뒤의 전체 행 수 6, 짝이 있는 행 수 4를 쓰면 틀린다. IS NULL 조건은 한 번도 빌리지 않은 회원의 행만 남긴다.",
+  "order": 38,
+  "expected": null,
+  "setup": "CREATE TABLE member (mid INTEGER, mname TEXT);\nINSERT INTO member VALUES (1,'Han'),(2,'Seo'),(3,'Yoon'),(4,'Bae'),(5,'Noh');\nCREATE TABLE rental (rid INTEGER, mid INTEGER, item TEXT);\nINSERT INTO rental VALUES (11,2,'tent'),(12,4,'lamp'),(13,2,'chair'),(14,5,'stove');",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2026-3",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "member",
+    "columns": [
+     "mid",
+     "mname"
+    ],
+    "rows": [
+     [
+      1,
+      "Han"
+     ],
+     [
+      2,
+      "Seo"
+     ],
+     [
+      3,
+      "Yoon"
+     ],
+     [
+      4,
+      "Bae"
+     ],
+     [
+      5,
+      "Noh"
+     ]
+    ]
+   },
+   {
+    "name": "rental",
+    "columns": [
+     "rid",
+     "mid",
+     "item"
+    ],
+    "rows": [
+     [
+      11,
+      2,
+      "tent"
+     ],
+     [
+      12,
+      4,
+      "lamp"
+     ],
+     [
+      13,
+      2,
+      "chair"
+     ],
+     [
+      14,
+      5,
+      "stove"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "S6",
   "topic": "sql-sub",
   "lang": "SQL",
@@ -3126,6 +4910,342 @@ window.PROBLEMS = [
   ]
  },
  {
+  "id": "S13",
+  "topic": "sql-sub",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "조인과 평균 서브쿼리, COUNT",
+  "question": "staff, team 테이블이 아래와 같을 때, 다음 SQL문의 실행 결과를 쓰시오.",
+  "code": "SELECT COUNT(*)\nFROM staff s JOIN team t ON s.dno = t.dno\nWHERE s.pay > (SELECT AVG(pay) FROM staff);",
+  "answer": [
+   "2"
+  ],
+  "concept": "조인은 두 테이블을 조건이 맞는 행끼리 옆으로 붙이는 것이다. JOIN만 쓰면 내부 조인이라서 양쪽에 짝이 있는 행만 남는다. 서브쿼리는 SQL문 안에 괄호로 넣은 또 하나의 SELECT문이다. 여기서는 값 하나(평균)를 돌려주며, 바깥의 FROM과는 따로 staff 전체를 가지고 계산한다. COUNT(*) 는 남은 행의 수를 센다.",
+  "steps": [
+   {
+    "line": 3,
+    "state": "AVG(pay) = (450+400+500+350+200+100+800) / 7 = 400",
+    "explain": "괄호 안은 staff 일곱 행 전체의 평균이다. 팀이 없는 Ryu의 800도 들어간다."
+   },
+   {
+    "line": 2,
+    "state": "조인 결과: Han, Seo, Yoon, Moon, Bae, Nam (6행)",
+    "explain": "Ryu의 dno 40은 team에 없어 빠진다. team의 50번은 사원이 없어 빠진다."
+   },
+   {
+    "line": 3,
+    "state": "pay > 400: Han(450), Yoon(500)",
+    "explain": "Seo는 400으로 평균과 같아서 빠진다. > 는 같은 값을 넣지 않는다."
+   },
+   {
+    "line": 1,
+    "state": "결과: 2",
+    "explain": "남은 행은 사원 두 명이다."
+   }
+  ],
+  "trap": "세 군데에서 틀리기 쉽다. 평균은 조인에 걸리지 않는 Ryu까지 넣은 400이다(조인된 6명만으로 내면 다른 값이 된다). 평균과 같은 Seo(400)는 > 조건에 맞지 않는다. 그리고 세는 것은 부서의 수가 아니라 사원의 수다. 두 사람 모두 10번 팀이지만 답은 1이 아니라 2다.",
+  "order": 19,
+  "expected": null,
+  "setup": "CREATE TABLE staff (sno INTEGER, sname TEXT, dno INTEGER, pay INTEGER);\nINSERT INTO staff VALUES (1,'Han',10,450),(2,'Seo',10,400),(3,'Yoon',10,500),(4,'Moon',20,350),(5,'Bae',20,200),(6,'Nam',30,100),(7,'Ryu',40,800);\nCREATE TABLE team (dno INTEGER, tname TEXT);\nINSERT INTO team VALUES (10,'Plan'),(20,'Sales'),(30,'Design'),(50,'Audit');",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2026-1",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "sno",
+     "sname",
+     "dno",
+     "pay"
+    ],
+    "rows": [
+     [
+      1,
+      "Han",
+      10,
+      450
+     ],
+     [
+      2,
+      "Seo",
+      10,
+      400
+     ],
+     [
+      3,
+      "Yoon",
+      10,
+      500
+     ],
+     [
+      4,
+      "Moon",
+      20,
+      350
+     ],
+     [
+      5,
+      "Bae",
+      20,
+      200
+     ],
+     [
+      6,
+      "Nam",
+      30,
+      100
+     ],
+     [
+      7,
+      "Ryu",
+      40,
+      800
+     ]
+    ]
+   },
+   {
+    "name": "team",
+    "columns": [
+     "dno",
+     "tname"
+    ],
+    "rows": [
+     [
+      10,
+      "Plan"
+     ],
+     [
+      20,
+      "Sales"
+     ],
+     [
+      30,
+      "Design"
+     ],
+     [
+      50,
+      "Audit"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S15",
+  "topic": "sql-sub",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "상관 서브쿼리와 COUNT(*)",
+  "question": "staff 테이블에 다음 SQL문을 실행했을 때 출력되는 결과를 쓰시오.\n\nstaff(sid, name, team, pay)\n1 Han X 300\n2 Seo X 500\n3 Yoon X 400\n4 Moon Y 600\n5 Baek Y 200\n6 Kang Z 900",
+  "code": "SELECT COUNT(*)\nFROM staff s\nWHERE s.pay > (SELECT AVG(t.pay)\n               FROM staff t\n               WHERE t.team = s.team\n                 AND t.sid <> s.sid);",
+  "answer": [
+   "2"
+  ],
+  "concept": "서브쿼리는 SQL문 안에 괄호로 넣은 또 하나의 SELECT문이다. 안쪽 SELECT가 바깥 행의 값(s.team, s.sid)을 쓰면 상관 서브쿼리라고 하며, 바깥 행 하나마다 안쪽을 다시 계산한다. 여기서 안쪽은 '같은 팀에서 나를 뺀 사람들의 평균 급여'다. AVG는 평균을 구하는데, 계산할 행이 하나도 없으면 NULL(값이 없음)이 된다. NULL과 비교한 조건은 참이 아니므로 그 행은 빠진다. COUNT(*) 는 남은 행의 수다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "X: Han 300, Seo 500, Yoon 400 / Y: Moon 600, Baek 200 / Z: Kang 900",
+    "explain": "바깥 표 s의 행을 하나씩 본다. 안쪽 표 t는 같은 staff 표다."
+   },
+   {
+    "line": 3,
+    "state": "Han: 300 > (500+400)/2=450 → 거짓",
+    "explain": "Han을 뺀 X팀의 평균과 비교한다."
+   },
+   {
+    "line": 3,
+    "state": "Seo: 500 > (300+400)/2=350 → 참",
+    "explain": "Seo를 뺀 X팀의 평균과 비교한다."
+   },
+   {
+    "line": 3,
+    "state": "Yoon: 400 > (300+500)/2=400 → 거짓",
+    "explain": "같은 값은 크다고 하지 않는다."
+   },
+   {
+    "line": 3,
+    "state": "Moon: 600 > 200 → 참, Baek: 200 > 600 → 거짓",
+    "explain": "Y팀은 서로가 상대의 평균이다."
+   },
+   {
+    "line": 6,
+    "state": "Kang: 900 > NULL → 참이 아님",
+    "explain": "Z팀에는 Kang 말고 아무도 없어 평균이 NULL이다. 이 행은 빠진다."
+   },
+   {
+    "line": 1,
+    "state": "남은 행: Seo, Moon → 결과: 2",
+    "explain": "남은 행의 수를 센다."
+   }
+  ],
+  "trap": "혼자 있는 팀의 Kang은 급여가 가장 높지만 세지 않는다. 비교할 평균이 NULL이라 조건이 참이 되지 않기 때문이다. 평균을 표 전체나 팀 전체로 한 번만 구하지 말고, 행마다 '나를 뺀 같은 팀'으로 다시 구한다.",
+  "order": 28,
+  "expected": null,
+  "setup": "CREATE TABLE staff (sid INTEGER, name TEXT, team TEXT, pay INTEGER);\nINSERT INTO staff VALUES (1,'Han','X',300),(2,'Seo','X',500),(3,'Yoon','X',400),(4,'Moon','Y',600),(5,'Baek','Y',200),(6,'Kang','Z',900);",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2026-2",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "sid",
+     "name",
+     "team",
+     "pay"
+    ],
+    "rows": [
+     [
+      1,
+      "Han",
+      "X",
+      300
+     ],
+     [
+      2,
+      "Seo",
+      "X",
+      500
+     ],
+     [
+      3,
+      "Yoon",
+      "X",
+      400
+     ],
+     [
+      4,
+      "Moon",
+      "Y",
+      600
+     ],
+     [
+      5,
+      "Baek",
+      "Y",
+      200
+     ],
+     [
+      6,
+      "Kang",
+      "Z",
+      900
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S20",
+  "topic": "sql-sub",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "두 번 겹친 서브쿼리",
+  "question": "staff 테이블이 아래와 같을 때, 다음 SQL문의 실행 결과를 쓰시오.",
+  "code": "SELECT MAX(pay)\nFROM staff\nWHERE sid IN (SELECT sid\n              FROM staff\n              WHERE pay < (SELECT AVG(pay)\n                           FROM staff\n                           WHERE hire_year = 2024));",
+  "answer": [
+   "390"
+  ],
+  "concept": "서브쿼리는 SQL문 안의 괄호 속에 들어 있는 또 하나의 SELECT문이다. 여러 번 겹쳐 있으면 가장 안쪽부터 계산한다. AVG는 평균, MAX는 가장 큰 값을 구한다. 'IN (목록)'은 값이 목록 안에 들어 있으면 참이다.",
+  "steps": [
+   {
+    "line": 7,
+    "state": "2024년 입사: Baek 300, Do 500, Gil 400",
+    "explain": "가장 안쪽부터 본다. 2024년에 입사한 세 명만 고른다."
+   },
+   {
+    "line": 5,
+    "state": "(300 + 500 + 400) / 3 = 400",
+    "explain": "세 명의 평균이다."
+   },
+   {
+    "line": 5,
+    "state": "pay < 400: Baek(300), Cha(390), Eom(350) → sid 2, 3, 5",
+    "explain": "가운데 서브쿼리는 입사 연도와 관계없이 전체 직원 중에서 400 미만을 고른다. Gil의 400은 미만이 아니다."
+   },
+   {
+    "line": 3,
+    "state": "sid가 2, 3, 5인 행: pay 300, 390, 350",
+    "explain": "바깥 조회는 이 세 명만 본다."
+   },
+   {
+    "line": 1,
+    "state": "결과: 390",
+    "explain": "셋 중 가장 큰 값이다."
+   }
+  ],
+  "trap": "평균은 전체 직원이 아니라 2024년 입사자 세 명으로 낸다. 연도 조건을 빼고 전체 평균(약 441)으로 계산하면 400이 나와 틀린다. 부등호는 '평균 미만'(<)이다. 방향을 거꾸로 보면 700이 되고, 딱 400인 Gil은 미만에 들지 않는다.",
+  "order": 40,
+  "expected": null,
+  "setup": "CREATE TABLE staff (sid INTEGER, sname TEXT, hire_year INTEGER, pay INTEGER);\nINSERT INTO staff VALUES (1,'Ahn',2022,700),(2,'Baek',2024,300),(3,'Cha',2023,390),(4,'Do',2024,500),(5,'Eom',2022,350),(6,'Gil',2024,400),(7,'Hong',2023,450);",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2026-3",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "sid",
+     "sname",
+     "hire_year",
+     "pay"
+    ],
+    "rows": [
+     [
+      1,
+      "Ahn",
+      2022,
+      700
+     ],
+     [
+      2,
+      "Baek",
+      2024,
+      300
+     ],
+     [
+      3,
+      "Cha",
+      2023,
+      390
+     ],
+     [
+      4,
+      "Do",
+      2024,
+      500
+     ],
+     [
+      5,
+      "Eom",
+      2022,
+      350
+     ],
+     [
+      6,
+      "Gil",
+      2024,
+      400
+     ],
+     [
+      7,
+      "Hong",
+      2023,
+      450
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "S7",
   "topic": "sql-ddl",
   "lang": "SQL",
@@ -3261,6 +5381,111 @@ window.PROBLEMS = [
     "rows": []
    }
   ]
+ },
+ {
+  "id": "S12",
+  "topic": "sql-ddl",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "blank",
+  "title": "외래키 제약: 참조하는 표와 열",
+  "question": "enroll 테이블의 stu_no 열이 student 테이블의 sid 열을 참조하도록 fk_enroll_student 라는 이름의 외래키 제약을 만들려고 한다. 빈칸에 들어갈 내용을 쓰시오.",
+  "code": "CREATE TABLE enroll (\n  eno INTEGER PRIMARY KEY,\n  stu_no INTEGER,\n  subject TEXT,\n  CONSTRAINT fk_enroll_student FOREIGN KEY (stu_no) ____\n);",
+  "answer": [
+   "REFERENCES student(sid)",
+   "REFERENCES student (sid)"
+  ],
+  "concept": "제약은 테이블에 들어갈 수 있는 값을 정해 두는 규칙이다. 외래키는 다른 테이블의 값을 가리키는 열이고, 외래키 제약은 그 열에 상대 테이블에 있는 값만 들어가게 한다. 'CONSTRAINT 제약 이름 FOREIGN KEY (내 열) REFERENCES 상대 테이블(상대 열)' 순서로 쓴다.",
+  "steps": [
+   {
+    "line": 1,
+    "state": "만드는 테이블: enroll",
+    "explain": "외래키를 가지는 쪽이다."
+   },
+   {
+    "line": 3,
+    "state": "stu_no: 학생 번호",
+    "explain": "student 테이블의 sid를 가리킬 열이다."
+   },
+   {
+    "line": 5,
+    "state": "CONSTRAINT fk_enroll_student",
+    "explain": "CONSTRAINT 뒤에는 제약에 붙일 이름이 온다."
+   },
+   {
+    "line": 5,
+    "state": "FOREIGN KEY (stu_no)",
+    "explain": "FOREIGN KEY 뒤 괄호에는 지금 만드는 테이블의 열을 쓴다."
+   },
+   {
+    "line": 5,
+    "state": "REFERENCES student(sid) → 참조 확인: student stu_no sid",
+    "explain": "REFERENCES 뒤에는 상대 테이블과 그 테이블의 열을 쓴다. 상대 테이블 student, 내 열 stu_no, 상대 열 sid."
+   }
+  ],
+  "trap": "두 열의 이름이 다르다. FOREIGN KEY 괄호에는 내 테이블의 열 stu_no, REFERENCES 뒤 괄호에는 상대 테이블의 열 sid가 온다. REFERENCES student(stu_no) 라고 쓰면 틀린다. student에는 stu_no라는 열이 없다.",
+  "order": 18,
+  "expected": "student stu_no sid",
+  "setup": "CREATE TABLE student (sid INTEGER PRIMARY KEY, sname TEXT);",
+  "check": "SELECT \"table\", \"from\", \"to\" FROM pragma_foreign_key_list('enroll')",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2026-1",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "student",
+    "columns": [
+     "sid",
+     "sname"
+    ],
+    "rows": []
+   }
+  ]
+ },
+ {
+  "id": "S17",
+  "topic": "sql-ddl",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "blank",
+  "title": "도메인 정의 빈칸",
+  "question": "'A', 'B', 'C', 'D' 중 하나만 넣을 수 있고, 값을 주지 않으면 'C'가 들어가는 한 글자짜리 자료형 GRADE_TYPE을 만들려고 한다. 빈칸에 들어갈 키워드를 쓰시오.",
+  "code": "CREATE ____ GRADE_TYPE CHAR(1)\n  DEFAULT 'C'\n  CONSTRAINT VALID_GRADE CHECK (VALUE IN ('A', 'B', 'C', 'D'));",
+  "answer": [
+   "DOMAIN"
+  ],
+  "concept": "도메인은 한 열에 넣을 수 있는 값의 범위다. CREATE DOMAIN은 자료형에 조건을 붙여 새 자료형처럼 이름을 지어 두는 문장이다. 'CREATE DOMAIN 이름 자료형' 뒤에 DEFAULT(값을 주지 않았을 때 넣을 값)와 CHECK(지켜야 할 조건)를 쓴다. 도메인의 CHECK 안에서는 아직 열 이름이 없으므로 들어올 값을 VALUE라고 쓴다. 만든 도메인은 표를 만들 때 열의 자료형 자리에 쓴다.",
+  "steps": [
+   {
+    "line": 1,
+    "state": "GRADE_TYPE: 한 글자 문자",
+    "explain": "CREATE 뒤에 만들 것의 종류를 쓴다. 값의 범위를 정한 자료형이므로 DOMAIN이다."
+   },
+   {
+    "line": 2,
+    "state": "기본값: 'C'",
+    "explain": "값을 주지 않으면 'C'가 들어간다."
+   },
+   {
+    "line": 3,
+    "state": "허용 값: 'A', 'B', 'C', 'D' / 제약 이름: VALID_GRADE",
+    "explain": "CONSTRAINT 뒤는 제약에 붙인 이름이다. VALUE는 들어올 값을 가리킨다."
+   },
+   {
+    "line": 1,
+    "state": "도메인 GRADE_TYPE이 만들어짐",
+    "explain": "실행 결과로 나오는 행은 없다. 빈칸의 답은 DOMAIN이다."
+   }
+  ],
+  "trap": "빈칸에 CONSTRAINT나 DEFAULT를 쓰지 않는다. 둘은 도메인 안에서 제약의 이름과 기본값을 정하는 말이고 이미 아래 줄에 있다. CREATE 바로 뒤에는 TABLE, VIEW, INDEX, DOMAIN처럼 만들 것의 종류가 온다. CHECK 안의 VALUE를 열 이름이나 VALUES로 쓰는 것도 자주 틀린다.",
+  "order": 30,
+  "expected": "도메인 GRADE_TYPE이 만들어짐",
+  "setup": null,
+  "set": null,
+  "dbms": "표준 SQL",
+  "exam": "2026-2",
+  "verified": "manual"
  }
 ];
 window.LESSONS = [
