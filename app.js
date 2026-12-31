@@ -248,7 +248,12 @@
       h("span", { class: "lec-no", "aria-hidden": "true", text: (n < 10 ? "0" : "") + n }),
       h("span", { class: "lec-t" }, [
         h("span", { class: "lec-n", text: t.name }),
-        h("span", { class: "lec-m", text: t.week + "주차 · 문제 " + st.ok + "/" + st.problems })
+        // 묶음마다 줄이 꺾이지 않게 나눠 둔다. 좁으면 묶음 사이에서만 줄이 바뀐다.
+        h("span", { class: "lec-m" }, [
+          h("span", { text: t.week + "주차 · " }),
+          st.lesson.total ? h("span", { text: "수업 " + st.lesson.done + "/" + st.lesson.total + " · " }) : null,
+          h("span", { text: "문제 " + st.ok + "/" + st.problems })
+        ])
       ])
     ]), checkBtn(t, true)]);
   }
@@ -402,13 +407,14 @@
   }
 
   // ---------------------------------------------------------------- 과정 소개
-  function problemRow(p, mark) {
+  // noExam: 회차 화면처럼 모든 줄이 같은 회차일 때 회차 태그를 뺀다.
+  function problemRow(p, mark, noExam) {
     var st = typeof mark === "string" ? mark : statusOf(p.id);
     return h("li", {}, h("a", { class: "row", href: "#/p/" + p.id }, [
       icon(st, "st st-" + st, STATUS_LABEL[st]),
       h("span", { class: "row-t", text: p.title }),
       h("span", { class: "row-tags" }, [
-        p.exam ? h("span", { class: "tag tag-exam", text: p.exam.slice(2, 4) + "년 " + p.exam.slice(5) + "회" }) : null,
+        p.exam && noExam !== true ? h("span", { class: "tag tag-exam", text: p.exam.slice(2, 4) + "년 " + p.exam.slice(5) + "회" }) : null,
         p.kind !== "output" ? h("span", { class: "tag", text: KIND[p.kind] }) : null,
         h("span", { class: "lv-" + p.level, text: LEVEL[p.level] })
       ])
@@ -687,10 +693,11 @@
     show(p.title, [
       head,
       h("h1", { class: "p-title", text: p.title }),
-      h("p", { class: "p-meta" }, [
-        LEVEL[p.level] + " · " + KIND[p.kind] + " · " + t.week + "주차 · ",
+      h("p", { class: "p-meta p-meta-l" }, [
+        h("span", { text: LEVEL[p.level] + " · " + KIND[p.kind] + " · " + t.week + "주차" }),
+        h("span", { class: "p-meta-sep p-meta-sep1", "aria-hidden": "true", text: "·" }),
         p.exam ? h("a", { href: "#/exam/" + p.exam, text: examLabel(p.exam) + " 유형" }) : null,
-        p.exam ? " · " : null,
+        p.exam ? h("span", { class: "p-meta-sep", "aria-hidden": "true", text: "·" }) : null,
         h("a", { href: "#/topic/" + t.id, text: t.name + " 개념 수업" })
       ]),
       h("div", { class: "p-grid" }, [
@@ -1016,7 +1023,7 @@
           h("h2", { class: "topic-n", text: lang }),
           h("span", { class: "topic-p", text: countOk(ps) + "/" + ps.length + " 정답" })
         ]),
-        h("ul", { class: "rows" }, ps.map(problemRow))
+        h("ul", { class: "rows" }, ps.map(function (p) { return problemRow(p, null, true); }))
       ]));
     });
     nodes.push(h("div", { class: "resume lesson-next" }, [

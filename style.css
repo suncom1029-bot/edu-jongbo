@@ -509,3 +509,22 @@ code { padding: 1px 5px; border-radius: 4px; background: var(--code-bg); border:
 .part-done .check-h { color: var(--ok); }
 .card-s progress { width: 100%; }
 .tag-next { border-color: var(--ink-2); color: var(--ink); }
+
+/* 목차 항목 줄의 진도: 묶음(주차, 수업, 문제) 안에서는 줄이 꺾이지 않는다. */
+.lec-m { display: flex; flex-wrap: wrap; gap: 0 4px; }
+.lec-m span { white-space: nowrap; }
+
+/* 문제 화면 부가 정보 줄: 링크의 터치 영역을 넓히되 줄 높이는 그대로 둔다. */
+.p-meta-l { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
+.p-meta-l a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+@media (max-width: 899px) {
+  /* 좁은 화면에서는 정보 한 줄, 링크 한 줄로 나눠 링크끼리 위아래로 겹치지 않게 한다. */
+  .p-meta-l > span:first-child { flex-basis: 100%; }
+  .p-meta-sep1 { display: none; }
+  .p-meta-l a { margin-block: -4px; }
+}
+
+/* 휴대폰: 확인 문제 상자를 화면 폭에 맞춰 코드가 본문 코드와 같은 폭으로 보이게 한다. */
+@media (max-width: 480px) {
+  .check { margin-inline: -16px; padding-inline: 16px; border-inline: 0; border-radius: 0; }
+}
