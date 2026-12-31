@@ -212,6 +212,10 @@ window.PROBLEMS = [
     "explain": "반복이 끝난 뒤 sum을 출력한다."
    }
   ],
+  "focus": [
+   5,
+   6
+  ],
   "trap": "i <= 10 이므로 10까지 검사한다. 10은 3의 배수가 아니어서 더하지 않는다. 범위의 끝 값을 포함하는지 먼저 확인한다.",
   "order": 1,
   "expected": null,
@@ -275,6 +279,10 @@ window.PROBLEMS = [
     "explain": "r을 출력한다."
    }
   ],
+  "focus": [
+   6,
+   7
+  ],
   "trap": "r = r * 10 + n % 10 에서 곱셈과 나머지 연산이 덧셈보다 먼저 계산된다. 6행과 7행의 순서를 바꿔 읽지 않는다.",
   "order": 2,
   "expected": null,
@@ -328,6 +336,10 @@ window.PROBLEMS = [
     "explain": "break로 나왔으므로 i는 13이다."
    }
   ],
+  "focus": [
+   8,
+   9
+  ],
   "trap": "i > 11 은 11을 포함하지 않는다. 그래서 11까지 더한다. 또 break로 나온 뒤의 i는 21이 아니라 break가 일어난 13이다.",
   "order": 3,
   "expected": null,
@@ -375,6 +387,10 @@ window.PROBLEMS = [
     "state": "출력: 12 -3",
     "explain": "a[4] - a[1] 은 6 - 9 = -3."
    }
+  ],
+  "focus": [
+   6,
+   8
   ],
   "trap": "인덱스는 0부터다. a[1]은 첫 번째 값 4가 아니라 두 번째 값 9다.",
   "order": 1,
@@ -429,6 +445,10 @@ window.PROBLEMS = [
     "explain": "최댓값과 마지막으로 바뀐 위치를 출력한다."
    }
   ],
+  "focus": [
+   7,
+   9
+  ],
   "trap": "비교가 > 가 아니라 >= 다. 같은 값이 다시 나와도 위치가 바뀌므로 1이 아니라 3이 출력된다.",
   "order": 2,
   "expected": null,
@@ -476,6 +496,9 @@ window.PROBLEMS = [
     "state": "출력: 25",
     "explain": "1 + 3 + 5 + 7 + 9 = 25."
    }
+  ],
+  "focus": [
+   8
   ],
   "trap": "가운데 칸 a[1][1]은 두 대각선에 모두 속하지만, if문은 한 번만 실행되므로 5를 두 번 더하지 않는다.",
   "order": 3,
@@ -535,6 +558,9 @@ window.PROBLEMS = [
     "explain": "2회전만 했으므로 2와 1은 아직 정렬되지 않았다."
    }
   ],
+  "focus": [
+   5
+  ],
   "trap": "바깥 반복이 i < 2 라서 2회전에서 멈춘다. 완전히 정렬된 1 2 4 5 8 을 쓰면 틀린다.",
   "order": 4,
   "expected": null,
@@ -588,6 +614,9 @@ window.PROBLEMS = [
     "state": "출력: 9 7 4 3 1",
     "explain": "내림차순으로 정렬되었다."
    }
+  ],
+  "focus": [
+   8
   ],
   "trap": "< 를 넣으면 작은 값부터 놓는 오름차순(1 3 4 7 9)이 된다. 출력 결과를 보고 방향을 정한다.",
   "expected": "9 7 4 3 1",
@@ -652,6 +681,10 @@ window.PROBLEMS = [
     "explain": "%c 는 글자 하나를 출력한다. 여섯 글자가 붙어서 나온다."
    }
   ],
+  "focus": [
+   8,
+   10
+  ],
   "trap": "배열 전체를 알파벳 순서로 정렬하는 코드가 아니다. J보다 큰 글자가 처음 나오는 자리에 끼워 넣을 뿐이므로 앞쪽의 F, B는 순서가 그대로다. BFHJKM이라고 쓰면 틀린다. 첫 줄은 글자가 아니라 두 글자의 번호 차이인 11이다.",
   "order": 100,
   "expected": null,
@@ -695,6 +728,9 @@ window.PROBLEMS = [
     "state": "출력: 8 14 6 48 6",
     "explain": "첫 printf 끝의 공백 뒤에 이어서 출력된다."
    }
+  ],
+  "focus": [
+   5
   ],
   "trap": "^ 는 거듭제곱이 아니다. 12 ^ 10 을 12의 10제곱으로 읽지 않는다.",
   "order": 1,
@@ -743,6 +779,9 @@ window.PROBLEMS = [
     "state": "출력: 18",
     "explain": "4 + 6 + 8 = 18."
    }
+  ],
+  "focus": [
+   4
   ],
   "trap": "static int c = 0; 은 호출할 때마다 실행되는 것이 아니다. 매번 0으로 돌아간다고 보면 12가 나와 틀린다.",
   "order": 2,
@@ -796,6 +835,10 @@ window.PROBLEMS = [
     "state": "출력: 16 13",
     "explain": "f(6) = 6 + 4 + 2 + 1 = 13."
    }
+  ],
+  "focus": [
+   4,
+   5
   ],
   "trap": "f(0)은 0이 아니라 1을 돌려준다. 종료 조건이 돌려주는 값을 꼭 확인한다.",
   "order": 3,
@@ -854,6 +897,10 @@ window.PROBLEMS = [
     "state": "g(6) = 0 + 1 → 출력: 1",
     "explain": "두 갈래의 값을 더해 출력한다."
    }
+  ],
+  "focus": [
+   4,
+   5
   ],
   "trap": "g(-1)은 0이 아니라 -1을 돌려준다. 종료 조건이 return 0 이 아니라 return n 이기 때문이다. 음수를 0으로 보면 g(2)가 0이 되어 답을 2로 틀린다. 호출을 나무 모양으로 모두 적어 빠뜨린 갈래가 없는지 확인한다.",
   "order": 22,
@@ -914,6 +961,10 @@ window.PROBLEMS = [
     "explain": "정수 하나가 출력된다."
    }
   ],
+  "focus": [
+   6,
+   7
+  ],
   "trap": "c ^ c >> 1 을 왼쪽부터 (c ^ c) >> 1 로 계산하면 0이 되어 틀린다. >> 가 먼저다. 또 c는 5이므로 c < 5 는 거짓이다. 같은 값은 작다고 하지 않는다. 그래서 c + a = 14가 아니라 c * a = 45가 출력된다.",
   "order": 143,
   "expected": null,
@@ -973,6 +1024,10 @@ window.PROBLEMS = [
     "explain": "세 값을 더해 출력한다."
    }
   ],
+  "focus": [
+   6,
+   11
+  ],
   "trap": "if 안에서 참·거짓을 정하는 것은 a < b 의 결과가 아니라 조건 연산자가 골라 준 값이다. 첫 if는 a < b 가 거짓이라 b(0)가 골라지고, 0이라서 else가 실행된다. 둘째 if도 a > c 는 거짓이지만 골라진 c(84)가 0이 아니라서 안쪽 문장이 실행된다. << 2 를 2배로 계산하는 실수도 많다. 4배다.",
   "order": 160,
   "expected": null,
@@ -1027,6 +1082,10 @@ window.PROBLEMS = [
     "explain": "total과 main의 n을 공백 하나를 두고 출력한다."
    }
   ],
+  "focus": [
+   4,
+   13
+  ],
   "trap": "step을 부를 때마다 n이 1에서 다시 시작한다고 보면 3 + 3 + 3 = 9가 되어 틀린다. static 변수는 값이 남는다. 그리고 main의 n-- 는 step의 n에 아무 영향이 없다. 두 n은 다른 변수다.",
   "order": 200,
   "expected": null,
@@ -1080,6 +1139,10 @@ window.PROBLEMS = [
     "state": "출력: cup 9000 17000",
     "explain": "p->name 은 cup, (p + 1) 은 list[2]이므로 9000."
    }
+  ],
+  "focus": [
+   17,
+   18
   ],
   "trap": "반복문이 끝난 뒤 p는 배열 끝을 지나 있다. 17행에서 다시 옮겼으므로 p->name 은 pen이 아니라 cup이다.",
   "order": 1,
@@ -1143,6 +1206,10 @@ window.PROBLEMS = [
     "state": "출력: ab 41",
     "explain": "%x 는 0x를 붙이지 않고 소문자로 출력한다."
    }
+  ],
+  "focus": [
+   15,
+   16
   ],
   "trap": "10진수 그대로 171 65 라고 쓰면 틀린다. %x 는 16진수로 출력한다. 앞에 0x도 붙지 않으므로 0xab 가 아니라 ab 다. 또 한 칸은 v + t.base 에서, 또 한 칸은 next 안에서 움직이므로 q는 v[1]이 아니라 v[2]를 가리킨다.",
   "order": 11,
@@ -1208,6 +1275,11 @@ window.PROBLEMS = [
     "explain": "q->calc(q->qty)는 40이고 p->qty는 10이다. 계산만 하고 저장하지 않으므로 box[2].qty는 20 그대로다."
    }
   ],
+  "focus": [
+   17,
+   18,
+   20
+  ],
   "trap": "q = p 뒤에 p-- 를 해도 q는 따라 움직이지 않는다. q도 box[1]을 가리킨다고 보면 20행에서 box[1]을 다시 고치게 되어 답이 달라진다. 또 20행에서 부르는 함수는 q쪽 것이고 넣는 값은 p쪽 것이다.",
   "order": 30,
   "expected": null,
@@ -1266,6 +1338,10 @@ window.PROBLEMS = [
     "state": "출력: 136",
     "explain": "%d 이므로 10진수로 출력한다."
    }
+  ],
+  "focus": [
+   9,
+   24
   ],
   "trap": "16진수를 그대로 더하거나 10진수로만 바꿔서 더하면 틀린다. 값마다 2진수로 바꿔 0x3C와 자리별로 AND를 한 뒤에 더해야 한다. 출력은 %d 이므로 16진수 88이 아니라 10진수 136이다.",
   "order": 103,
@@ -1326,6 +1402,10 @@ window.PROBLEMS = [
     "explain": "공백으로 띄워 출력한다."
    }
   ],
+  "focus": [
+   14,
+   16
+  ],
   "trap": "변수를 만든 순서(x, y, z)나 13번째 줄의 첫 연결대로 4 7 9 라고 쓰면 틀린다. 14번째 줄이 next를 덮어썼으므로 마지막 연결 y → x → z 를 따라가야 한다. 출발점도 x가 아니라 cur이 가리키는 y다. 답은 공백으로 띄워 쓴다.",
   "order": 122,
   "expected": null,
@@ -1379,6 +1459,10 @@ window.PROBLEMS = [
     "state": "출력: AR",
     "explain": "%s 는 A부터 문자열 끝까지 출력한다."
    }
+  ],
+  "focus": [
+   11,
+   12
   ],
   "trap": "p는 box[2]에서 한 칸 앞으로 옮겨져 box[1]을 가리킨다. SUN으로 계산하면 틀린다. 그리고 %s 는 한 글자가 아니라 그 위치부터 끝까지 출력하므로 A가 아니라 AR이다. p->s + 2 는 문자열에 숫자를 이어 붙이는 것이 아니라 시작 위치를 두 글자 뒤로 옮기는 것이다.",
   "order": 140,
@@ -1434,6 +1518,11 @@ window.PROBLEMS = [
     "explain": "%d 자리에 id, %.2f 자리에 point가 소수 둘째 자리까지 들어간다."
    }
   ],
+  "focus": [
+   14,
+   21,
+   29
+  ],
   "trap": "쓰려는 값 900이 가진 값 800보다 커서 if 조건이 거짓이다. 그래서 800 - 900이 아니라 800 + 900 = 1700이 된다. grow(1.5, 2)는 1.5 × 2 = 3이 아니라 1.5 × 1.5 = 2.25다. 마지막에 %.2f 이므로 3825가 아니라 3825.00으로 적고, 가운데 and와 공백도 그대로 써야 한다.",
   "order": 162,
   "expected": null,
@@ -1488,6 +1577,10 @@ window.PROBLEMS = [
     "explain": "x와 y를 출력한다."
    }
   ],
+  "focus": [
+   4,
+   11
+  ],
   "trap": "두 번째 호출에서는 인수의 순서가 바뀐다. a에는 이미 17로 바뀐 y가 들어간다.",
   "order": 1,
   "expected": null,
@@ -1536,6 +1629,10 @@ window.PROBLEMS = [
     "explain": "a[1]은 바뀐 적이 없어 20이다."
    }
   ],
+  "focus": [
+   6,
+   8
+  ],
   "trap": "*p++ 는 값을 1 늘리는 것이 아니라 포인터를 옮긴다. 그래서 a[1]은 21이 되지 않는다.",
   "order": 2,
   "expected": null,
@@ -1583,6 +1680,10 @@ window.PROBLEMS = [
     "state": "출력: 4 for 5",
     "explain": "p부터 읽으면 for, s의 길이는 infor 5글자다."
    }
+  ],
+  "focus": [
+   6,
+   12
   ],
   "trap": "p[3]은 s[3]이 아니라 s[5]다. p가 이미 2칸 뒤에서 시작하기 때문이다.",
   "order": 3,
@@ -1642,6 +1743,9 @@ window.PROBLEMS = [
     "explain": "q - ops 는 q가 가리키는 칸 번호 1이다."
    }
   ],
+  "focus": [
+   16
+  ],
   "trap": "함수는 p 쪽에서, 숫자는 q 쪽에서 가져온다. 같은 칸의 fn과 k를 짝지어 add(1, 2)로 계산하면 틀린다.",
   "order": 4,
   "expected": null,
@@ -1694,6 +1798,10 @@ window.PROBLEMS = [
     "state": "출력: 114 13 114 3",
     "explain": "*p 와 a[3]은 같은 칸이고, p - a 는 칸 번호 3이다."
    }
+  ],
+  "focus": [
+   9,
+   10
   ],
   "trap": "fake는 p를 옮기지 못하지만 a[3]의 값은 바꾼다. '값 전달이니 아무것도 안 바뀐다'고 보면 a[3]을 14로 잘못 계산한다.",
   "order": 5,
@@ -1753,6 +1861,10 @@ window.PROBLEMS = [
     "explain": "%.2f 이므로 소수 둘째 자리까지 채워 쓴다."
    }
   ],
+  "focus": [
+   19,
+   20
+  ],
   "trap": "두 함수는 쓰는 방법만 다르고 같은 평균 5.75를 돌려준다. 그래서 답은 5.75가 아니라 두 배인 11.5다. 또 %.2f 는 둘째 자리까지 꼭 쓰므로 11.5가 아니라 11.50으로 적어야 한다.",
   "order": 10,
   "expected": null,
@@ -1806,6 +1918,11 @@ window.PROBLEMS = [
     "state": "출력: 1: 7 / 2: 14 / 3: 11 / 4: 10",
     "explain": "d[3] + *d 는 7 + 3 = 10 이다. 네 줄이 출력된다."
    }
+  ],
+  "focus": [
+   3,
+   18,
+   21
   ],
   "trap": "addTen은 값을 받았으므로 x를 바꾸지 못한다. 1번을 17로 쓰면 틀린다. 함수 이름이나 하는 일이 아니라 매개변수에 * 가 있는지, 호출할 때 & 를 붙였는지를 본다. 두 번째 shift는 d + 1 에서 시작하므로 2칸 뒤가 d[2]가 아니라 d[3]이다.",
   "order": 21,
@@ -1866,6 +1983,10 @@ window.PROBLEMS = [
     "explain": "r과 box.sum을 출력한다."
    }
   ],
+  "focus": [
+   20,
+   21
+  ],
   "trap": "함수를 두 번 불렀고, 두 번 모두 같은 box를 고친다. 두 번째 호출을 10+7=17 에서 시작하면 틀린다. r에는 마지막(두 번째) 호출의 결과만 남는다.",
   "order": 32,
   "expected": null,
@@ -1924,6 +2045,9 @@ window.PROBLEMS = [
     "state": "출력: -11",
     "explain": "3 - 8 + 6 - 9 + 1 - 4 = -11"
    }
+  ],
+  "focus": [
+   6
   ],
   "trap": "src의 값이 앞에서부터 차례로 들어가지 않는다. 앞의 세 값은 1번 줄에, 뒤의 세 값은 0번 줄에 들어가고 칸도 두 칸씩 밀려 들어간다. 표를 먼저 정확히 그린 뒤에 더하고 빼야 한다. 답이 음수인 것도 빠뜨리지 않는다.",
   "order": 101,
@@ -1984,6 +2108,11 @@ window.PROBLEMS = [
     "explain": "세 값을 공백으로 띄워 출력한다."
    }
   ],
+  "focus": [
+   13,
+   14,
+   15
+  ],
   "trap": "(*pp)++ 가 옮기는 것은 pp가 아니라 p다. 그 뒤의 (*pp)->c 는 g[0]이 아니라 g[1]의 c를 바꾼다. 또 13번째 줄은 두 칸을 맞바꾸는 것이 아니라 복사다. g[2]는 {9, 3} 그대로이고 g[0]만 {9, 3}으로 바뀐다.",
   "order": 121,
   "expected": null,
@@ -2037,6 +2166,10 @@ window.PROBLEMS = [
     "state": "출력: AO",
     "explain": "두 글자를 붙여 출력한다."
    }
+  ],
+  "focus": [
+   6,
+   8
   ],
   "trap": "반복이 끝났을 때 n은 마지막 글자 D의 번호 7이 아니라 널 문자의 번호 8이다. 그래서 w[n - 3] 은 w[4] 가 아니라 w[5] 다. 칸 번호를 1부터 세면 한 칸씩 밀려 틀린다.",
   "order": 141,
@@ -2096,6 +2229,10 @@ window.PROBLEMS = [
     "state": "출력: DABE",
     "explain": "네 글자가 붙어서 출력된다."
    }
+  ],
+  "focus": [
+   18,
+   20
   ],
   "trap": "i가 0이 아니라 1에서 시작한다. 칸 번호는 0부터 세므로 1번 칸은 둘째 글자다. 그래서 SROYK가 아니라 DABE다. 또 뒤집기 전의 문자열 KEYBOARDS에서 고르면 EBAD가 되어 틀린다. flip은 위치를 받아 원래 배열을 직접 바꾼다.",
   "order": 161,
@@ -2161,6 +2298,11 @@ window.PROBLEMS = [
     "explain": "공백 두 개도 그대로 나온다."
    }
   ],
+  "focus": [
+   10,
+   12,
+   14
+  ],
   "trap": "대문자, 소문자, 숫자마다 미는 칸 수가 다르다(4, 7, 6). 끝을 넘어가면 처음으로 돌아오는 것을 잊지 않는다. Y에서 4칸은 C이고, 7 + 6은 13이 아니라 3이다. 공백도 출력되므로 답에 공백을 빼고 Cv8e3으로 쓰면 틀린다.",
   "order": 163,
   "expected": null,
@@ -2219,6 +2361,10 @@ window.PROBLEMS = [
     "state": "출력: 12",
     "explain": "total을 출력한다."
    }
+  ],
+  "focus": [
+   9,
+   18
   ],
   "trap": "buf에 원래 9글자가 있었다고 k를 8까지 돌리면 틀린다. put이 다섯째 칸에 '\\0'을 넣었으므로 buf는 4글자짜리 \"moon\"이다. 또 더하는 값은 글자가 아니라 칸 번호의 두 배다.",
   "order": 180,
@@ -2279,6 +2425,10 @@ window.PROBLEMS = [
     "explain": "r을 출력한다."
    }
   ],
+  "focus": [
+   5,
+   6
+  ],
   "trap": "row[0]이 g[0]을 가리킨다고 생각하면 틀린다. 중괄호 안의 순서대로 row[0]은 g[2], row[1]은 g[0]이다. **row 도 g의 맨 첫 값 2가 아니라 g[2][0]인 18이다.",
   "order": 181,
   "expected": null,
@@ -2337,6 +2487,11 @@ window.PROBLEMS = [
     "state": "q - p = 44 - 7 = 37 → 출력: 37",
     "explain": "q에서 p를 뺀 값을 출력한다."
    }
+  ],
+  "focus": [
+   12,
+   16,
+   18
   ],
   "trap": "change가 p와 q를 바꿨다고 보고 case 30부터 시작하면 틀린다. 값만 넘겼으므로 p는 7 그대로다. 또 case 7에서 멈추지 않는다. break가 없어서 case 3의 q += 10 까지 실행한다.",
   "order": 182,
@@ -2397,6 +2552,9 @@ window.PROBLEMS = [
     "explain": "함수에서 고친 값이 main의 배열에 그대로 남아 있다."
    }
   ],
+  "focus": [
+   5
+  ],
   "trap": "*(*q + i) 를 '첫 칸의 값에 i를 더한 것'으로 읽으면 틀린다. 괄호 안에서 위치를 i칸 옮긴 다음 그 칸의 값을 꺼낸다. 계산 순서도 조심한다. 값에 먼저 2를 곱하고, i를 더하고, 마지막에 5로 나눈 나머지를 구한다.",
   "order": 202,
   "expected": null,
@@ -2451,6 +2609,11 @@ window.PROBLEMS = [
     "explain": "s를 출력한다."
    }
   ],
+  "focus": [
+   10,
+   11,
+   15
+  ],
   "trap": "방문 순서는 a, b, c가 아니라 a, c, b다. 순서를 틀리면 30이 나온다.",
   "order": 1,
   "expected": null,
@@ -2503,6 +2666,9 @@ window.PROBLEMS = [
     "state": "출력: 2 1 9",
     "explain": "마지막 pop은 9를 꺼낸다."
    }
+  ],
+  "focus": [
+   14
   ],
   "trap": "pop을 한 값은 스택에서 사라진다. 14행에서 7이 빠진 뒤 9가 들어간다는 점을 놓치면 마지막 값이 달라진다.",
   "order": 2,
@@ -2561,6 +2727,10 @@ window.PROBLEMS = [
     "state": "출력: 7 5",
     "explain": "세 번째 노드의 값과 전체 노드 수를 출력한다."
    }
+  ],
+  "focus": [
+   13,
+   14
   ],
   "trap": "세는 순서는 a, b, d 가 아니라 d, b, a, c, e 다. cnt++ 가 왼쪽 호출 뒤에 있기 때문이다.",
   "order": 3,
@@ -2630,6 +2800,10 @@ window.PROBLEMS = [
     "explain": "네 번째로 센 노드의 값과 전체 노드 수를 출력한다."
    }
   ],
+  "focus": [
+   14,
+   15
+  ],
   "trap": "세는 순서는 12, 35, 18, 27, 41, 50 이다. 세는 줄이 두 자식 호출보다 뒤에 있어서, 맨 위의 root가 가장 마지막에 세어진다. 위에서부터 50, 18, 12, 35 로 세면 35라고 틀린다. ++seq 는 늘린 뒤에 비교하므로 seq가 3일 때 들어온 노드가 네 번째다.",
   "order": 20,
   "expected": null,
@@ -2689,6 +2863,10 @@ window.PROBLEMS = [
     "explain": "seq가 3일 때만 출력하므로 한 글자만 나온다."
    }
   ],
+  "focus": [
+   13,
+   14
+  ],
   "trap": "방문 순서는 T, M, G, R, K 다. 위에서부터 층별로 T, M, R 로 세면 R이 되어 틀린다. seq++ 가 두 재귀 호출보다 앞에 있으니 자기를 먼저 센다. M의 왼쪽처럼 NULL인 자리는 12행에서 바로 돌아가므로 세지 않는다.",
   "order": 31,
   "expected": null,
@@ -2747,6 +2925,11 @@ window.PROBLEMS = [
     "state": "출력: dbeca",
     "explain": "head부터 next를 따라가며 글자를 출력한다."
    }
+  ],
+  "focus": [
+   11,
+   19,
+   20
   ],
   "trap": "넣은 순서 abcde가 아니라 거꾸로 edcba에서 시작한다. pull은 두 노드를 맞바꾸는 것이 아니라 찾은 노드 하나를 빼서 맨 앞에 붙이는 것이다. 그래서 나머지 노드의 순서는 그대로 유지된다. 두 번째 pull은 첫 번째 pull이 끝난 뒤의 리스트에서 한다.",
   "order": 102,
@@ -2812,6 +2995,10 @@ window.PROBLEMS = [
     "explain": "x, y, tail을 공백으로 띄워 출력한다."
    }
   ],
+  "focus": [
+   11,
+   22
+  ],
   "trap": "처음에 넣은 5는 22번째 줄의 take에서 이미 나갔다. 돌려받은 값을 쓰지 않아도 head는 늘어난다. 그래서 x는 5가 아니라 8이다. 또 tail은 4가 되지 않는다. % 4 때문에 0으로 돌아가고, 9를 넣은 뒤에는 1이다. 9는 맨 뒤가 아니라 0번 칸에 들어간다는 점도 확인한다.",
   "order": 120,
   "expected": null,
@@ -2875,6 +3062,10 @@ window.PROBLEMS = [
     "state": "출력: EDOC",
     "explain": "넣은 순서와 반대로 나온다."
    }
+  ],
+  "focus": [
+   13,
+   14
   ],
   "trap": "새 칸을 뒤에 붙이는 것이 아니라 앞에 끼워 넣으므로 글자가 넣은 순서의 반대로 나온다. CODE라고 쓰면 틀린다. n->ch = *s++ 에서 ++ 는 글자를 꺼낸 다음에 적용되므로 첫 글자 C도 빠지지 않고 들어간다.",
   "order": 123,
@@ -2940,6 +3131,11 @@ window.PROBLEMS = [
     "explain": "%u 로 출력한다."
    }
   ],
+  "focus": [
+   13,
+   16,
+   18
+  ],
   "trap": "노드를 만든 순서(a, b, c)가 아니라 next 로 이은 순서(c, a, b)로 따라가야 한다. acc는 0이 아니라 1에서 시작한다. ^ 는 거듭제곱이 아니라 비트끼리 비교하는 XOR다. 49 ^ 21 을 49의 21제곱으로 생각하면 안 된다.",
   "order": 142,
   "expected": null,
@@ -2998,6 +3194,11 @@ window.PROBLEMS = [
     "state": "9 + 4 = 13 → 출력: 13",
     "explain": "두 값을 더해 출력한다."
    }
+  ],
+  "focus": [
+   13,
+   14,
+   15
   ],
   "trap": "변수를 만든 순서(x, y, z)대로 이어졌다고 생각하면 틀린다. 이어진 순서는 z → x → y다. top->next 는 y가 아니라 x이고, top->next->next 가 y다.",
   "order": 183,
@@ -3058,6 +3259,11 @@ window.PROBLEMS = [
     "explain": "a부터 next 를 따라가며 값을 붙여 출력한다."
    }
   ],
+  "focus": [
+   10,
+   17,
+   18
+  ],
   "trap": "a, b, c, d, e 순서로 이어져 있다고 보면 틀린다. 17~18번 줄에서 이은 순서는 a, d, b, e, c다. 또 한 번 바꾼 뒤 한 칸이 아니라 두 칸을 건너뛰므로, 바꾼 값을 다시 옆 칸과 바꾸지 않는다. 노드가 홀수 개라 마지막 c는 바뀌지 않는다.",
   "order": 201,
   "expected": null,
@@ -3101,6 +3307,10 @@ window.PROBLEMS = [
     "state": "출력: 30 12",
     "explain": "숫자와 문자열을 + 로 이으면 문자열이 된다."
    }
+  ],
+  "focus": [
+   5,
+   7
   ],
   "trap": "6은 3의 배수지만 짝수라서 첫 조건에서 끝난다. b에 6을 더하면 18이 되어 틀린다.",
   "order": 1,
@@ -3159,6 +3369,10 @@ window.PROBLEMS = [
     "state": "출력: 7R34 / R712 / R71",
     "explain": "세 줄이 출력된다."
    }
+  ],
+  "focus": [
+   5,
+   7
   ],
   "trap": "5행을 34R34 로 쓰면 틀린다. 문자열보다 앞에 있는 3과 4는 숫자끼리라 먼저 더해져 7이 된다. 반대로 문자열 뒤의 3과 4는 더해지지 않고 차례로 붙는다.",
   "order": 13,
@@ -3219,6 +3433,10 @@ window.PROBLEMS = [
     "explain": "줄바꿈 없이 한 줄로 출력된다."
    }
   ],
+  "focus": [
+   6,
+   7
+  ],
   "trap": "대괄호 안의 수는 이름의 글자 수이지 a의 번호가 아니다. values()[a.name().length()] 는 values()[2] 가 아니라 values()[1] 이라 b는 M이 아니라 S다. 번호는 1이 아니라 0부터 붙으므로 M의 ordinal() 은 3이 아니라 2다.",
   "order": 146,
   "expected": null,
@@ -3263,6 +3481,10 @@ window.PROBLEMS = [
     "explain": "id는 객체마다 1이고 total만 3이다."
    }
   ],
+  "focus": [
+   2,
+   3
+  ],
   "trap": "id는 객체마다 따로 있어서 1, 2, 3으로 늘지 않는다.",
   "order": 1,
   "expected": null,
@@ -3305,6 +3527,10 @@ window.PROBLEMS = [
     "state": "출력: 7 / 12.0 / 34",
     "explain": "println은 한 줄씩 출력한다."
    }
+  ],
+  "focus": [
+   8,
+   9
   ],
   "trap": "실수는 12가 아니라 12.0으로 출력된다. 그리고 \"3\" + 4 는 7이 아니라 34다.",
   "order": 2,
@@ -3358,6 +3584,10 @@ window.PROBLEMS = [
     "state": "출력: 3 1",
     "explain": "두 결과를 공백으로 이어 출력한다."
    }
+  ],
+  "focus": [
+   3,
+   4
   ],
   "trap": "종료 조건이 돌려주는 값은 0이 아니라 n이다. f(1)은 1이다.",
   "order": 3,
@@ -3416,6 +3646,11 @@ window.PROBLEMS = [
     "state": "출력: pC cC / i66 i3 d3.5",
     "explain": "두 줄로 출력된다."
    }
+  ],
+  "focus": [
+   10,
+   18,
+   19
   ],
   "trap": "f(a)에서 실제 객체가 C라고 f(C)가 불리는 것이 아니다. 또 'A' + 1 은 글자 B가 아니라 숫자 66이다.",
   "order": 4,
@@ -3479,6 +3714,10 @@ window.PROBLEMS = [
     "state": "출력: 19",
     "explain": "줄바꿈 없이 19가 출력된다."
    }
+  ],
+  "focus": [
+   3,
+   5
   ],
   "trap": "칸이 하나만 남은 구간은 그 칸의 값이 아니라 0을 돌려준다. 또 왼쪽 구간은 lo~mid로 mid를 다시 포함한다. 그래서 pick(0, 5) 의 왼쪽은 pick(0, 1) 이 아니라 pick(0, 2) 이고, 그 안에서는 새로 구한 mid로 v[1] 이 더해진다. 양쪽을 다 더하는 것이 아니라 max로 큰 쪽 하나만 더한다는 것도 놓치기 쉽다.",
   "order": 106,
@@ -3544,6 +3783,10 @@ window.PROBLEMS = [
     "explain": "문자열용 메서드가 돌려준 값이 출력된다."
    }
   ],
+  "focus": [
+   4,
+   10
+  ],
   "trap": "두 메서드는 이름만 같고 계산식이 다르다. 문자열용은 처음 한 번만 실행되고, 그 안에서 부르는 step(4), step(5) 는 정수용이다. 정수용 계산식(n - 1 과 n - 3, 1 이하이면 1)을 써야 하는데 문자열용 계산식(n - 2 와 n - 1)으로 끝까지 계산하면 틀린다.",
   "order": 107,
   "expected": null,
@@ -3603,6 +3846,11 @@ window.PROBLEMS = [
     "explain": "println이므로 출력 뒤에 줄이 바뀐다."
    }
   ],
+  "focus": [
+   3,
+   7,
+   16
+  ],
   "trap": "u.tag() 를 T라고 쓰기 쉽다. 실제 객체가 Tank여도 static 메서드는 선언 타입 Unit의 것이 불려 U가 나온다. 반대로 static이 아닌 cost(int)는 실제 객체 Tank의 것이 실행되어 8이 아니라 12다. cost(String)은 매개변수가 달라 이 코드에서는 불리지 않는다.",
   "order": 126,
   "expected": null,
@@ -3661,6 +3909,10 @@ window.PROBLEMS = [
     "state": "출력: 17",
     "explain": "c로 읽어도 같은 total이다."
    }
+  ],
+  "focus": [
+   8,
+   25
   ],
   "trap": "a, b, c가 서로 다른 객체라고 보면 c의 total은 0에 b의 5를 더한 5가 된다. 틀린 답이다. get()은 객체를 한 번만 만들기 때문에 세 변수는 같은 객체를 가리키고, 더한 값이 모두 한 total에 쌓인다. total은 static이 아니지만 객체가 하나뿐이라 함께 쓰이는 것이다.",
   "order": 164,
@@ -3726,6 +3978,10 @@ window.PROBLEMS = [
     "explain": "pick(0)이 돌려준 문자열을 출력한다."
    }
   ],
+  "focus": [
+   7,
+   10
+  ],
   "trap": "앞에서부터 검사한다고 생각해 cofe라고 쓰면 틀린다. 검사하는 문장이 재귀 호출 아래에 있으므로 맨 뒤 글자부터 검사하고 붙인다. 그래서 겹친 글자가 빠진 채 뒤집힌 efoc가 된다.",
   "order": 186,
   "expected": null,
@@ -3780,6 +4036,10 @@ window.PROBLEMS = [
     "explain": "줄바꿈 없이 이어서 출력된다."
    }
   ],
+  "focus": [
+   4,
+   10
+  ],
   "trap": "item에 들어 있는 것이 Double 이니 tag(Double) 이 불린다고 생각하기 쉽다. 오버로딩은 실제 객체가 아니라 선언 타입으로 정하고, T는 Object 로 다뤄지므로 O2.5가 먼저 나온다. 같은 2.5라도 main에서 직접 넘기면 D2.5다.",
   "order": 206,
   "expected": null,
@@ -3829,6 +4089,10 @@ window.PROBLEMS = [
     "explain": "equals 는 내용을 비교하므로 true."
    }
   ],
+  "focus": [
+   5,
+   7
+  ],
   "trap": "new String 으로 만든 문자열은 내용이 같아도 == 로 비교하면 false다.",
   "order": 1,
   "expected": null,
@@ -3876,6 +4140,10 @@ window.PROBLEMS = [
     "state": "출력: 99 20 99 5",
     "explain": "a[0]과 b[0]은 같은 칸이다."
    }
+  ],
+  "focus": [
+   4,
+   9
   ],
   "trap": "n은 바뀌지 않는다. 배열은 메서드 안에서 바꾸면 밖에서도 바뀌지만 int는 그렇지 않다.",
   "order": 2,
@@ -3934,6 +4202,11 @@ window.PROBLEMS = [
     "state": "출력: 30 7 8 / 50 60",
     "explain": "m[2][0]도 50으로 보인다."
    }
+  ],
+  "focus": [
+   4,
+   6,
+   7
   ],
   "trap": "6행 뒤로 row와 m[1]은 서로 다른 배열이다. row[0] = 30 이 m[1][0]을 바꾼다고 보면 틀린다.",
   "order": 3,
@@ -3998,6 +4271,10 @@ window.PROBLEMS = [
     "explain": "b는 6, 9, 5, 8이다."
    }
   ],
+  "focus": [
+   8,
+   12
+  ],
   "trap": "첫 행은 a와 b가 함께 써서 한쪽에서 고치면 양쪽에 보인다. 둘째 행은 8행에서 b만 새 배열로 바꿨으므로 그 뒤로는 서로 남남이다. 또 맨 앞의 \"\" 때문에 숫자를 더하지 않고 이어 붙인다. 30이나 28처럼 합을 쓰면 틀린다.",
   "order": 34,
   "expected": null,
@@ -4056,6 +4333,10 @@ window.PROBLEMS = [
     "state": "출력: MKK",
     "explain": "줄바꿈 없이 출력한다."
    }
+  ],
+  "focus": [
+   3,
+   4
   ],
   "trap": "마지막 글자를 Q라고 쓰기 쉽다. tag = \"Q\" 는 fill 안의 매개변수에만 대입한 것이라 main의 tag는 K 그대로다. 반대로 box[1] = tag 는 배열 안의 칸을 바꾼 것이라 main에서도 보인다. '변수에 새로 대입'과 '가리키는 것의 안쪽을 바꿈'을 구분한다.",
   "order": 124,
@@ -4116,6 +4397,11 @@ window.PROBLEMS = [
     "explain": "정수와 문자열을 이어 붙여 출력한다."
    }
   ],
+  "focus": [
+   14,
+   16,
+   18
+  ],
   "trap": "배열 칸을 바꿔도 변수 p, q, r이 가리키는 객체는 바뀌지 않는다. 바뀌는 것은 '어느 칸이 어느 객체를 가리키는가'뿐이다. 그래서 arr[2].ml 을 고칠 때 r이 아니라 q가 바뀌고, arr[0].ml = 5 는 p가 아니라 r을 바꾼다. 줄마다 배열의 각 칸이 누구를 가리키는지 적어 가며 푼다.",
   "order": 127,
   "expected": null,
@@ -4175,6 +4461,10 @@ window.PROBLEMS = [
     "explain": "줄바꿈 없이 이어서 출력된다."
    }
   ],
+  "focus": [
+   3,
+   13
+  ],
   "trap": "p와 q는 내용이 5, 6, 7로 같아서 S가 나올 것 같지만 == 는 내용을 비교하지 않는다. 따로 new 로 만든 배열은 항상 다르다고 나온다. S가 나오는 것은 같은 배열을 함께 가리키는 p와 r뿐이다.",
   "order": 184,
   "expected": null,
@@ -4228,6 +4518,10 @@ window.PROBLEMS = [
     "state": "출력: I,5",
     "explain": "조각, 쉼표, 조각의 수를 이어 붙여 출력한다."
    }
+  ],
+  "focus": [
+   4,
+   5
   ],
   "trap": "빈 조각을 세지 않으면 조각이 MI, I, IPPI 세 개라고 보고 t[2]를 IPPI, 길이를 3이라고 쓰게 된다. 붙어 있는 S 사이의 빈 문자열도 배열의 한 칸이다. 칸 번호가 0부터라는 점도 함께 확인한다.",
   "order": 187,
@@ -4283,6 +4577,10 @@ window.PROBLEMS = [
     "explain": "줄바꿈 없이 모두 한 줄에 이어진다."
    }
   ],
+  "focus": [
+   4,
+   16
+  ],
   "trap": "new String(\"go\") 는 다른 객체라서 다르다고 보면 첫 글자를 D로 쓰게 된다. equals 는 객체가 아니라 글자를 비교하므로 S다. 비교는 세 번(4칸이면 이웃한 쌍이 3개)이고, 그 뒤에 배열의 내용 네 개가 이어 붙는다.",
   "order": 203,
   "expected": null,
@@ -4337,6 +4635,10 @@ window.PROBLEMS = [
     "explain": "s를 출력한다."
    }
   ],
+  "focus": [
+   6,
+   7
+  ],
   "trap": "반복이 i < 4 라서 배열 범위를 벗어날 것 같지만, 그 전에 0으로 나누는 오류가 먼저 생긴다.",
   "order": 1,
   "expected": null,
@@ -4389,6 +4691,11 @@ window.PROBLEMS = [
     "state": "출력: N / F",
     "explain": "finally는 예외가 나든 안 나든 실행된다."
    }
+  ],
+  "focus": [
+   5,
+   16,
+   17
   ],
   "trap": "80 > 80 은 거짓이라 bonus에 5가 들어가지 않는다. rate(double)의 >= 를 보고 9가 들어간다고 생각해도 틀린다. 정수 80은 rate(int)로 간다. 그리고 bonus가 null이라고 해서 Tnull 이나 T100 이 출력되지 않는다. null로 덧셈을 하려는 순간 예외가 나서 T를 출력하는 줄은 건너뛰고 catch로 넘어간다.",
   "order": 35,
@@ -4449,6 +4756,10 @@ window.PROBLEMS = [
     "explain": "예외를 처리했으므로 try 문 다음 줄도 이어서 실행된다."
    }
   ],
+  "focus": [
+   7,
+   11
+  ],
   "trap": "나눗셈이 보인다고 ArithmeticException의 A를 고르면 틀린다. 3으로 나누는 것은 오류가 아니고, 그 전에 box[3] 에서 먼저 예외가 생긴다. catch는 맞는 것 하나만 실행되므로 C는 나오지 않는다. 예외가 생긴 줄 아래의 T도 출력되지 않는다.",
   "order": 104,
   "expected": null,
@@ -4507,6 +4818,11 @@ window.PROBLEMS = [
     "state": "출력: 47",
     "explain": "줄바꿈 없이 출력한다."
    }
+  ],
+  "focus": [
+   17,
+   19,
+   21
   ],
   "trap": "test(r, 6) 을 16이라고 계산하면 틀린다. 예외가 던져지면 그 아래의 return n + 10 은 실행되지 않고 catch의 -4가 결과가 된다. 또 세 번째 호출은 r이 아니라 새 람다식 k -> k * k 를 쓰므로 6이 3의 배수여도 예외가 나지 않는다. 세 값은 문자열이 아니라 정수라서 이어 붙이지 않고 더한다.",
   "order": 125,
@@ -4567,6 +4883,10 @@ window.PROBLEMS = [
     "explain": "score를 출력한다."
    }
   ],
+  "focus": [
+   4,
+   12
+  ],
   "trap": "메서드 머리에 throws Exception 이라고 적혀 있다고 해서 Exception 쪽 catch 가 실행되는 것이 아니다. 실제로 던져진 예외는 ArithmeticException 이므로 첫 번째 catch 만 실행된다. 두 catch 를 모두 더해 4320으로 쓰거나, 건너뛴 score += 1 을 더해 4021로 쓰지 않도록 한다.",
   "order": 205,
   "expected": null,
@@ -4615,6 +4935,10 @@ window.PROBLEMS = [
     "state": "출력: A:woof A:...",
     "explain": "두 결과를 공백으로 이어 출력한다."
    }
+  ],
+  "focus": [
+   3,
+   7
   ],
   "trap": "부모의 talk 안에서 부른 sound도 자식 것이 실행된다. '부모 메서드 안이니 부모의 sound'라고 생각하면 틀린다.",
   "order": 1,
@@ -4669,6 +4993,10 @@ window.PROBLEMS = [
     "explain": "마지막으로 자식 생성자의 출력이 붙는다."
    }
   ],
+  "focus": [
+   11,
+   15
+  ],
   "trap": "new Child() 에서도 부모 생성자가 먼저 실행된다. C부터 쓰면 틀린다.",
   "order": 2,
   "expected": null,
@@ -4721,6 +5049,11 @@ window.PROBLEMS = [
     "state": "출력: 10 21 42 30",
     "explain": "네 값을 공백으로 이어 출력한다."
    }
+  ],
+  "focus": [
+   2,
+   8,
+   17
   ],
   "trap": "a.x 는 20이 아니라 10이다. 변수는 메서드와 달리 선언한 타입을 따른다.",
   "order": 3,
@@ -4779,6 +5112,11 @@ window.PROBLEMS = [
     "state": "출력: BCB",
     "explain": "줄바꿈 없이 이어서 출력된다."
    }
+  ],
+  "focus": [
+   9,
+   19,
+   21
   ],
   "trap": "d.put(b) 에서 C가 나온다고 생각하기 쉽다. d의 선언 타입 Desk에는 put(Book)이 없으므로 put(Item)으로 정해지고, 실행할 때 Shelf의 put(Item)이 불려 B가 나온다. s.put(i) 도 i의 선언 타입이 Item이라 C가 아니라 B다.",
   "order": 12,
@@ -4839,6 +5177,11 @@ window.PROBLEMS = [
     "explain": "새 Device 객체는 power가 5다. 부모의 show만 실행되어 5 + 1 = 6에 \"W\"를 붙인다."
    }
   ],
+  "focus": [
+   14,
+   18,
+   19
+  ],
   "trap": "super.show() 가 자식의 출력보다 앞에 있으므로 9W가 먼저 나온다. \"L\" 앞의 level + power 는 숫자 덧셈이라 11이지만, \"L\" 뒤에서는 이미 문자열이라 38로 이어 붙는다. print는 줄을 바꾸지 않으므로 답은 한 줄이다. power는 4가 아니라 생성자에서 두 배가 된 8이다.",
   "order": 23,
   "expected": null,
@@ -4898,6 +5241,11 @@ window.PROBLEMS = [
     "explain": "두 값이 모두 숫자이므로 18 + 16 = 34를 출력한다."
    }
   ],
+  "focus": [
+   3,
+   17,
+   24
+  ],
   "trap": "b의 타입이 Item이라고 Item의 total을 쓰면 18 + 18 = 36으로 틀린다. 실제 객체가 Gift이므로 Gift의 total이 실행된다. private인 fee는 Gift 안에서 쓸 수 없고 Gift의 식에도 없으므로 b의 계산에는 5가 들어가지 않는다.",
   "order": 24,
   "expected": null,
@@ -4951,6 +5299,11 @@ window.PROBLEMS = [
     "state": "출력: 25 D25 / 10 D10",
     "explain": "두 줄이 출력된다."
    }
+  ],
+  "focus": [
+   7,
+   14,
+   20
   ],
   "trap": "d의 변수 타입이 Device라고 해서 Device의 level()이 불리는 것이 아니다. 실제 객체가 Phone이므로 Phone의 level()이 불린다. 부모의 info() 안에서 부르는 level()도 마찬가지라 D10이 아니라 D25다.",
   "order": 33,
@@ -5016,6 +5369,11 @@ window.PROBLEMS = [
     "explain": "static 변수 sum을 출력한다."
    }
   ],
+  "focus": [
+   6,
+   12,
+   19
+  ],
   "trap": "Tank 생성자 안의 mix() 가 Tank의 mix()(100 더하기)라고 생각하면 틀린다. 만들어지는 객체가 Pump이므로 Pump의 mix() 가 실행된다. 그리고 그때 Pump의 n은 7이 아니라 0이다. 자식 필드의 처음 값은 부모 생성자가 끝난 뒤에 들어간다.",
   "order": 105,
   "expected": null,
@@ -5069,6 +5427,9 @@ window.PROBLEMS = [
     "state": "출력: 120",
     "explain": "빈칸이 맞으면 120이 출력된다."
    }
+  ],
+  "focus": [
+   5
   ],
   "trap": "extends 를 쓰면 틀린다. 클래스가 클래스를 물려받을 때는 extends, 클래스가 인터페이스를 구현할 때는 implements 다. 철자도 주의한다. 끝에 s가 붙은 implements 이고, implement 라고 쓰면 오답이다.",
   "order": 144,
@@ -5128,6 +5489,9 @@ window.PROBLEMS = [
     "state": "출력: Lee 360",
     "explain": "이름, 공백, 보너스를 이어서 출력한다."
    }
+  ],
+  "focus": [
+   13
   ],
   "trap": "Member(name, point) 처럼 부모 클래스의 이름을 쓰면 틀린다. 부모 생성자는 super 로 부른다. this(name, point) 도 안 된다. this(...) 는 같은 클래스의 다른 생성자를 부르는데, Vip에는 값 두 개를 받는 생성자가 없다. Member에는 값을 받지 않는 생성자가 없으므로 이 줄을 빼도 오류가 난다.",
   "order": 145,
@@ -5193,6 +5557,11 @@ window.PROBLEMS = [
     "explain": "반환된 24가 마지막에 찍힌다."
    }
   ],
+  "focus": [
+   15,
+   19,
+   28
+  ],
   "trap": "D는 한 번도 출력되지 않는다. Box의 area(int d)는 매개변수가 있어서 s.area()로는 불리지 않는다. 부모 생성자가 먼저라서 CA가 아니라 AC다. 또 넓이는 Box의 w(4)가 아니라 Shape의 w(6)로 계산하므로 16이 아니라 24다. B가 24보다 먼저 나오는 것은 area()가 끝나야 출력할 값이 정해지기 때문이다.",
   "order": 165,
   "expected": null,
@@ -5246,6 +5615,11 @@ window.PROBLEMS = [
     "state": "출력: 23",
     "explain": "println이므로 23을 찍고 줄을 바꾼다."
    }
+  ],
+  "focus": [
+   14,
+   21,
+   27
   ],
   "trap": "m의 선언 타입이 Meter라고 Meter의 show()가 실행된다고 보면 21 - 7 = 14가 나온다. 틀린 답이다. 실제 객체가 Gauge이므로 Gauge의 show()가 실행된다. 생성자에 넘긴 7이 step에 들어가는 것도 아니다. step은 4 그대로다.",
   "order": 166,
@@ -5306,6 +5680,10 @@ window.PROBLEMS = [
     "explain": "두 결과 사이에 쉼표와 공백 한 칸이 들어간다."
    }
   ],
+  "focus": [
+   9,
+   21
+  ],
   "trap": "10을 어느 쪽에 넣는지가 함정이다. >= 는 '이상'이므로 10은 true 쪽 합에 들어간다. 그리고 가운데 문자열이 \", \" 이므로 쉼표 뒤에 공백 한 칸을 꼭 써야 한다.",
   "order": 185,
   "expected": null,
@@ -5359,6 +5737,11 @@ window.PROBLEMS = [
     "state": "출력: 105",
     "explain": "계산한 값 하나를 출력한다."
    }
+  ],
+  "focus": [
+   7,
+   8,
+   15
   ],
   "trap": "p.w 를 5로 읽으면 틀린다. 필드는 선언 타입(Box)을 따르므로 2다. 반대로 p.area() 를 Box의 것으로 보고 2 × 2 = 4라고 해도 틀린다. 메서드는 실제 객체(Crate)를 따른다. 필드와 메서드의 규칙이 서로 다르다는 점이 함정이다.",
   "order": 204,
@@ -5414,6 +5797,10 @@ window.PROBLEMS = [
     "explain": "print는 값 사이에 공백을 넣는다."
    }
   ],
+  "focus": [
+   2,
+   5
+  ],
   "trap": "s[2:5]는 5번 글자 A를 포함하지 않는다. OGRA로 쓰면 틀린다.",
   "order": 1,
   "expected": null,
@@ -5461,6 +5848,10 @@ window.PROBLEMS = [
     "state": "출력: A5B6C6 / cherry-banana-apple",
     "explain": "[::-1]로 순서를 뒤집은 뒤 - 로 잇는다."
    }
+  ],
+  "focus": [
+   5,
+   7
   ],
   "trap": "join은 '사이에 넣을 글자'.join(리스트) 순서로 쓴다. 맨 앞이나 맨 뒤에는 - 가 붙지 않는다.",
   "order": 2,
@@ -5515,6 +5906,10 @@ window.PROBLEMS = [
     "explain": "두 줄이 출력된다."
    }
   ],
+  "focus": [
+   2,
+   4
+  ],
   "trap": "a는 한 번만 지워지는 것이 아니라 나올 때마다 모두 지워진다. 그리고 대문자와 소문자는 다른 글자다. drop에는 소문자 b만 있으므로 대문자 B는 남는다.",
   "order": 14,
   "expected": null,
@@ -5564,6 +5959,10 @@ window.PROBLEMS = [
     "explain": "앞에서 줄이 바뀌지 않았으므로 같은 줄에 이어 출력된다."
    }
   ],
+  "focus": [
+   2,
+   3
+  ],
   "trap": "nums[::-2] 는 맨 앞 2가 아니라 맨 끝 17에서 시작한다. 또 end=\"-\" 는 값 사이에만 붙는 것이 아니라 값마다 뒤에 붙으므로 마지막 5 뒤에도 - 가 있다. 그래서 6이 다음 줄이 아니라 바로 뒤에 붙는다.",
   "order": 15,
   "expected": null,
@@ -5612,6 +6011,9 @@ window.PROBLEMS = [
     "state": "출력: read_fist.txt",
     "explain": "세 조각을 차례로 이어 붙인다."
    }
+  ],
+  "focus": [
+   3
   ],
   "trap": "끝 번호의 글자는 포함하지 않는다. s[7:10] 을 7번부터 10번까지로 보면 _fir 이 되어 틀린다. 밑줄도 한 글자로 세어야 번호가 밀리지 않는다.",
   "order": 26,
@@ -5667,6 +6069,10 @@ window.PROBLEMS = [
     "explain": "T와 뽑은 여섯 글자가 이어져 나온다."
    }
   ],
+  "focus": [
+   2,
+   5
+  ],
   "trap": "번호는 0부터 세므로 t[2]는 둘째 글자가 아니라 셋째 글자다. 둘째 글자를 뽑으면 Taoeone가 되어 틀린다. 그리고 code는 빈 문자열이 아니라 \"T\"에서 시작하므로 답의 첫 글자는 T다. 대문자와 소문자도 그대로 써야 한다.",
   "order": 167,
   "expected": null,
@@ -5720,6 +6126,9 @@ window.PROBLEMS = [
     "state": "출력: na4nan3",
     "explain": "중괄호 밖의 na, nan은 그대로 나오고 중괄호 자리에 4와 3이 들어간다."
    }
+  ],
+  "focus": [
+   4
   ],
   "trap": "\"nan\"을 겹치지 않게 세면 1이나 2가 나온다. 이 코드는 시작 칸을 한 칸씩 옮기며 비교하므로 겹친 것도 모두 세어 3이다. 출력에는 공백이 없다. na4nan3 을 붙여 써야 한다.",
   "order": 188,
@@ -5780,6 +6189,10 @@ window.PROBLEMS = [
     "explain": "앞의 합에서 뒤의 합을 뺀다."
    }
   ],
+  "focus": [
+   6,
+   7
+  ],
   "trap": "슬라이스를 뒤집기 전의 리스트에서 꺼내면 틀린다. flip이 nums 자체를 바꿔 놓았다. 또 [::3] 과 [1::2] 는 시작 위치와 간격이 모두 다르다. 3번 칸의 6은 양쪽에 다 들어간다. 결과가 음수인 것도 그대로 적는다.",
   "order": 207,
   "expected": null,
@@ -5834,6 +6247,10 @@ window.PROBLEMS = [
     "explain": "리스트를 출력하면 쉼표 뒤에 공백이 붙는다."
    }
   ],
+  "focus": [
+   2,
+   3
+  ],
   "trap": "b는 a와 같은 리스트라서 a를 바꾸면 b도 바뀐다. 출력할 때 쉼표 뒤의 공백도 그대로 써야 한다.",
   "order": 1,
   "expected": null,
@@ -5881,6 +6298,10 @@ window.PROBLEMS = [
     "state": "출력: [2, 4, 6, 8] / [6, 7] / [1, 2, 0, 6, 7, 8] 6",
     "explain": "길이는 8에서 6으로 줄었다."
    }
+  ],
+  "focus": [
+   3,
+   4
   ],
   "trap": "nums[-3:-1] 은 마지막 값 8을 포함하지 않는다. 또 4행 뒤의 길이는 8이 아니다.",
   "order": 2,
@@ -5940,6 +6361,10 @@ window.PROBLEMS = [
     "explain": "세 줄이 출력된다."
    }
   ],
+  "focus": [
+   4,
+   5
+  ],
   "trap": "4행과 5행은 비슷해 보이지만 결과가 다르다. += 는 a에도 보이고, = ... + ... 는 b에서만 보인다.",
   "order": 3,
   "expected": null,
@@ -5992,6 +6417,10 @@ window.PROBLEMS = [
     "state": "출력: [[1, 2, 5], [3]] / [[1, 2, 5], [9], [7]]",
     "explain": "base가 첫 줄, dup이 둘째 줄이다."
    }
+  ],
+  "focus": [
+   2,
+   3
   ],
   "trap": "복사본 dup만 바뀐다고 생각해 base를 [[1, 2], [3]] 으로 쓰면 틀린다. 안쪽 리스트 [1, 2] 는 둘이 함께 가리키고 있어서 3행의 += 가 base에도 보인다. 4행과 5행은 dup의 바깥 리스트만 바꾸므로 base에는 보이지 않는다.",
   "order": 16,
@@ -6047,6 +6476,10 @@ window.PROBLEMS = [
     "explain": "네 줄이 출력된다."
    }
   ],
+  "focus": [
+   2,
+   6
+  ],
   "trap": "set([4, 5, 5, 6, 7]) 의 길이는 5가 아니라 4다.",
   "order": 2,
   "expected": null,
@@ -6099,6 +6532,10 @@ window.PROBLEMS = [
     "state": "출력: 4 sql 3 / -1",
     "explain": "go는 없는 키라 기본값 -1이 나온다."
    }
+  ],
+  "focus": [
+   4,
+   6
   ],
   "trap": "len(count) 는 단어의 전체 개수 7이 아니라 서로 다른 단어의 개수 4다.",
   "order": 1,
@@ -6157,6 +6594,11 @@ window.PROBLEMS = [
     "state": "출력: alemphem",
     "explain": "이어 붙인 문자열을 출력한다."
    }
+  ],
+  "focus": [
+   6,
+   7,
+   11
   ],
   "trap": "딕셔너리는 글자 순서가 아니라 넣은 순서대로 순회한다. 키를 cake, rice, soup, tea 로 정렬해서 읽으면 틀린다. name[-1] 은 첫 글자가 아니라 마지막 글자다. 11행에서 넣은 rice를 빠뜨리지 않는다.",
   "order": 25,
@@ -6222,6 +6664,11 @@ window.PROBLEMS = [
     "explain": "both의 원소 수와 plus의 짝 수를 공백으로 띄워 출력한다."
    }
   ],
+  "focus": [
+   2,
+   5,
+   9
+  ],
   "trap": "nums[0] = 40 은 딕셔너리를 바꾸지 않는다. plus는 만들 때 값을 이미 가져갔기 때문이다. 그래서 40은 교집합에 들어가지 않는다. 또 plus[4] = 5 뒤에는 값 5가 두 개지만 집합으로 바꾸면 하나가 되어, 오른쪽 집합은 네 개가 아니라 {5, 6, 8} 세 개다. 7은 seen에 남아 있지만 딕셔너리에서는 사라졌다.",
   "order": 128,
   "expected": null,
@@ -6282,6 +6729,10 @@ window.PROBLEMS = [
     "explain": "콜론과 쉼표 뒤에 공백이 한 칸씩 들어간다. 넣은 순서대로 출력된다."
    }
   ],
+  "focus": [
+   3,
+   4
+  ],
   "trap": "enumerate(rows, 1) 이라 키는 0이 아니라 1부터 시작한다. 튜플 안은 (합, 길이)가 아니라 코드에 적힌 대로 (길이, 합) 순서다. 출력은 중괄호, 콜론, 소괄호까지 그대로 적어야 한다.",
   "order": 147,
   "expected": null,
@@ -6331,6 +6782,10 @@ window.PROBLEMS = [
     "explain": "b()가 먼저 실행되므로 뒤의 x도 15다."
    }
   ],
+  "focus": [
+   4,
+   8
+  ],
   "trap": "a() 안의 x = 20 은 전역 x를 바꾸지 않는다. 첫 줄을 20 20으로 쓰면 틀린다.",
   "order": 1,
   "expected": null,
@@ -6373,6 +6828,9 @@ window.PROBLEMS = [
     "state": "출력: 6 / 23 / [1, 1, 9, 2]",
     "explain": "세 줄이 출력된다."
    }
+  ],
+  "focus": [
+   4
   ],
   "trap": "n % 2 가 0이면 거짓이다. 짝수일 때 제곱하는 것으로 거꾸로 읽지 않는다.",
   "order": 2,
@@ -6437,6 +6895,11 @@ window.PROBLEMS = [
     "explain": "두 줄이 출력된다."
    }
   ],
+  "focus": [
+   1,
+   13,
+   17
+  ],
   "trap": "a는 [1]이 아니다. c = add(3) 이 같은 리스트에 3을 넣었기 때문이다. 그리고 y.items에는 x가 넣은 5의 두 배인 10도 들어 있다.",
   "order": 3,
   "expected": null,
@@ -6489,6 +6952,10 @@ window.PROBLEMS = [
     "state": "3+7+8+1+5 = 24 / 출력: 8 24",
     "explain": "books[2]와 합계를 출력한다."
    }
+  ],
+  "focus": [
+   12,
+   22
   ],
   "trap": "인덱스는 0부터 센다. add(1, 6)이 첫 칸 3을 고친다고 보면 틀린다. 고치는 메서드가 add, sell, double 세 개이니 하나도 빠뜨리지 말고 차례로 적용한다. __init__ 에서 5를 붙인 것도 합계에 들어간다.",
   "order": 36,
@@ -6549,6 +7016,10 @@ window.PROBLEMS = [
     "explain": "other는 [7, 9] 그대로라 길이가 2다."
    }
   ],
+  "focus": [
+   1,
+   13
+  ],
   "trap": "keep을 부를 때마다 빈 리스트로 새로 시작한다고 보면 min은 4, max는 1이 되어 3이라고 쓰게 된다. 기본 리스트는 하나뿐이라 값이 계속 쌓인다. 또 왼쪽의 min을 계산할 때는 아직 1이 들어가기 전이므로 min은 1이 아니라 2다. 답의 부호(-)도 빠뜨리지 않는다.",
   "order": 37,
   "expected": null,
@@ -6608,6 +7079,10 @@ window.PROBLEMS = [
     "explain": "짝수 층에 있는 값만 모두 더한 것이다."
    }
   ],
+  "focus": [
+   9,
+   13
+  ],
   "trap": "모든 값을 더한 40이 아니다. 루트가 있는 층은 1층이 아니라 0층이고, 0은 짝수이므로 루트의 값 4도 더해진다. 마지막 값 8은 3층(홀수)이라 빠진다. 층을 틀리지 않으려면 트리를 먼저 그려 본다.",
   "order": 108,
   "expected": null,
@@ -6661,6 +7136,10 @@ window.PROBLEMS = [
     "state": "4 + 7 + 7 + 31 → 출력: 49",
     "explain": "네 반환값을 더한다."
    }
+  ],
+  "focus": [
+   2,
+   4
   ],
   "trap": "\"3.14\" 를 수로 보면 틀린다. 따옴표 안에 있으므로 문자열이고 길이는 점을 포함해 4다. 3.14는 수이지만 정수가 아니므로 type(0) 과 같지 않아 else 로 간다. 리스트 c에 len 을 써서 2라고 하지 않도록 한다. 이 함수는 문자열일 때만 len 을 쓴다.",
   "order": 208,
@@ -6803,6 +7282,9 @@ window.PROBLEMS = [
     "state": "결과: A 700 / B 500",
     "explain": "dept 순서로 정렬한다."
    }
+  ],
+  "focus": [
+   4
   ],
   "trap": "집계 함수(SUM, COUNT 등)로 거는 조건은 WHERE에 쓸 수 없다.",
   "expected": "A 700\nB 500",
@@ -7000,6 +7482,10 @@ window.PROBLEMS = [
     "explain": "(1), (2), (3) 순서다."
    }
   ],
+  "focus": [
+   4,
+   6
+  ],
   "trap": "(2)를 4라고 쓰면 틀린다. 4는 결과 안에 들어 있는 값이고, 결과는 한 행뿐이다. (3)은 조건에 맞는 행이 3개지만 pen이 두 번 나와 DISTINCT 뒤에는 2행이다.",
   "order": 17,
   "expected": null,
@@ -7099,6 +7585,9 @@ window.PROBLEMS = [
     "state": "결과: chief\nmanager\nsenior\nstaff",
     "explain": "알파벳 순서로 정렬한다."
    }
+  ],
+  "focus": [
+   1
   ],
   "trap": "일곱 행을 모두 쓰면 틀린다. 열을 골라낸 뒤 같은 값은 하나만 남으므로 결과는 네 행이다. 한 번만 나온 값(manager, senior)만 남기는 것도 아니다. 여러 번 나온 chief와 staff도 한 번씩은 나온다.",
   "order": 129,
@@ -7201,6 +7690,10 @@ window.PROBLEMS = [
     "explain": "COUNT(fee) 는 fee가 NULL이 아닌 행만 센다."
    }
   ],
+  "focus": [
+   1,
+   3
+  ],
   "trap": "남은 행은 5개지만 답은 5가 아니다. COUNT(fee) 는 fee가 NULL인 3번 행을 세지 않는다. 반대로 2번 행은 days가 NULL이어도 fee가 800이라 OR 조건이 참이 되어 남는다. NULL이 있다고 행을 무조건 빼면 안 된다.",
   "order": 149,
   "expected": null,
@@ -7297,6 +7790,10 @@ window.PROBLEMS = [
     "explain": "남은 행은 3개다."
    }
   ],
+  "focus": [
+   3,
+   4
+  ],
   "trap": "줄바꿈 모양 때문에 'sno > 300 AND (pay >= 4000 OR sno = 100)' 으로 읽으면 2가 나온다. 틀린 답이다. 줄을 어떻게 나누든 AND가 OR보다 먼저 묶인다. 그래서 sno가 100인 행은 pay가 낮아도 세어진다. 200번과 300번은 pay가 높지만 sno > 300이 아니라서 빠진다.",
   "order": 169,
   "expected": null,
@@ -7377,6 +7874,9 @@ window.PROBLEMS = [
     "state": "결과: Kim 300 / Jung 200",
     "explain": "name과 salary를 출력한다."
    }
+  ],
+  "focus": [
+   4
   ],
   "trap": "DESC는 내림차순이다. 작은 값부터 쓰면 틀린다.",
   "setup": "CREATE TABLE emp (id INTEGER, name TEXT, dept TEXT, salary INTEGER, bonus INTEGER);\nINSERT INTO emp VALUES (1,'Kim','A',300,50),(2,'Lee','A',400,NULL),(3,'Park','B',500,100),(4,'Choi','B',NULL,NULL),(5,'Jung','C',200,NULL);",
@@ -7470,6 +7970,9 @@ window.PROBLEMS = [
     "explain": "DESC이므로 가격이 큰 것부터 나온다."
    }
   ],
+  "focus": [
+   3
+  ],
   "trap": "% 와 _ 를 헷갈리지 않는다. _ 는 한 글자만 대신하므로 P__ 로 쓰면 세 글자인 Pen, Pin, Pad만 나오고 Pencil과 Paper가 빠진다. 큰 값부터 정렬하는 키워드는 DESC이고, ASC는 작은 값부터다.",
   "order": 27,
   "expected": "Pencil 500\nPin 400\nPen 300\nPaper 200\nPad 150",
@@ -7556,6 +8059,9 @@ window.PROBLEMS = [
     "explain": "이름과 가격 두 열을 출력한다."
    }
   ],
+  "focus": [
+   3
+  ],
   "trap": "높은 것부터는 DESC다. 방향을 쓰지 않거나 ASC를 쓰면 낮은 것부터 나온다. 키워드는 ORDER 하나가 아니라 ORDER BY 두 단어이고, SORT BY나 DESCENDING이라고 쓰지 않는다. 열 이름은 pname이 아니라 정렬 기준인 price다.",
   "order": 39,
   "expected": "bag 9000\nnote 3500\npen 1200\ntape 800",
@@ -7631,6 +8137,10 @@ window.PROBLEMS = [
     "state": "결과: Dev 2 / HR 0 / Sales 2",
     "explain": "이름의 알파벳 순서."
    }
+  ],
+  "focus": [
+   1,
+   2
   ],
   "trap": "HR은 결과에서 빠지지 않는다. 그리고 COUNT(*) 였다면 HR은 1이 된다. emp의 C 부서(Jung)는 dept에 없어 나오지 않는다.",
   "setup": "CREATE TABLE emp (id INTEGER, name TEXT, dept TEXT, salary INTEGER, bonus INTEGER);\nINSERT INTO emp VALUES (1,'Kim','A',300,50),(2,'Lee','A',400,NULL),(3,'Park','B',500,100),(4,'Choi','B',NULL,NULL),(5,'Jung','C',200,NULL);\nCREATE TABLE dept (dept TEXT, dname TEXT);\nINSERT INTO dept VALUES ('A','Sales'),('B','Dev'),('D','HR');",
@@ -7749,6 +8259,10 @@ window.PROBLEMS = [
     "state": "결과: 3 2 600",
     "explain": "한 행이 나온다."
    }
+  ],
+  "focus": [
+   1,
+   3
   ],
   "trap": "세 집계가 각각 다른 NULL을 건너뛴다. COUNT(*) 는 아무것도 건너뛰지 않는다.",
   "setup": "CREATE TABLE emp (id INTEGER, name TEXT, dept TEXT, salary INTEGER, bonus INTEGER);\nINSERT INTO emp VALUES (1,'Kim','A',300,50),(2,'Lee','A',400,NULL),(3,'Park','B',500,100),(4,'Choi','B',NULL,NULL),(5,'Jung','C',200,NULL);\nCREATE TABLE dept (dept TEXT, dname TEXT);\nINSERT INTO dept VALUES ('A','Sales'),('B','Dev'),('D','HR');",
@@ -7872,6 +8386,10 @@ window.PROBLEMS = [
     "state": "결과: 3",
     "explain": "남은 행의 수를 센다."
    }
+  ],
+  "focus": [
+   2,
+   4
   ],
   "trap": "남는 쪽은 RIGHT라는 말 그대로 JOIN 오른쪽의 member다. 왼쪽의 rental을 남긴다고 보면 대여 일곱 건이 모두 남는데, 그 행들은 r.rid에 값이 있어 조건에 맞는 행이 없으므로 0으로 틀린다. 조인 결과는 회원 수 6행이 아니라 대여 건수만큼 늘어난 9행이라는 것도 확인한다.",
   "order": 29,
@@ -7997,6 +8515,10 @@ window.PROBLEMS = [
     "explain": "남은 행은 2개다."
    }
   ],
+  "focus": [
+   3,
+   4
+  ],
   "trap": "member의 전체 행 수 5, 붙인 뒤의 전체 행 수 6, 짝이 있는 행 수 4를 쓰면 틀린다. IS NULL 조건은 한 번도 빌리지 않은 회원의 행만 남긴다.",
   "order": 38,
   "expected": null,
@@ -8107,6 +8629,9 @@ window.PROBLEMS = [
     "explain": "점수가 큰 행부터 나온다."
    }
   ],
+  "focus": [
+   3
+  ],
   "trap": "point에서 점수가 가장 높은 990점 행은 mid가 7인데, member에 7번 회원이 없어 짝을 이루지 못하고 빠진다. 점수만 보고 세 행이라고 답하면 틀린다. Shin은 point에 두 행이 있지만 650은 조건에 맞지 않아 700인 행만 남는다.",
   "order": 109,
   "expected": null,
@@ -8212,6 +8737,10 @@ window.PROBLEMS = [
     "explain": "조건에 맞는 짝의 수를 센다."
    }
   ],
+  "focus": [
+   2,
+   3
+  ],
   "trap": "도시의 수를 세는 것이 아니라 (도시, 패턴) 짝의 수를 센다. SUWON은 세 패턴에 모두 맞아 3번 세어진다. 겹친다고 빼면 안 된다. _ 는 정확히 한 글자이므로 _U% 는 'U가 들어 있는 이름'이 아니라 '둘째 글자가 U인 이름'이다.",
   "order": 148,
   "expected": null,
@@ -8292,6 +8821,9 @@ window.PROBLEMS = [
     "state": "결과: Lee / Park",
     "explain": "이름 순서로 정렬한다."
    }
+  ],
+  "focus": [
+   3
   ],
   "trap": "NULL은 어떤 값과 비교해도 참이 되지 않는다. Choi는 결과에 나오지 않는다.",
   "setup": "CREATE TABLE emp (id INTEGER, name TEXT, dept TEXT, salary INTEGER, bonus INTEGER);\nINSERT INTO emp VALUES (1,'Kim','A',300,50),(2,'Lee','A',400,NULL),(3,'Park','B',500,100),(4,'Choi','B',NULL,NULL),(5,'Jung','C',200,NULL);",
@@ -8390,6 +8922,10 @@ window.PROBLEMS = [
     "explain": "한 행만 나온다."
    }
   ],
+  "focus": [
+   3,
+   5
+  ],
   "trap": "Park은 급여가 가장 높지만 결과에 나오지 않는다. 비교할 평균이 NULL이기 때문이다.",
   "setup": "CREATE TABLE emp (id INTEGER, name TEXT, dept TEXT, salary INTEGER, bonus INTEGER);\nINSERT INTO emp VALUES (1,'Kim','A',300,50),(2,'Lee','A',400,NULL),(3,'Park','B',500,100),(4,'Choi','B',NULL,NULL),(5,'Jung','C',200,NULL);",
   "order": 2,
@@ -8481,6 +9017,10 @@ window.PROBLEMS = [
     "state": "결과: 2",
     "explain": "남은 행은 사원 두 명이다."
    }
+  ],
+  "focus": [
+   2,
+   3
   ],
   "trap": "세 군데에서 틀리기 쉽다. 평균은 조인에 걸리지 않는 Ryu까지 넣은 400이다(조인된 6명만으로 내면 다른 값이 된다). 평균과 같은 Seo(400)는 > 조건에 맞지 않는다. 그리고 세는 것은 부서의 수가 아니라 사원의 수다. 두 사람 모두 10번 팀이지만 답은 1이 아니라 2다.",
   "order": 19,
@@ -8621,6 +9161,10 @@ window.PROBLEMS = [
     "explain": "남은 행의 수를 센다."
    }
   ],
+  "focus": [
+   5,
+   6
+  ],
   "trap": "혼자 있는 팀의 Kang은 급여가 가장 높지만 세지 않는다. 비교할 평균이 NULL이라 조건이 참이 되지 않기 때문이다. 평균을 표 전체나 팀 전체로 한 번만 구하지 말고, 행마다 '나를 뺀 같은 팀'으로 다시 구한다.",
   "order": 28,
   "expected": null,
@@ -8718,6 +9262,10 @@ window.PROBLEMS = [
     "state": "결과: 390",
     "explain": "셋 중 가장 큰 값이다."
    }
+  ],
+  "focus": [
+   5,
+   7
   ],
   "trap": "평균은 전체 직원이 아니라 2024년 입사자 세 명으로 낸다. 연도 조건을 빼고 전체 평균(약 441)으로 계산하면 400이 나와 틀린다. 부등호는 '평균 미만'(<)이다. 방향을 거꾸로 보면 700이 되고, 딱 400인 Gil은 미만에 들지 않는다.",
   "order": 40,
@@ -8822,6 +9370,9 @@ window.PROBLEMS = [
     "state": "결과: lamp\nclock\nvase",
     "explain": "남은 세 행의 gname을 출력한다."
    }
+  ],
+  "focus": [
+   3
   ],
   "trap": "조인처럼 생각해서 lamp와 clock이 두 번씩 나온다고 보면 틀린다. IN은 목록에 있는지 없는지만 보므로 maker에 m1이 두 번 있어도 goods의 한 행은 한 번만 나온다. 또 m9는 목록에 있지만 goods에 그런 상품이 없으므로 결과에 영향을 주지 않는다.",
   "order": 168,
@@ -8949,6 +9500,10 @@ window.PROBLEMS = [
     "explain": "COUNT(*) 는 값 하나를 돌려준다."
    }
   ],
+  "focus": [
+   2,
+   8
+  ],
   "trap": "회원이 5명이니 답이 5를 넘지 않는다고 생각하면 틀린다. club에 club_id 3이 두 행 있어서 Choi와 Jung은 조인 결과에 두 번씩 나온다. 또 안쪽 조건은 '2명 이상'이라 club_id 2(Tennis)만 빠진다.",
   "order": 209,
   "expected": null,
@@ -9050,6 +9605,9 @@ window.PROBLEMS = [
     "explain": "바꿀 열과 값은 SET 뒤에 쓴다. 각각 100씩 늘어난다. 확인 결과: 400 / 500"
    }
   ],
+  "focus": [
+   2
+  ],
   "trap": "값을 바꾸는 키워드는 SET이다. INSERT에 쓰는 VALUES와 헷갈리지 않는다.",
   "expected": "400\n500",
   "setup": "CREATE TABLE emp (id INTEGER, name TEXT, dept TEXT, salary INTEGER, bonus INTEGER);\nINSERT INTO emp VALUES (1,'Kim','A',300,50),(2,'Lee','A',400,NULL),(3,'Park','B',500,100),(4,'Choi','B',NULL,NULL),(5,'Jung','C',200,NULL);",
@@ -9138,6 +9696,9 @@ window.PROBLEMS = [
     "explain": "가리킬 테이블과 열 앞에 REFERENCES를 쓴다. 상대 테이블 customer, 내 열 cid, 상대 열 cid."
    }
   ],
+  "focus": [
+   4
+  ],
   "trap": "철자는 REFERENCE가 아니라 끝에 S가 붙은 REFERENCES다.",
   "expected": "customer cid cid",
   "setup": "CREATE TABLE customer (cid INTEGER PRIMARY KEY, cname TEXT);",
@@ -9198,6 +9759,9 @@ window.PROBLEMS = [
     "explain": "REFERENCES 뒤에는 상대 테이블과 그 테이블의 열을 쓴다. 상대 테이블 student, 내 열 stu_no, 상대 열 sid."
    }
   ],
+  "focus": [
+   5
+  ],
   "trap": "두 열의 이름이 다르다. FOREIGN KEY 괄호에는 내 테이블의 열 stu_no, REFERENCES 뒤 괄호에는 상대 테이블의 열 sid가 온다. REFERENCES student(stu_no) 라고 쓰면 틀린다. student에는 stu_no라는 열이 없다.",
   "order": 18,
   "expected": "student stu_no sid",
@@ -9252,6 +9816,9 @@ window.PROBLEMS = [
     "state": "도메인 GRADE_TYPE이 만들어짐",
     "explain": "실행 결과로 나오는 행은 없다. 빈칸의 답은 DOMAIN이다."
    }
+  ],
+  "focus": [
+   1
   ],
   "trap": "빈칸에 CONSTRAINT나 DEFAULT를 쓰지 않는다. 둘은 도메인 안에서 제약의 이름과 기본값을 정하는 말이고 이미 아래 줄에 있다. CREATE 바로 뒤에는 TABLE, VIEW, INDEX, DOMAIN처럼 만들 것의 종류가 온다. CHECK 안의 VALUE를 열 이름이나 VALUES로 쓰는 것도 자주 틀린다.",
   "order": 30,
@@ -9399,6 +9966,9 @@ window.PROBLEMS = [
     "state": "staff: 101 Duri 35 sales / 102 Hana 29 left / 103 Sora 24 dev",
     "explain": "102번의 team만 left가 되고 나머지 두 행은 그대로다."
    }
+  ],
+  "focus": [
+   2
   ],
   "trap": "값을 넣는다고 VALUES를 쓰거나, 조건처럼 보인다고 WHERE를 쓰면 틀린다. UPDATE에서 새 값을 정하는 절은 SET 하나뿐이다. INSERT는 VALUES, UPDATE는 SET, DELETE는 FROM과 짝을 이룬다.",
   "order": 190,

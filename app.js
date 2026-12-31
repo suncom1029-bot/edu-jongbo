@@ -527,11 +527,14 @@
   }
 
   // ---------------------------------------------------------------- 문제 화면
-  function codeBlock(code) {
+  // focus: 강조할 줄 번호 배열(1부터). 없으면 강조하지 않는다.
+  function codeBlock(code, focus) {
     var inner = h("div", { class: "code-in" });
+    var marks = Array.isArray(focus) ? focus : [];
     code.split("\n").forEach(function (line, i) {
-      inner.appendChild(h("span", { class: "ln", text: String(i + 1), "aria-hidden": "true" }));
-      var cell = h("span", { class: "lc" });
+      var on = marks.indexOf(i + 1) >= 0;
+      inner.appendChild(h("span", { class: on ? "ln hl" : "ln", text: String(i + 1), "aria-hidden": "true" }));
+      var cell = h("span", { class: on ? "lc hl" : "lc" });
       var parts = line.split("____");
       parts.forEach(function (part, j) {
         if (j > 0) cell.appendChild(h("span", { class: "blank", text: "(  빈칸  )" }));
@@ -540,7 +543,8 @@
       if (!line) cell.appendChild(document.createTextNode(" "));
       inner.appendChild(cell);
     });
-    return h("div", { class: "code", role: "region", "aria-label": "코드" }, inner);
+    var label = marks.length ? "코드, 핵심 줄 " + marks.join(", ") + "번" : "코드";
+    return h("div", { class: "code", role: "region", "aria-label": label }, inner);
   }
 
   function tableBlock(t) {
@@ -601,9 +605,34 @@
       extra.replaceChildren(explainBlock(p));
     }
 
+    // 핵심 줄: 기본은 꺼 두고, 버튼을 누르거나 채점하면 코드에 표시한다.
+    var focus = p.code && Array.isArray(p.focus) && p.focus.length ? p.focus : null;
+    var codeEl = p.code ? codeBlock(p.code) : null;
+    var focusBtn = null;
+    var codeBar = focus ? h("div", { class: "code-bar" }) : null;
+
+    function setFocus(on) {
+      if (!focus) return;
+      if (!focusBtn) {
+        focusBtn = h("button", {
+          type: "button", class: "btn btn-s", "aria-pressed": "false", text: "핵심 줄 보기",
+          onclick: function () { setFocus(focusBtn.getAttribute("aria-pressed") !== "true"); }
+        });
+        codeBar.appendChild(focusBtn);
+      }
+      focusBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      var fresh = codeBlock(p.code, on ? focus : null);
+      codeEl.replaceWith(fresh);
+      codeEl = fresh;
+      if (fresh.parentNode) markScrollable(fresh.parentNode);
+    }
+    // 퀴즈에서는 채점하기 전에 버튼을 만들지 않는다.
+    if (focus && !quiz) setFocus(false);
+
     function finish(ok, hint) {
       record(p.id, ok);
       renderSummary();
+      setFocus(true);
       if (quiz && !has(quiz.state.res, p.id)) {
         // 퀴즈 점수에는 처음 낸 답만 센다.
         quiz.state.res[p.id] = ok ? "ok" : "ng";
@@ -643,6 +672,7 @@
           h("button", { type: "button", class: "btn", text: "틀렸음", onclick: function () { finish(false, "모범 답과 비교해 다른 부분을 확인하세요."); showExplain(); } })
         ]);
         showExplain();
+        setFocus(true);
         return;
       }
       finish(g.ok, g.hint);
@@ -665,7 +695,8 @@
 
     var left = [h("p", { class: "question", text: p.question })];
     (p.tables || []).forEach(function (tb) { left.push(tableBlock(tb)); });
-    if (p.code) left.push(codeBlock(p.code));
+    if (codeBar) left.push(codeBar);
+    if (codeEl) left.push(codeEl);
 
     var head, foot;
     if (quiz) {
@@ -701,7 +732,7 @@
         h("a", { href: "#/topic/" + t.id, text: t.name + " 개념 수업" })
       ]),
       h("div", { class: "p-grid" }, [
-        h("div", {}, left),
+        h("div", { class: "p-body" }, left),
         h("div", { class: "p-side" }, [form, result, extra])
       ]),
       foot
