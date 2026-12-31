@@ -598,6 +598,70 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "C29",
+  "topic": "c-array",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "문자 배열에 글자 끼워 넣기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nchar seq[6] = {'F', 'B', 'H', 'K', 'M'};\n\nint main() {\n    char key = 'J';\n    int i, hold, next;\n    printf(\"%d\\n\", seq[4] - seq[1]);\n    for (i = 0; i < 6; i++) {\n        if (seq[i] > key)\n            break;\n    }\n    hold = seq[i];\n    seq[i] = key;\n    i++;\n    for (; i < 6; i++) {\n        next = seq[i];\n        seq[i] = hold;\n        hold = next;\n    }\n    for (i = 0; i < 6; i++)\n        printf(\"%c\", seq[i]);\n    return 0;\n}",
+  "answer": [
+   "11\nFBHJKM"
+  ],
+  "concept": "문자는 컴퓨터 안에서 번호(아스키 코드)로 저장된다. 알파벳 대문자는 A부터 차례로 1씩 커지는 번호를 가진다. 그래서 문자끼리 빼면 알파벳에서 몇 칸 떨어져 있는지가 나오고, 문자끼리 크기를 비교하면 알파벳 순서를 비교하는 것이 된다. 배열 중간에 값을 끼워 넣으려면 그 자리부터 뒤의 값들을 한 칸씩 뒤로 밀어야 한다. 이 코드는 밀려날 값을 hold에 잠깐 담아 두고 다음 칸으로 옮기는 일을 반복한다.",
+  "steps": [
+   {
+    "line": 3,
+    "state": "seq = {F, B, H, K, M, (빈 칸)}",
+    "explain": "여섯 칸 가운데 다섯 칸만 채웠다. 남은 마지막 칸은 0으로 채워진다."
+   },
+   {
+    "line": 8,
+    "state": "'M' - 'B' = 11 → 출력: 11",
+    "explain": "B에서 M까지는 알파벳으로 11칸이다. %d 라서 숫자로 출력하고 줄을 바꾼다."
+   },
+   {
+    "line": 10,
+    "state": "F > J 거짓, B > J 거짓, H > J 거짓, K > J 참 → i = 3",
+    "explain": "앞에서부터 보다가 J보다 뒤에 오는 글자를 처음 만나면 멈춘다."
+   },
+   {
+    "line": 13,
+    "state": "hold = 'K'",
+    "explain": "밀려날 글자 K를 담아 둔다."
+   },
+   {
+    "line": 14,
+    "state": "seq = {F, B, H, J, M, (빈 칸)}, 다음 i = 4",
+    "explain": "3번 칸에 J를 넣는다."
+   },
+   {
+    "line": 18,
+    "state": "i = 4: seq[4] = K, hold = M",
+    "explain": "원래 있던 M을 next에 옮겨 두고 K를 넣는다."
+   },
+   {
+    "line": 18,
+    "state": "i = 5: seq[5] = M, hold = 0",
+    "explain": "마지막 칸에 M을 넣는다. 배열은 {F, B, H, J, K, M} 이 된다."
+   },
+   {
+    "line": 22,
+    "state": "출력: 11 / FBHJKM",
+    "explain": "%c 는 글자 하나를 출력한다. 여섯 글자가 붙어서 나온다."
+   }
+  ],
+  "trap": "배열 전체를 알파벳 순서로 정렬하는 코드가 아니다. J보다 큰 글자가 처음 나오는 자리에 끼워 넣을 뿐이므로 앞쪽의 F, B는 순서가 그대로다. BFHJKM이라고 쓰면 틀린다. 첫 줄은 글자가 아니라 두 글자의 번호 차이인 11이다.",
+  "order": 100,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-1",
+  "verified": "auto"
+ },
+ {
   "id": "C9",
   "topic": "c-misc",
   "lang": "C",
@@ -801,6 +865,178 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "C42",
+  "topic": "c-misc",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "삼항 연산자와 비트 연산의 우선순위",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nint main() {\n    int a = 9, b = 14, c;\n    c = (b % 4 < 3) ? 6 : 1;\n    c = c ^ c >> 1;\n    printf(\"%d\", (a > 8 && c < 5) ? c + a : c * a);\n    return 0;\n}",
+  "answer": [
+   "45"
+  ],
+  "concept": "삼항 연산자 '조건 ? 값1 : 값2' 는 조건이 참이면 값1, 거짓이면 값2가 된다. >> 는 비트를 오른쪽으로 미는 연산자로, 한 칸 밀면 2로 나눈 몫이 된다. ^ 는 XOR 연산자로, 2진수의 같은 자리 비트가 서로 다르면 1, 같으면 0이다. 한 식에 둘이 같이 있으면 >> 를 ^ 보다 먼저 계산한다. && 는 양쪽이 모두 참일 때만 참이다.",
+  "steps": [
+   {
+    "line": 4,
+    "state": "a = 9, b = 14",
+    "explain": "c는 아직 값이 없다."
+   },
+   {
+    "line": 5,
+    "state": "b % 4 = 2, 2 < 3 은 참 → c = 6",
+    "explain": "% 는 나머지다. 조건이 참이므로 ? 바로 뒤의 6이 된다."
+   },
+   {
+    "line": 6,
+    "state": "c >> 1 = 6 >> 1 = 3",
+    "explain": ">> 를 ^ 보다 먼저 계산한다. 6은 2진수로 110, 한 칸 밀면 011이다."
+   },
+   {
+    "line": 6,
+    "state": "c = 6 ^ 3 = 110 ^ 011 = 101 = 5",
+    "explain": "같은 자리의 비트가 다르면 1이다."
+   },
+   {
+    "line": 7,
+    "state": "a > 8 은 참, c < 5 는 거짓 → && 결과는 거짓",
+    "explain": "5 < 5 는 거짓이다. 한쪽이라도 거짓이면 && 는 거짓이다."
+   },
+   {
+    "line": 7,
+    "state": "c * a = 5 * 9 = 45",
+    "explain": "조건이 거짓이므로 : 뒤의 식을 계산한다."
+   },
+   {
+    "line": 7,
+    "state": "출력: 45",
+    "explain": "정수 하나가 출력된다."
+   }
+  ],
+  "trap": "c ^ c >> 1 을 왼쪽부터 (c ^ c) >> 1 로 계산하면 0이 되어 틀린다. >> 가 먼저다. 또 c는 5이므로 c < 5 는 거짓이다. 같은 값은 작다고 하지 않는다. 그래서 c + a = 14가 아니라 c * a = 45가 출력된다.",
+  "order": 143,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-3",
+  "verified": "auto"
+ },
+ {
+  "id": "C44",
+  "topic": "c-misc",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "조건 연산자를 if의 조건으로 쓰기와 시프트",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nint main() {\n    int a = 12, b = 0, c = 21;\n\n    if (a < b ? a : b) {\n        a = a << 3;\n    } else {\n        c = c << 2;\n    }\n    if (a > c ? b : c) {\n        b = c >> 1;\n    }\n    printf(\"%d\", a + b + c);\n    return 0;\n}",
+  "answer": [
+   "138"
+  ],
+  "concept": "조건 연산자 '조건 ? 값1 : 값2' 는 조건이 참이면 값1, 거짓이면 값2가 되는 식이다. 이 식을 if의 괄호에 넣으면, 골라진 값이 0이면 거짓, 0이 아니면 참으로 본다. << 는 비트(2진수의 각 자리)를 왼쪽으로 미는 시프트 연산자다. 한 칸 밀 때마다 값이 2배가 된다. >> 는 오른쪽으로 밀어 한 칸마다 2로 나눈 몫이 된다.",
+  "steps": [
+   {
+    "line": 4,
+    "state": "a = 12, b = 0, c = 21",
+    "explain": "세 변수를 만든다."
+   },
+   {
+    "line": 6,
+    "state": "a < b 는 12 < 0 → 거짓 → 골라진 값은 b = 0",
+    "explain": "조건이 거짓이므로 콜론 뒤의 b가 골라진다."
+   },
+   {
+    "line": 6,
+    "state": "if (0) → 거짓",
+    "explain": "골라진 값 0은 거짓이므로 else 쪽으로 간다."
+   },
+   {
+    "line": 9,
+    "state": "c = 21 << 2 = 21 × 4 = 84",
+    "explain": "두 칸 밀면 4배가 된다. a는 그대로 12다."
+   },
+   {
+    "line": 11,
+    "state": "a > c 는 12 > 84 → 거짓 → 골라진 값은 c = 84 → 참",
+    "explain": "84는 0이 아니므로 참이다."
+   },
+   {
+    "line": 12,
+    "state": "b = 84 >> 1 = 42",
+    "explain": "오른쪽으로 한 칸 밀면 2로 나눈 몫이다."
+   },
+   {
+    "line": 14,
+    "state": "a + b + c = 12 + 42 + 84 → 출력: 138",
+    "explain": "세 값을 더해 출력한다."
+   }
+  ],
+  "trap": "if 안에서 참·거짓을 정하는 것은 a < b 의 결과가 아니라 조건 연산자가 골라 준 값이다. 첫 if는 a < b 가 거짓이라 b(0)가 골라지고, 0이라서 else가 실행된다. 둘째 if도 a > c 는 거짓이지만 골라진 c(84)가 0이 아니라서 안쪽 문장이 실행된다. << 2 를 2배로 계산하는 실수도 많다. 4배다.",
+  "order": 160,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-1",
+  "verified": "auto"
+ },
+ {
+  "id": "C54",
+  "topic": "c-misc",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "static 지역 변수와 이름이 같은 main의 변수",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nint step() {\n    static int n = 1;\n    n *= 3;\n    return n;\n}\n\nint main() {\n    int n = 5;\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        n--;\n        total += step();\n    }\n    printf(\"%d %d\", total, n);\n    return 0;\n}",
+  "answer": [
+   "39 2"
+  ],
+  "concept": "함수 안에서 만든 변수를 지역 변수라고 한다. 보통의 지역 변수는 함수가 끝나면 사라지고, 다시 부르면 처음 값으로 새로 만들어진다. 앞에 static 을 붙인 지역 변수는 프로그램이 시작할 때 한 번만 처음 값이 들어가고, 함수가 끝나도 값이 남아 다음 호출에서 이어서 쓴다. 또 서로 다른 함수 안의 변수는 이름이 같아도 다른 변수다.",
+  "steps": [
+   {
+    "line": 10,
+    "state": "main의 n = 5, total = 0",
+    "explain": "main의 n은 step 안의 n과 이름만 같은 다른 변수다."
+   },
+   {
+    "line": 4,
+    "state": "step의 n = 1 (한 번만)",
+    "explain": "static 변수는 처음 값이 한 번만 들어간다. 다시 호출해도 1로 돌아가지 않는다."
+   },
+   {
+    "line": 14,
+    "state": "1번째: main n = 4, step n = 3, total = 3",
+    "explain": "step의 n이 1 × 3 = 3이 되고 그 값을 돌려준다."
+   },
+   {
+    "line": 14,
+    "state": "2번째: main n = 3, step n = 9, total = 12",
+    "explain": "남아 있던 3에 3을 곱한다."
+   },
+   {
+    "line": 14,
+    "state": "3번째: main n = 2, step n = 27, total = 39",
+    "explain": "남아 있던 9에 3을 곱한다."
+   },
+   {
+    "line": 16,
+    "state": "출력: 39 2",
+    "explain": "total과 main의 n을 공백 하나를 두고 출력한다."
+   }
+  ],
+  "trap": "step을 부를 때마다 n이 1에서 다시 시작한다고 보면 3 + 3 + 3 = 9가 되어 틀린다. static 변수는 값이 남는다. 그리고 main의 n-- 는 step의 n에 아무 영향이 없다. 두 n은 다른 변수다.",
+  "order": 200,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-3",
+  "verified": "auto"
+ },
+ {
   "id": "C12",
   "topic": "c-struct",
   "lang": "C",
@@ -979,6 +1215,232 @@ window.PROBLEMS = [
   "set": null,
   "dbms": null,
   "exam": "2026-3",
+  "verified": "auto"
+ },
+ {
+  "id": "C32",
+  "topic": "c-struct",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "구조체 배열과 16진수 비트 AND",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\ntypedef struct {\n    char *id;\n    int code[2];\n} Box;\n\nint mask(int v) {\n    return v & 0x3C;\n}\n\nint total(Box *b) {\n    int t = 0;\n    for (int i = 0; i < 2; i++)\n        t += mask(b->code[i]);\n    return t;\n}\n\nint main() {\n    Box list[2] = {{\"A1\", {0x5A, 0x27}}, {\"B2\", {0xFF, 0x13}}};\n    int r = 0;\n    for (int i = 0; i < 2; i++)\n        r += total(&list[i]);\n    printf(\"%d\", r);\n    return 0;\n}",
+  "answer": [
+   "136"
+  ],
+  "concept": "구조체는 여러 값을 하나로 묶은 자료형이다. &list[i] 는 i번째 구조체의 위치이고, 그 위치를 받은 포인터 b로 b->code[i] 처럼 안의 값을 읽는다. 0x 로 시작하는 수는 16진수다. 16진수 한 자리는 2진수 네 자리와 같다(예: 0x3C = 0011 1100). & 는 두 수를 2진수로 놓고 같은 자리가 둘 다 1일 때만 1을 남기는 비트 AND 연산이다. 한쪽 수의 1인 자리만 통과시키는 거름망처럼 쓰인다.",
+  "steps": [
+   {
+    "line": 9,
+    "state": "0x3C = 0011 1100",
+    "explain": "가운데 네 자리(32, 16, 8, 4의 자리)만 통과시킨다."
+   },
+   {
+    "line": 15,
+    "state": "0x5A = 0101 1010 → 0001 1000 = 24",
+    "explain": "16과 8의 자리만 남는다."
+   },
+   {
+    "line": 15,
+    "state": "0x27 = 0010 0111 → 0010 0100 = 36",
+    "explain": "32와 4의 자리만 남는다. A1의 합은 24 + 36 = 60."
+   },
+   {
+    "line": 15,
+    "state": "0xFF = 1111 1111 → 0011 1100 = 60",
+    "explain": "모든 자리가 1이므로 0x3C가 그대로 남는다."
+   },
+   {
+    "line": 15,
+    "state": "0x13 = 0001 0011 → 0001 0000 = 16",
+    "explain": "16의 자리만 남는다. B2의 합은 60 + 16 = 76."
+   },
+   {
+    "line": 23,
+    "state": "r = 60 + 76 = 136",
+    "explain": "두 구조체의 합을 더한다."
+   },
+   {
+    "line": 24,
+    "state": "출력: 136",
+    "explain": "%d 이므로 10진수로 출력한다."
+   }
+  ],
+  "trap": "16진수를 그대로 더하거나 10진수로만 바꿔서 더하면 틀린다. 값마다 2진수로 바꿔 0x3C와 자리별로 AND를 한 뒤에 더해야 한다. 출력은 %d 이므로 16진수 88이 아니라 10진수 136이다.",
+  "order": 103,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-1",
+  "verified": "auto"
+ },
+ {
+  "id": "C36",
+  "topic": "c-struct",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "연결을 다시 쓴 연결 리스트",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nstruct Stop {\n    int no;\n    struct Stop *next;\n};\n\nint main() {\n    struct Stop x = {4, NULL};\n    struct Stop y = {7, NULL};\n    struct Stop z = {9, NULL};\n\n    x.next = &y; y.next = &z; z.next = NULL;\n    y.next = &x; x.next = &z;\n\n    struct Stop *cur = &y;\n    printf(\"%d %d %d\", cur->no, cur->next->no, cur->next->next->no);\n    return 0;\n}",
+  "answer": [
+   "7 4 9"
+  ],
+  "concept": "연결 리스트는 각 칸(노드)이 값과 '다음 칸의 위치'를 함께 가지고 줄줄이 이어진 자료 구조다. 여기서 next가 다음 칸의 위치를 담는 포인터다. &y 는 y가 있는 위치다. next에 새 위치를 대입하면 전에 있던 연결은 지워지고 새 연결만 남는다. cur->next->no 는 cur이 가리키는 칸의 다음 칸에 있는 no 값이다. NULL은 '가리키는 곳이 없음'을 뜻하며 리스트의 끝을 나타낸다.",
+  "steps": [
+   {
+    "line": 11,
+    "state": "x(4), y(7), z(9) / next는 모두 NULL",
+    "explain": "서로 이어지지 않은 칸 세 개를 만든다."
+   },
+   {
+    "line": 13,
+    "state": "x → y → z → NULL",
+    "explain": "첫 번째 연결이다."
+   },
+   {
+    "line": 14,
+    "state": "y.next = x, x.next = z",
+    "explain": "두 칸의 next를 새 값으로 덮어쓴다. z.next는 손대지 않아 NULL 그대로다."
+   },
+   {
+    "line": 14,
+    "state": "y → x → z → NULL",
+    "explain": "덮어쓴 뒤의 연결이다. 13번째 줄의 연결은 남아 있지 않다."
+   },
+   {
+    "line": 16,
+    "state": "cur → y",
+    "explain": "y에서 출발한다."
+   },
+   {
+    "line": 17,
+    "state": "cur->no = 7, cur->next->no = 4, cur->next->next->no = 9",
+    "explain": "y, y의 다음인 x, x의 다음인 z의 값이다."
+   },
+   {
+    "line": 17,
+    "state": "출력: 7 4 9",
+    "explain": "공백으로 띄워 출력한다."
+   }
+  ],
+  "trap": "변수를 만든 순서(x, y, z)나 13번째 줄의 첫 연결대로 4 7 9 라고 쓰면 틀린다. 14번째 줄이 next를 덮어썼으므로 마지막 연결 y → x → z 를 따라가야 한다. 출발점도 x가 아니라 cur이 가리키는 y다. 답은 공백으로 띄워 쓴다.",
+  "order": 122,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-2",
+  "verified": "auto"
+ },
+ {
+  "id": "C39",
+  "topic": "c-struct",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "구조체 배열과 문자열의 중간부터 출력하기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nstruct Tag {\n    int n;\n    const char *s;\n};\n\nint main() {\n    struct Tag box[] = {{2, \"MOON\"}, {3, \"STAR\"}, {1, \"SUN\"}};\n    struct Tag *p = box + 2;\n    p--;\n    printf(\"%s\", p->s + (p->n - 1));\n    return 0;\n}",
+  "answer": [
+   "AR"
+  ],
+  "concept": "구조체는 여러 값을 한 묶음으로 다루는 자료형이다. 포인터는 값이 있는 위치를 담는 변수다. 구조체 배열의 이름 box는 첫 칸의 위치이고, box + 2 는 두 칸 뒤인 box[2]의 위치다. p-- 는 포인터를 한 칸 앞으로 옮긴다. p->n 은 p가 가리키는 구조체의 n이다. 문자열을 가리키는 포인터에 정수를 더하면 그만큼 뒤의 글자를 가리킨다. %s 는 가리키는 글자부터 문자열 끝까지 출력한다.",
+  "steps": [
+   {
+    "line": 9,
+    "state": "box[0] = {2, \"MOON\"}, box[1] = {3, \"STAR\"}, box[2] = {1, \"SUN\"}",
+    "explain": "구조체 세 개짜리 배열을 만든다."
+   },
+   {
+    "line": 10,
+    "state": "p → box[2]",
+    "explain": "box + 2 는 box[2]의 위치다."
+   },
+   {
+    "line": 11,
+    "state": "p → box[1]",
+    "explain": "한 칸 앞으로 옮겼다. 이제 p->n 은 3, p->s 는 \"STAR\"다."
+   },
+   {
+    "line": 12,
+    "state": "p->n - 1 = 2",
+    "explain": "괄호 안을 먼저 계산한다."
+   },
+   {
+    "line": 12,
+    "state": "p->s + 2 → \"STAR\"의 2번 글자 'A'",
+    "explain": "글자 번호는 0부터 센다. S(0), T(1), A(2), R(3)."
+   },
+   {
+    "line": 12,
+    "state": "출력: AR",
+    "explain": "%s 는 A부터 문자열 끝까지 출력한다."
+   }
+  ],
+  "trap": "p는 box[2]에서 한 칸 앞으로 옮겨져 box[1]을 가리킨다. SUN으로 계산하면 틀린다. 그리고 %s 는 한 글자가 아니라 그 위치부터 끝까지 출력하므로 A가 아니라 AR이다. p->s + 2 는 문자열에 숫자를 이어 붙이는 것이 아니라 시작 위치를 두 글자 뒤로 옮기는 것이다.",
+  "order": 140,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-3",
+  "verified": "auto"
+ },
+ {
+  "id": "C46",
+  "topic": "c-struct",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "구조체 포인터로 값 바꾸기와 %.2f",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\ntypedef struct {\n    int id;\n    double point;\n} Card;\ndouble grow(double rate, int times) {\n    double r = 1.0;\n    for (int i = 0; i < times; i++)\n        r *= rate;\n    return r;\n}\n\nvoid use(Card *c, double *amt) {\n    if (*amt > 0 && *amt < c->point)\n        c->point = c->point - *amt;\n    else\n        c->point = c->point + *amt;\n}\n\nvoid bonus(Card *c) {\n    c->point = c->point * grow(1.5, 2);\n}\n\nint main() {\n    Card my = {3104, 800.0};\n    double amt = 900.0;\n    use(&my, &amt);\n    bonus(&my);\n    printf(\"%d and %.2f\", my.id, my.point);\n}",
+  "answer": [
+   "3104 and 3825.00"
+  ],
+  "concept": "구조체는 여러 값을 한 묶음으로 다루는 자료형이다. 함수에 &my 처럼 위치를 넘기면 함수 안에서 원래 구조체를 직접 바꿀 수 있다. 포인터(위치를 담는 변수) c로 구조체 안의 값을 쓸 때는 c->point 처럼 화살표를 쓴다. *amt 는 amt가 가리키는 곳의 값이다. && 는 양쪽 조건이 모두 참일 때만 참이다. %.2f 는 실수를 소수 둘째 자리까지 출력하는 서식이다.",
+  "steps": [
+   {
+    "line": 25,
+    "state": "my.id = 3104, my.point = 800.0",
+    "explain": "구조체의 값을 순서대로 넣는다."
+   },
+   {
+    "line": 14,
+    "state": "*amt = 900.0 → 900 > 0 참, 900 < 800 거짓 → 전체 거짓",
+    "explain": "두 조건 중 하나가 거짓이므로 else로 간다."
+   },
+   {
+    "line": 17,
+    "state": "my.point = 800.0 + 900.0 = 1700.0",
+    "explain": "빼지 않고 더한다. c가 my의 위치이므로 my가 바뀐다."
+   },
+   {
+    "line": 9,
+    "state": "grow(1.5, 2): r = 1.0 → 1.5 → 2.25",
+    "explain": "1.5를 두 번 곱한다."
+   },
+   {
+    "line": 21,
+    "state": "my.point = 1700.0 × 2.25 = 3825.0",
+    "explain": "바뀐 point에 2.25를 곱한다."
+   },
+   {
+    "line": 29,
+    "state": "출력: 3104 and 3825.00",
+    "explain": "%d 자리에 id, %.2f 자리에 point가 소수 둘째 자리까지 들어간다."
+   }
+  ],
+  "trap": "쓰려는 값 900이 가진 값 800보다 커서 if 조건이 거짓이다. 그래서 800 - 900이 아니라 800 + 900 = 1700이 된다. grow(1.5, 2)는 1.5 × 2 = 3이 아니라 1.5 × 1.5 = 2.25다. 마지막에 %.2f 이므로 3825가 아니라 3825.00으로 적고, 가운데 and와 공백도 그대로 써야 한다.",
+  "order": 162,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-1",
   "verified": "auto"
  },
  {
@@ -1414,6 +1876,537 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "C30",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "malloc으로 만든 2차원 배열 채우기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n#include <stdlib.h>\n\nvoid fill(int **g, int *src, int r, int c) {\n    for (int i = 0; i < r * c; i++)\n        g[(i / c + 1) % r][(i + 2) % c] = src[i];\n}\n\nint main() {\n    int r = 2, c = 3, total = 0;\n    int src[] = {4, 9, 1, 6, 3, 8};\n    int **g = (int **)malloc(sizeof(int *) * r);\n    for (int i = 0; i < r; i++)\n        g[i] = (int *)malloc(sizeof(int) * c);\n    fill(g, src, r, c);\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) {\n            int k = i * c + j;\n            if (k % 2 == 0) total += g[i][j];\n            else total -= g[i][j];\n        }\n    }\n    printf(\"%d\", total);\n    return 0;\n}",
+  "answer": [
+   "-11"
+  ],
+  "concept": "malloc은 프로그램이 실행되는 도중에 필요한 크기만큼 기억 공간을 빌려 오는 함수다. 포인터는 값이 있는 위치를 담는 변수이고, int ** 는 'int 포인터의 위치'를 담는 이중 포인터다. 먼저 줄 수만큼 포인터 칸을 빌리고, 각 칸에 한 줄 분량의 int 칸을 빌려 이으면 g[줄][칸] 처럼 2차원 배열로 쓸 수 있다. % 는 나눈 나머지를 구하는 연산이라, 번호가 끝을 넘으면 다시 0부터 돌게 만들 때 쓴다.",
+  "steps": [
+   {
+    "line": 4,
+    "state": "g: 포인터 2칸",
+    "explain": "줄 2개를 가리킬 포인터 칸을 빌린다."
+   },
+   {
+    "line": 14,
+    "state": "g[0], g[1]: 각각 int 3칸",
+    "explain": "줄마다 3칸을 빌려 2줄 3칸짜리 표가 된다."
+   },
+   {
+    "line": 6,
+    "state": "i = 0, 1, 2 → 줄 (0 + 1) % 2 = 1, 칸 2, 0, 1 → g[1] = {9, 1, 4}",
+    "explain": "i / c 는 정수 나눗셈이라 i가 0~2일 때 0이다. 칸 번호는 (i + 2) % 3 이라 2, 0, 1 순서다."
+   },
+   {
+    "line": 6,
+    "state": "i = 3, 4, 5 → 줄 (1 + 1) % 2 = 0, 칸 2, 0, 1 → g[0] = {3, 8, 6}",
+    "explain": "뒤쪽 세 값 6, 3, 8이 0번 줄에 들어간다."
+   },
+   {
+    "line": 18,
+    "state": "k: g[0]은 0, 1, 2 / g[1]은 3, 4, 5",
+    "explain": "표의 칸에 왼쪽 위부터 차례로 붙인 번호다."
+   },
+   {
+    "line": 19,
+    "state": "+3 -8 +6 -9 +1 -4",
+    "explain": "k가 짝수면 더하고 홀수면 뺀다."
+   },
+   {
+    "line": 23,
+    "state": "출력: -11",
+    "explain": "3 - 8 + 6 - 9 + 1 - 4 = -11"
+   }
+  ],
+  "trap": "src의 값이 앞에서부터 차례로 들어가지 않는다. 앞의 세 값은 1번 줄에, 뒤의 세 값은 0번 줄에 들어가고 칸도 두 칸씩 밀려 들어간다. 표를 먼저 정확히 그린 뒤에 더하고 빼야 한다. 답이 음수인 것도 빠뜨리지 않는다.",
+  "order": 101,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-1",
+  "verified": "auto"
+ },
+ {
+  "id": "C35",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "이중 포인터로 구조체 배열 바꾸기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\ntypedef struct {\n    int r;\n    int c;\n} Pos;\n\nint main() {\n    Pos g[3] = {{2, 7}, {4, 1}, {9, 3}};\n    Pos *p = g;\n    Pos **pp = &p;\n\n    (*pp)[0] = (*pp)[2];\n    (*pp)++;\n    (*pp)->c += 5;\n\n    printf(\"%d %d %d\", g[0].r, g[0].c + g[1].c, p->r);\n    return 0;\n}",
+  "answer": [
+   "9 9 4"
+  ],
+  "concept": "포인터는 값이 있는 위치를 담는 변수다. 이중 포인터는 '포인터 변수의 위치'를 담는 변수로, 선언할 때 * 를 두 개 쓴다. pp가 p의 위치를 담고 있으면 *pp 는 p 그 자체다. 그래서 (*pp)[0] 은 p[0], 곧 g[0] 이다. 구조체끼리 = 로 대입하면 멤버가 모두 복사된다. (*pp)++ 는 p를 다음 칸으로 옮긴다. 포인터->멤버 는 포인터가 가리키는 구조체의 멤버를 뜻한다.",
+  "steps": [
+   {
+    "line": 9,
+    "state": "g[0] = {2, 7}, g[1] = {4, 1}, g[2] = {9, 3}",
+    "explain": "구조체 세 개짜리 배열을 만든다."
+   },
+   {
+    "line": 11,
+    "state": "p → g[0], pp → p",
+    "explain": "p는 배열의 첫 칸을, pp는 변수 p를 가리킨다."
+   },
+   {
+    "line": 13,
+    "state": "g[0] = {9, 3}",
+    "explain": "(*pp)[0] 은 g[0], (*pp)[2] 는 g[2] 다. g[2]의 두 멤버가 g[0]으로 복사된다."
+   },
+   {
+    "line": 14,
+    "state": "p → g[1]",
+    "explain": "*pp 는 p이므로 p가 한 칸 뒤로 옮겨진다. pp는 그대로 p를 가리킨다."
+   },
+   {
+    "line": 15,
+    "state": "g[1] = {4, 6}",
+    "explain": "(*pp)->c 는 p가 가리키는 g[1]의 c다. 1에 5를 더한다."
+   },
+   {
+    "line": 17,
+    "state": "g[0].r = 9, g[0].c + g[1].c = 3 + 6 = 9, p->r = 4",
+    "explain": "p는 g[1]을 가리키므로 p->r 은 4다."
+   },
+   {
+    "line": 17,
+    "state": "출력: 9 9 4",
+    "explain": "세 값을 공백으로 띄워 출력한다."
+   }
+  ],
+  "trap": "(*pp)++ 가 옮기는 것은 pp가 아니라 p다. 그 뒤의 (*pp)->c 는 g[0]이 아니라 g[1]의 c를 바꾼다. 또 13번째 줄은 두 칸을 맞바꾸는 것이 아니라 복사다. g[2]는 {9, 3} 그대로이고 g[0]만 {9, 3}으로 바뀐다.",
+  "order": 121,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-2",
+  "verified": "auto"
+ },
+ {
+  "id": "C40",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "문자열 길이를 세어 뒤쪽 글자 꺼내기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nint main() {\n    char w[] = \"KEYBOARD\";\n    int n = 0;\n    while (w[n] != '\\0')\n        n++;\n    printf(\"%c%c\", w[n - 3], w[n / 2]);\n    return 0;\n}",
+  "answer": [
+   "AO"
+  ],
+  "concept": "C에서 문자열은 글자를 한 칸에 하나씩 넣은 배열이다. 마지막 글자 뒤에는 문자열의 끝을 알리는 널 문자('\\0')가 자동으로 들어간다. 칸 번호(인덱스)는 0부터 센다. 그래서 널 문자가 나올 때까지 센 수 n이 문자열의 길이이고, 마지막 글자는 w[n - 1] 이다. %c 는 글자 하나를 출력하는 서식이다.",
+  "steps": [
+   {
+    "line": 4,
+    "state": "w: K(0) E(1) Y(2) B(3) O(4) A(5) R(6) D(7) \\0(8)",
+    "explain": "여덟 글자 뒤에 널 문자가 붙는다."
+   },
+   {
+    "line": 6,
+    "state": "n = 0, 1, 2, ... 로 늘어남",
+    "explain": "w[n] 이 널 문자가 아닌 동안 n을 1씩 늘린다."
+   },
+   {
+    "line": 7,
+    "state": "n = 8",
+    "explain": "w[8] 이 널 문자라 반복이 끝난다. 8은 문자열의 길이다."
+   },
+   {
+    "line": 8,
+    "state": "w[n - 3] = w[5] = 'A'",
+    "explain": "뒤에서 세 번째 글자다."
+   },
+   {
+    "line": 8,
+    "state": "w[n / 2] = w[4] = 'O'",
+    "explain": "8 / 2 = 4 이다."
+   },
+   {
+    "line": 8,
+    "state": "출력: AO",
+    "explain": "두 글자를 붙여 출력한다."
+   }
+  ],
+  "trap": "반복이 끝났을 때 n은 마지막 글자 D의 번호 7이 아니라 널 문자의 번호 8이다. 그래서 w[n - 3] 은 w[4] 가 아니라 w[5] 다. 칸 번호를 1부터 세면 한 칸씩 밀려 틀린다.",
+  "order": 141,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-3",
+  "verified": "auto"
+ },
+ {
+  "id": "C45",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "두 포인터로 문자열 뒤집고 홀수 번째 칸 출력",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n#include <string.h>\n\nvoid flip(char *s) {\n    char *lo = s;\n    char *hi = s + strlen(s) - 1;\n    while (lo < hi) {\n        char t = *lo;\n        *lo = *hi;\n        *hi = t;\n        lo++;\n        hi--;\n    }\n}\n\nint main() {\n    char word[50] = \"KEYBOARDS\";\n    flip(word);\n    int n = strlen(word);\n    for (int i = 1; i < n; i += 2)\n        printf(\"%c\", word[i]);\n    return 0;\n}",
+  "answer": [
+   "DABE"
+  ],
+  "concept": "포인터는 값이 있는 위치를 담는 변수다. strlen은 문자열의 글자 수를 돌려준다. 배열 크기 50이 아니라 실제 글자 수다. lo는 첫 글자의 위치, hi는 마지막 글자의 위치(s + 글자 수 - 1)에서 시작한다. *lo 는 lo가 가리키는 칸의 글자다. 두 칸의 글자를 맞바꾼 뒤 lo는 한 칸 뒤로, hi는 한 칸 앞으로 옮기기를 둘이 만날 때까지 되풀이하면 문자열이 뒤집힌다.",
+  "steps": [
+   {
+    "line": 17,
+    "state": "word = \"KEYBOARDS\" (9글자)",
+    "explain": "50칸 배열에 9글자를 넣는다."
+   },
+   {
+    "line": 6,
+    "state": "lo → word[0] 'K', hi → word[8] 'S'",
+    "explain": "글자 수가 9이므로 마지막 글자는 8번 칸이다."
+   },
+   {
+    "line": 10,
+    "state": "K↔S, E↔D, Y↔R, B↔A 를 차례로 바꿈",
+    "explain": "한 번 바꿀 때마다 lo는 뒤로, hi는 앞으로 한 칸 옮긴다."
+   },
+   {
+    "line": 7,
+    "state": "lo와 hi가 모두 word[4] 'O' → lo < hi 거짓",
+    "explain": "글자 수가 홀수라 가운데 글자 O는 그대로 남고 반복이 끝난다."
+   },
+   {
+    "line": 18,
+    "state": "word = \"SDRAOBYEK\"",
+    "explain": "함수가 원래 배열을 직접 바꿨으므로 main의 word가 뒤집혀 있다."
+   },
+   {
+    "line": 20,
+    "state": "i = 1, 3, 5, 7 → D, A, B, E",
+    "explain": "1번 칸부터 두 칸씩 건너뛴다. 칸 번호는 0부터 센다."
+   },
+   {
+    "line": 21,
+    "state": "출력: DABE",
+    "explain": "네 글자가 붙어서 출력된다."
+   }
+  ],
+  "trap": "i가 0이 아니라 1에서 시작한다. 칸 번호는 0부터 세므로 1번 칸은 둘째 글자다. 그래서 SROYK가 아니라 DABE다. 또 뒤집기 전의 문자열 KEYBOARDS에서 고르면 EBAD가 되어 틀린다. flip은 위치를 받아 원래 배열을 직접 바꾼다.",
+  "order": 161,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-1",
+  "verified": "auto"
+ },
+ {
+  "id": "C47",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "글자 종류마다 다르게 밀어 바꾸기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nint is_up(char c) { return c >= 'A' && c <= 'Z'; }\nint is_low(char c) { return c >= 'a' && c <= 'z'; }\nint is_num(char c) { return c >= '0' && c <= '9'; }\n\nvoid shift(char *p) {\n    while (*p != '\\0') {\n        if (is_up(*p))\n            printf(\"%c\", (*p - 'A' + 4) % 26 + 'A');\n        else if (is_low(*p))\n            printf(\"%c\", (*p - 'a' + 7) % 26 + 'a');\n        else if (is_num(*p))\n            printf(\"%c\", (*p - '0' + 6) % 10 + '0');\n        else\n            printf(\"%c\", *p);\n        p++;\n    }\n}\n\nint main() {\n    char *msg = \"Yo 2 x7\";\n    shift(msg);\n    return 0;\n}",
+  "answer": [
+   "Cv 8 e3"
+  ],
+  "concept": "C에서 글자는 숫자(문자 코드)로 저장되고, A~Z, a~z, 0~9는 각각 코드가 1씩 이어져 있다. 그래서 *p - 'A' 는 그 글자가 A에서 몇 번째인지(A는 0, B는 1, …, Z는 25)를 준다. 여기에 수를 더하고 % 26(26으로 나눈 나머지)을 하면 Z를 넘어갔을 때 다시 A쪽으로 돌아온다. 마지막에 'A'를 더하면 다시 글자가 된다. 숫자는 10가지이므로 % 10을 쓴다. 문자열 끝에는 '\\0'(끝을 알리는 글자)이 있어 거기서 반복을 멈춘다.",
+  "steps": [
+   {
+    "line": 22,
+    "state": "msg = \"Yo 2 x7\"",
+    "explain": "p는 첫 글자 Y의 위치에서 시작한다."
+   },
+   {
+    "line": 10,
+    "state": "'Y': 24번째 → (24 + 4) % 26 = 2 → 'C'",
+    "explain": "대문자는 4칸 민다. Z를 넘어가 A, B, C로 돌아온다."
+   },
+   {
+    "line": 12,
+    "state": "'o': 14번째 → (14 + 7) % 26 = 21 → 'v'",
+    "explain": "소문자는 7칸 민다."
+   },
+   {
+    "line": 16,
+    "state": "' ' → 그대로 ' '",
+    "explain": "공백은 세 종류 어디에도 들지 않아 그대로 출력된다."
+   },
+   {
+    "line": 14,
+    "state": "'2': (2 + 6) % 10 = 8 → '8'",
+    "explain": "숫자는 6을 더하고 10으로 나눈 나머지를 쓴다."
+   },
+   {
+    "line": 12,
+    "state": "'x': 23번째 → (23 + 7) % 26 = 4 → 'e'",
+    "explain": "z를 넘어가 a쪽으로 돌아온다."
+   },
+   {
+    "line": 14,
+    "state": "'7': (7 + 6) % 10 = 3 → '3'",
+    "explain": "13에서 일의 자리만 남는다."
+   },
+   {
+    "line": 23,
+    "state": "출력: Cv 8 e3",
+    "explain": "공백 두 개도 그대로 나온다."
+   }
+  ],
+  "trap": "대문자, 소문자, 숫자마다 미는 칸 수가 다르다(4, 7, 6). 끝을 넘어가면 처음으로 돌아오는 것을 잊지 않는다. Y에서 4칸은 C이고, 7 + 6은 13이 아니라 3이다. 공백도 출력되므로 답에 공백을 빼고 Cv8e3으로 쓰면 틀린다.",
+  "order": 163,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-1",
+  "verified": "auto"
+ },
+ {
+  "id": "C49",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "문자열을 덮어쓴 뒤 남는 길이",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nvoid put(char *to, char *from) {\n    while (*from) {\n        *to = *from;\n        to++;\n        from++;\n    }\n    *to = '\\0';\n}\n\nint main() {\n    char *w = \"moon\";\n    char buf[40] = \"satellite\";\n    int total = 0;\n    put(buf, w);\n    for (int k = 0; buf[k] != '\\0'; k++) {\n        total += k * 2;\n    }\n    printf(\"%d\", total);\n    return 0;\n}",
+  "answer": [
+   "12"
+  ],
+  "concept": "C의 문자열은 글자들이 차례로 놓이고 맨 끝에 '\\0'(널 문자, 문자열이 끝났다는 표시)이 붙은 것이다. 포인터는 값이 있는 위치를 담는 변수이고, *to 는 to가 가리키는 칸의 값이다. to++ 는 다음 칸을 가리키게 한다. while (*from) 은 from이 가리키는 글자가 '\\0'이 아닌 동안 반복한다. 문자열을 읽는 쪽은 처음 만나는 '\\0'에서 멈추므로, 그 뒤에 남아 있는 글자는 없는 것으로 친다.",
+  "steps": [
+   {
+    "line": 14,
+    "state": "w → \"moon\" (4글자), buf = \"satellite\" (9글자)",
+    "explain": "buf는 40칸짜리 배열이고 앞의 9칸에 글자가 들어 있다."
+   },
+   {
+    "line": 16,
+    "state": "to → buf[0], from → 'm'",
+    "explain": "to는 buf의 첫 칸을, from은 \"moon\"의 첫 글자를 가리킨다."
+   },
+   {
+    "line": 5,
+    "state": "buf: m o o n l l i t e",
+    "explain": "한 글자씩 옮겨 적는다. 네 번 반복하면 앞의 네 칸이 moon으로 바뀐다."
+   },
+   {
+    "line": 9,
+    "state": "buf[4] = '\\0' → buf = \"moon\"",
+    "explain": "다섯째 칸에 끝 표시를 넣는다. 뒤의 l, i, t, e는 남아 있지만 문자열에 속하지 않는다."
+   },
+   {
+    "line": 17,
+    "state": "k = 0, 1, 2, 3 에서만 반복",
+    "explain": "buf[4]가 '\\0'이라 k가 4일 때 멈춘다."
+   },
+   {
+    "line": 18,
+    "state": "total = 0 + 2 + 4 + 6 = 12",
+    "explain": "글자가 아니라 칸 번호 k의 두 배를 더한다."
+   },
+   {
+    "line": 20,
+    "state": "출력: 12",
+    "explain": "total을 출력한다."
+   }
+  ],
+  "trap": "buf에 원래 9글자가 있었다고 k를 8까지 돌리면 틀린다. put이 다섯째 칸에 '\\0'을 넣었으므로 buf는 4글자짜리 \"moon\"이다. 또 더하는 값은 글자가 아니라 칸 번호의 두 배다.",
+  "order": 180,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-2",
+  "verified": "auto"
+ },
+ {
+  "id": "C50",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "포인터 배열로 2차원 배열 읽기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nint main() {\n    int g[3][4] = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24};\n    int *row[2] = {g[2], g[0]};\n    int r = row[0][3] + *(row[1] + 2) - **row;\n    printf(\"%d\", r);\n    return 0;\n}",
+  "answer": [
+   "12"
+  ],
+  "concept": "2차원 배열 g[3][4] 는 4칸짜리 줄이 3개 있는 표다. 값을 한 줄로 늘어놓고 초기화하면 앞에서부터 4개씩 한 줄을 채운다. g[2] 는 셋째 줄의 첫 칸 위치다. 포인터 배열은 위치를 여러 개 담는 배열이다. row[0][3] 은 row[0]이 가리키는 줄의 3번 칸이고, *(row[1] + 2) 는 row[1]이 가리키는 줄에서 2칸 뒤의 값이다. *row 는 row[0]과 같으므로 **row 는 row[0]이 가리키는 줄의 첫 칸 값이다.",
+  "steps": [
+   {
+    "line": 4,
+    "state": "g[0] = {2, 4, 6, 8}, g[1] = {10, 12, 14, 16}, g[2] = {18, 20, 22, 24}",
+    "explain": "12개의 값이 4개씩 세 줄에 차례로 들어간다."
+   },
+   {
+    "line": 5,
+    "state": "row[0] → g[2], row[1] → g[0]",
+    "explain": "순서가 뒤바뀌어 있다. row[0]이 마지막 줄을, row[1]이 첫 줄을 가리킨다."
+   },
+   {
+    "line": 6,
+    "state": "row[0][3] = g[2][3] = 24",
+    "explain": "마지막 줄의 3번 칸이다. 칸 번호는 0부터 센다."
+   },
+   {
+    "line": 6,
+    "state": "*(row[1] + 2) = g[0][2] = 6",
+    "explain": "첫 줄에서 2칸 뒤의 값이다."
+   },
+   {
+    "line": 6,
+    "state": "**row = *row[0] = g[2][0] = 18",
+    "explain": "row[0]이 가리키는 줄의 첫 칸이다."
+   },
+   {
+    "line": 6,
+    "state": "r = 24 + 6 - 18 = 12",
+    "explain": "앞의 둘을 더하고 마지막 값을 뺀다."
+   },
+   {
+    "line": 7,
+    "state": "출력: 12",
+    "explain": "r을 출력한다."
+   }
+  ],
+  "trap": "row[0]이 g[0]을 가리킨다고 생각하면 틀린다. 중괄호 안의 순서대로 row[0]은 g[2], row[1]은 g[0]이다. **row 도 g의 맨 첫 값 2가 아니라 g[2][0]인 18이다.",
+  "order": 181,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-2",
+  "verified": "auto"
+ },
+ {
+  "id": "C51",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "값만 넘긴 교환 함수와 switch",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nvoid change(int x, int y) {\n    int t = x;\n    x = y;\n    y = t;\n}\n\nint main() {\n    int p = 7;\n    int q = 30;\n    change(p, q);\n    switch (p) {\n    case 30:\n        q -= 5;\n    case 7:\n        q += 4;\n    case 3:\n        q += 10;\n        break;\n    default:\n        q = 0;\n    }\n    printf(\"%d\", q - p);\n    return 0;\n}",
+  "answer": [
+   "37"
+  ],
+  "concept": "함수에 변수를 넘기면 값이 복사되어 매개변수(함수가 값을 받는 변수)에 들어간다. 함수 안에서 매개변수를 바꿔도 원래 변수는 바뀌지 않는다. 원래 변수를 바꾸려면 값이 아니라 위치(포인터)를 넘겨야 한다. switch는 괄호 안의 값과 같은 case로 건너뛰어 거기서부터 아래로 실행한다. break를 만나야 switch를 빠져나오고, break가 없으면 다음 case의 문장도 이어서 실행한다.",
+  "steps": [
+   {
+    "line": 11,
+    "state": "p = 7, q = 30",
+    "explain": "두 변수를 만든다."
+   },
+   {
+    "line": 12,
+    "state": "change 안: x = 7, y = 30 (복사본)",
+    "explain": "p와 q의 값이 x와 y에 복사된다."
+   },
+   {
+    "line": 6,
+    "state": "change 안: x = 30, y = 7 / main: p = 7, q = 30",
+    "explain": "복사본끼리만 바뀐다. 함수가 끝나면 x와 y는 사라진다."
+   },
+   {
+    "line": 13,
+    "state": "p = 7 → case 7 로 이동",
+    "explain": "p는 그대로 7이다. case 30은 건너뛴다."
+   },
+   {
+    "line": 17,
+    "state": "q = 34",
+    "explain": "case 7의 문장이다. break가 없어 아래로 계속 간다."
+   },
+   {
+    "line": 19,
+    "state": "q = 44",
+    "explain": "case 3의 문장도 실행한 뒤 break로 빠져나온다. default는 실행하지 않는다."
+   },
+   {
+    "line": 24,
+    "state": "q - p = 44 - 7 = 37 → 출력: 37",
+    "explain": "q에서 p를 뺀 값을 출력한다."
+   }
+  ],
+  "trap": "change가 p와 q를 바꿨다고 보고 case 30부터 시작하면 틀린다. 값만 넘겼으므로 p는 7 그대로다. 또 case 7에서 멈추지 않는다. break가 없어서 case 3의 q += 10 까지 실행한다.",
+  "order": 182,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-2",
+  "verified": "auto"
+ },
+ {
+  "id": "C56",
+  "topic": "c-pointer",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "이중 포인터로 배열 값 고치기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nvoid turn(int **q, int n) {\n    for (int i = 0; i < n; i++)\n        *(*q + i) = (*(*q + i) * 2 + i) % n;\n}\n\nint main() {\n    int d[] = {2, 7, 1, 9, 4};\n    int *p = d;\n    int **pp = &p;\n    turn(pp, 5);\n    printf(\"%d %d\", d[0] + d[2], d[3]);\n    return 0;\n}",
+  "answer": [
+   "8 1"
+  ],
+  "concept": "포인터는 값이 있는 위치를 담는 변수다. 이중 포인터(int **)는 '포인터 변수의 위치'를 담는 변수다. 여기서 p는 배열 d의 첫 칸을 가리키고, pp(함수 안에서는 q)는 p를 가리킨다. *q 는 p와 같으므로 d의 첫 칸의 위치이고, *q + i 는 거기서 i칸 뒤의 위치, *(*q + i) 는 그 칸의 값으로 d[i] 와 같다. 함수가 배열의 위치를 받아 고치므로 main의 d가 바뀐다. % 는 나눈 나머지를 구한다.",
+  "steps": [
+   {
+    "line": 11,
+    "state": "d = {2, 7, 1, 9, 4}, p → d[0], pp → p",
+    "explain": "pp는 p를 가리키고, p는 배열의 첫 칸을 가리킨다."
+   },
+   {
+    "line": 5,
+    "state": "i=0: (2×2+0) % 5 = 4 → d[0] = 4",
+    "explain": "*(*q + 0) 은 d[0] 이다."
+   },
+   {
+    "line": 5,
+    "state": "i=1: (7×2+1) % 5 = 0 → d[1] = 0",
+    "explain": "15를 5로 나눈 나머지는 0이다."
+   },
+   {
+    "line": 5,
+    "state": "i=2: (1×2+2) % 5 = 4 → d[2] = 4",
+    "explain": "4는 5보다 작아 그대로 남는다."
+   },
+   {
+    "line": 5,
+    "state": "i=3: (9×2+3) % 5 = 1 → d[3] = 1",
+    "explain": "21을 5로 나눈 나머지는 1이다."
+   },
+   {
+    "line": 5,
+    "state": "i=4: (4×2+4) % 5 = 2 → d = {4, 0, 4, 1, 2}",
+    "explain": "12를 5로 나눈 나머지는 2다."
+   },
+   {
+    "line": 13,
+    "state": "d[0] + d[2] = 8, d[3] = 1 → 출력: 8 1",
+    "explain": "함수에서 고친 값이 main의 배열에 그대로 남아 있다."
+   }
+  ],
+  "trap": "*(*q + i) 를 '첫 칸의 값에 i를 더한 것'으로 읽으면 틀린다. 괄호 안에서 위치를 i칸 옮긴 다음 그 칸의 값을 꺼낸다. 계산 순서도 조심한다. 값에 먼저 2를 곱하고, i를 더하고, 마지막에 5로 나눈 나머지를 구한다.",
+  "order": 202,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-3",
+  "verified": "auto"
+ },
+ {
   "id": "C16",
   "topic": "c-ds",
   "lang": "C",
@@ -1706,6 +2699,375 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "C31",
+  "topic": "c-ds",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "연결 리스트에서 노드를 맨 앞으로 옮기기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node {\n    char ch;\n    struct Node *next;\n} Node;\n\nNode *push(Node *head, char ch) {\n    Node *n = (Node *)malloc(sizeof(Node));\n    n->ch = ch;\n    n->next = head;\n    return n;\n}\nNode *pull(Node *head, char ch) {\n    Node *prev = NULL, *cur = head;\n    for (; cur != NULL && cur->ch != ch; cur = cur->next)\n        prev = cur;\n    if (cur == NULL || prev == NULL) return head;\n    prev->next = cur->next;\n    cur->next = head;\n    return cur;\n}\nint main() {\n    Node *head = NULL;\n    for (char c = 'a'; c <= 'e'; c++) head = push(head, c);\n    head = pull(head, 'b');\n    head = pull(head, 'd');\n    for (Node *p = head; p != NULL; p = p->next) printf(\"%c\", p->ch);\n    return 0;\n}",
+  "answer": [
+   "dbeca"
+  ],
+  "concept": "연결 리스트는 값과 '다음 칸의 위치'를 함께 담은 칸(노드)들을 줄줄이 이은 자료구조다. head는 맨 앞 노드의 위치를 담는다. 새 노드의 next에 지금의 head를 넣고 그 노드를 새 head로 삼으면 맨 앞에 끼워 넣는 것이 된다. 중간의 노드를 빼려면 바로 앞 노드의 next를 그 노드의 다음 노드로 바꾸면 된다. p->ch 는 포인터 p가 가리키는 노드의 ch 값을 뜻한다.",
+  "steps": [
+   {
+    "line": 11,
+    "state": "a 넣음: a / b 넣음: b → a",
+    "explain": "새 노드가 늘 맨 앞에 붙는다."
+   },
+   {
+    "line": 25,
+    "state": "리스트: e → d → c → b → a",
+    "explain": "a부터 e까지 넣었으므로 나중에 넣은 e가 맨 앞이다."
+   },
+   {
+    "line": 16,
+    "state": "pull(head, 'b'): cur = b, prev = c",
+    "explain": "앞에서부터 b를 찾는다. prev는 b 바로 앞의 노드다."
+   },
+   {
+    "line": 19,
+    "state": "e → d → c → a (b가 빠짐)",
+    "explain": "c의 다음을 b의 다음인 a로 바꿔 b를 줄에서 뺀다."
+   },
+   {
+    "line": 20,
+    "state": "b → e → d → c → a",
+    "explain": "b의 다음을 원래 맨 앞인 e로 잇고, b를 새 head로 돌려준다."
+   },
+   {
+    "line": 27,
+    "state": "cur = d, prev = e → d → b → e → c → a",
+    "explain": "같은 방법으로 d를 빼서 맨 앞에 붙인다."
+   },
+   {
+    "line": 28,
+    "state": "출력: dbeca",
+    "explain": "head부터 next를 따라가며 글자를 출력한다."
+   }
+  ],
+  "trap": "넣은 순서 abcde가 아니라 거꾸로 edcba에서 시작한다. pull은 두 노드를 맞바꾸는 것이 아니라 찾은 노드 하나를 빼서 맨 앞에 붙이는 것이다. 그래서 나머지 노드의 순서는 그대로 유지된다. 두 번째 pull은 첫 번째 pull이 끝난 뒤의 리스트에서 한다.",
+  "order": 102,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-1",
+  "verified": "auto"
+ },
+ {
+  "id": "C34",
+  "topic": "c-ds",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "원형 큐에 넣고 꺼내기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n#define N 4\n\nstruct Ring {\n    int buf[N];\n    int head, tail;\n};\n\nvoid put(struct Ring *r, int v) {\n    r->buf[r->tail] = v;\n    r->tail = (r->tail + 1) % N;\n}\n\nint take(struct Ring *r) {\n    int v = r->buf[r->head];\n    r->head = (r->head + 1) % N;\n    return v;\n}\n\nint main() {\n    struct Ring r = {{0}, 0, 0};\n    put(&r, 5); put(&r, 8); take(&r);\n    put(&r, 2); put(&r, 7); put(&r, 9);\n    int x = take(&r);\n    int y = take(&r);\n    printf(\"%d %d %d\", x, y, r.tail);\n    return 0;\n}",
+  "answer": [
+   "8 2 1"
+  ],
+  "concept": "큐는 먼저 넣은 값이 먼저 나오는 자료 구조다. 여기서는 배열과 두 개의 번호로 만든다. tail은 다음에 넣을 칸, head는 다음에 꺼낼 칸의 번호다. 번호를 1 늘린 뒤 % N(N으로 나눈 나머지)을 하면 마지막 칸 다음에 다시 0번 칸으로 돌아간다. 이렇게 배열의 끝과 처음을 이어 쓰는 큐를 원형 큐라고 한다. r->tail 은 포인터 r이 가리키는 구조체의 tail 멤버라는 뜻이다. 함수에 &r(위치)을 넘겼으므로 함수 안에서 바꾼 것이 main의 r에 그대로 남는다.",
+  "steps": [
+   {
+    "line": 20,
+    "state": "buf = {0, 0, 0, 0}, head = 0, tail = 0",
+    "explain": "빈 큐를 만든다."
+   },
+   {
+    "line": 21,
+    "state": "buf = {5, 8, 0, 0}, tail = 2",
+    "explain": "5와 8을 0번, 1번 칸에 넣는다."
+   },
+   {
+    "line": 21,
+    "state": "head = 1 (꺼낸 값 5는 쓰지 않음)",
+    "explain": "take가 5를 돌려주지만 받는 변수가 없어 버려진다. head만 1로 늘어난다."
+   },
+   {
+    "line": 22,
+    "state": "buf = {5, 8, 2, 7}, tail = (3 + 1) % 4 = 0",
+    "explain": "2와 7을 2번, 3번 칸에 넣는다. tail이 끝을 넘어 0으로 돌아온다."
+   },
+   {
+    "line": 22,
+    "state": "buf = {9, 8, 2, 7}, tail = 1",
+    "explain": "9는 이미 꺼낸 0번 칸에 들어간다."
+   },
+   {
+    "line": 23,
+    "state": "x = buf[1] = 8, head = 2",
+    "explain": "head가 가리키는 1번 칸의 값을 꺼낸다."
+   },
+   {
+    "line": 24,
+    "state": "y = buf[2] = 2, head = 3",
+    "explain": "그 다음 칸의 값을 꺼낸다."
+   },
+   {
+    "line": 25,
+    "state": "출력: 8 2 1",
+    "explain": "x, y, tail을 공백으로 띄워 출력한다."
+   }
+  ],
+  "trap": "처음에 넣은 5는 21번째 줄의 take에서 이미 나갔다. 돌려받은 값을 쓰지 않아도 head는 늘어난다. 그래서 x는 5가 아니라 8이다. 또 tail은 4가 되지 않는다. % 4 때문에 0으로 돌아가고, 9를 넣은 뒤에는 1이다. 9는 맨 뒤가 아니라 0번 칸에 들어간다는 점도 확인한다.",
+  "order": 120,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-2",
+  "verified": "auto"
+ },
+ {
+  "id": "C37",
+  "topic": "c-ds",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "앞에 끼워 넣는 연결 리스트",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Cell {\n    char ch;\n    struct Cell *link;\n};\n\nstruct Cell *build(char *s) {\n    struct Cell *top = NULL, *n;\n    while (*s) {\n        n = malloc(sizeof(struct Cell));\n        n->ch = *s++;\n        n->link = top;\n        top = n;\n    }\n    return top;\n}\n\nint main() {\n    struct Cell *cur = build(\"CODE\");\n    while (cur) {\n        putchar(cur->ch);\n        struct Cell *old = cur;\n        cur = cur->link;\n        free(old);\n    }\n    return 0;\n}",
+  "answer": [
+   "EDOC"
+  ],
+  "concept": "연결 리스트는 각 칸(노드)이 값과 '다음 칸의 위치'를 가지고 이어진 자료 구조다. malloc은 실행 중에 새 칸을 만들 자리를 얻는 함수이고, free는 그 자리를 돌려주는 함수다. *s++ 는 s가 가리키는 글자를 먼저 꺼낸 뒤 s를 다음 글자로 옮긴다. 문자열의 끝에는 값이 0인 글자가 있어서 while (*s) 는 끝에서 멈춘다. 새 칸의 link에 지금의 맨 앞(top)을 넣고 top을 새 칸으로 바꾸면, 새 칸이 항상 맨 앞에 끼워진다. putchar는 글자 하나를 출력한다.",
+  "steps": [
+   {
+    "line": 10,
+    "state": "top = NULL",
+    "explain": "아직 칸이 하나도 없다."
+   },
+   {
+    "line": 13,
+    "state": "새 칸 ch = 'C', s는 'O'를 가리킴",
+    "explain": "글자를 꺼낸 뒤에 s가 한 칸 옮겨진다."
+   },
+   {
+    "line": 15,
+    "state": "top: C → NULL",
+    "explain": "새 칸의 link는 그때의 top(NULL)이고, top이 새 칸으로 바뀐다."
+   },
+   {
+    "line": 15,
+    "state": "top: O → C → NULL",
+    "explain": "두 번째 글자 O가 C 앞에 끼워진다."
+   },
+   {
+    "line": 15,
+    "state": "top: D → O → C → NULL",
+    "explain": "세 번째 글자 D가 맨 앞에 온다."
+   },
+   {
+    "line": 15,
+    "state": "top: E → D → O → C → NULL",
+    "explain": "마지막 글자 E가 맨 앞에 온다. 다음 글자는 문자열의 끝이라 반복이 끝난다."
+   },
+   {
+    "line": 22,
+    "state": "E, D, O, C 순서로 출력",
+    "explain": "맨 앞 칸부터 link를 따라가며 한 글자씩 출력한다. cur이 NULL이 되면 멈춘다."
+   },
+   {
+    "line": 22,
+    "state": "출력: EDOC",
+    "explain": "넣은 순서와 반대로 나온다."
+   }
+  ],
+  "trap": "새 칸을 뒤에 붙이는 것이 아니라 앞에 끼워 넣으므로 글자가 넣은 순서의 반대로 나온다. CODE라고 쓰면 틀린다. n->ch = *s++ 에서 ++ 는 글자를 꺼낸 다음에 적용되므로 첫 글자 C도 빠지지 않고 들어간다.",
+  "order": 123,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-2",
+  "verified": "auto"
+ },
+ {
+  "id": "C41",
+  "topic": "c-ds",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "연결 리스트를 따라가며 계산하고 XOR 하기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nstruct Node {\n    unsigned int v;\n    struct Node *next;\n};\n\nint main() {\n    struct Node a = {4u, NULL};\n    struct Node b = {9u, NULL};\n    struct Node c = {6u, NULL};\n    struct Node *p;\n    unsigned int acc = 1;\n    c.next = &a;\n    a.next = &b;\n    for (p = &c; p != NULL; p = p->next)\n        acc = acc * 2 + p->v;\n    acc = (acc ^ 21u) + 50;\n    printf(\"%u\", acc);\n    return 0;\n}",
+  "answer": [
+   "86"
+  ],
+  "concept": "연결 리스트는 값과 '다음 것의 위치'를 함께 담은 노드를 줄줄이 이은 자료구조다. next 에 다음 노드의 위치를 넣어 잇고, next 가 NULL(가리키는 곳 없음)이면 끝이다. p = p->next 는 다음 노드로 넘어간다는 뜻이다. unsigned int 는 0 이상의 정수만 담는 자료형이고, 4u 의 u 는 그런 수라는 표시이며 %u 로 출력한다. ^ 는 XOR 연산자로, 두 수를 2진수로 놓고 같은 자리의 비트가 서로 다르면 1, 같으면 0으로 만든다.",
+  "steps": [
+   {
+    "line": 11,
+    "state": "a.v = 4, b.v = 9, c.v = 6, next는 모두 NULL",
+    "explain": "노드 세 개를 만든다. 아직 이어져 있지 않다."
+   },
+   {
+    "line": 15,
+    "state": "c → a → b → NULL",
+    "explain": "c 다음이 a, a 다음이 b다. b.next 는 NULL 그대로다."
+   },
+   {
+    "line": 17,
+    "state": "p = c: acc = 1 * 2 + 6 = 8",
+    "explain": "c에서 시작한다. acc는 1에서 시작한다."
+   },
+   {
+    "line": 17,
+    "state": "p = a: acc = 8 * 2 + 4 = 20",
+    "explain": "c.next 를 따라 a로 간다."
+   },
+   {
+    "line": 17,
+    "state": "p = b: acc = 20 * 2 + 9 = 49",
+    "explain": "a.next 를 따라 b로 간다. 그 다음 p는 NULL이 되어 반복이 끝난다."
+   },
+   {
+    "line": 18,
+    "state": "49 = 110001, 21 = 010101 → XOR = 100100 = 36",
+    "explain": "같은 자리의 비트가 다르면 1이다."
+   },
+   {
+    "line": 18,
+    "state": "acc = 36 + 50 = 86",
+    "explain": "괄호 안의 XOR를 먼저 한 뒤 50을 더한다."
+   },
+   {
+    "line": 19,
+    "state": "출력: 86",
+    "explain": "%u 로 출력한다."
+   }
+  ],
+  "trap": "노드를 만든 순서(a, b, c)가 아니라 next 로 이은 순서(c, a, b)로 따라가야 한다. acc는 0이 아니라 1에서 시작한다. ^ 는 거듭제곱이 아니라 비트끼리 비교하는 XOR다. 49 ^ 21 을 49의 21제곱으로 생각하면 안 된다.",
+  "order": 142,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-3",
+  "verified": "auto"
+ },
+ {
+  "id": "C52",
+  "topic": "c-ds",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "구조체로 이은 연결 리스트 따라가기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nstruct cell {\n    int v;\n    struct cell *next;\n};\n\nint main() {\n    struct cell x = {4, NULL};\n    struct cell y = {9, NULL};\n    struct cell z = {15, NULL};\n    struct cell *top = &z;\n    z.next = &x;\n    x.next = &y;\n    printf(\"%d\", top->next->next->v + top->next->v);\n    return 0;\n}",
+  "answer": [
+   "13"
+  ],
+  "concept": "구조체는 여러 값을 하나로 묶은 것이다. 연결 리스트는 각 칸(노드)이 값과 '다음 칸의 위치'를 함께 가지고 줄줄이 이어진 자료구조다. &z 는 z가 있는 위치다. 포인터로 구조체의 멤버를 꺼낼 때는 -> 를 쓴다. top->next 는 top이 가리키는 칸의 next, 곧 그 다음 칸이다. -> 를 한 번 쓸 때마다 한 칸씩 넘어간다. NULL은 가리키는 곳이 없다는 표시다.",
+  "steps": [
+   {
+    "line": 11,
+    "state": "x.v = 4, y.v = 9, z.v = 15, next는 모두 NULL",
+    "explain": "세 칸을 만든다. 아직 서로 이어져 있지 않다."
+   },
+   {
+    "line": 12,
+    "state": "top → z",
+    "explain": "시작점은 변수를 만든 순서와 상관없이 z다."
+   },
+   {
+    "line": 13,
+    "state": "z → x",
+    "explain": "z의 다음 칸이 x가 된다."
+   },
+   {
+    "line": 14,
+    "state": "top → z(15) → x(4) → y(9) → NULL",
+    "explain": "x의 다음 칸이 y가 된다. y의 next는 NULL 그대로다."
+   },
+   {
+    "line": 15,
+    "state": "top->next->next->v = y.v = 9",
+    "explain": "top에서 두 칸 넘어가면 y다."
+   },
+   {
+    "line": 15,
+    "state": "top->next->v = x.v = 4",
+    "explain": "top에서 한 칸 넘어가면 x다."
+   },
+   {
+    "line": 15,
+    "state": "9 + 4 = 13 → 출력: 13",
+    "explain": "두 값을 더해 출력한다."
+   }
+  ],
+  "trap": "변수를 만든 순서(x, y, z)대로 이어졌다고 생각하면 틀린다. 이어진 순서는 z → x → y다. top->next 는 y가 아니라 x이고, top->next->next 가 y다.",
+  "order": 183,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-2",
+  "verified": "auto"
+ },
+ {
+  "id": "C55",
+  "topic": "c-ds",
+  "lang": "C",
+  "level": 3,
+  "kind": "output",
+  "title": "연결 리스트에서 두 칸씩 값 바꾸기",
+  "question": "다음 C 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "#include <stdio.h>\n\nstruct Node { int v; struct Node *next; };\n\nvoid mix(struct Node *p) {\n    while (p != NULL && p->next != NULL) {\n        int t = p->v;\n        p->v = p->next->v;\n        p->next->v = t;\n        p = p->next->next;\n    }\n}\n\nint main() {\n    struct Node a = {1, NULL}, b = {2, NULL}, c = {3, NULL};\n    struct Node d = {4, NULL}, e = {5, NULL};\n    a.next = &d; d.next = &b;\n    b.next = &e; e.next = &c;\n    mix(&a);\n    for (struct Node *q = &a; q != NULL; q = q->next)\n        printf(\"%d\", q->v);\n    return 0;\n}",
+  "answer": [
+   "41523"
+  ],
+  "concept": "연결 리스트는 값과 '다음 칸의 위치'를 함께 담은 칸(노드)을 줄줄이 이은 자료구조다. next 에 다음 노드의 위치를 넣어 잇고, 마지막 노드의 next 는 NULL(가리키는 곳 없음)이다. p->v 는 p가 가리키는 노드의 v 값이다. 노드를 읽는 순서는 변수를 만든 순서가 아니라 next 로 이은 순서다. 이 함수는 노드의 연결은 그대로 두고, 앞에서부터 두 노드씩 값만 서로 바꾼다.",
+  "steps": [
+   {
+    "line": 15,
+    "state": "a=1, b=2, c=3, d=4, e=5",
+    "explain": "노드 다섯 개를 만든다. 아직 서로 이어져 있지 않다."
+   },
+   {
+    "line": 18,
+    "state": "연결 순서: a → d → b → e → c, 값 순서: 1 4 2 5 3",
+    "explain": "next 로 이은 순서다. 만든 순서와 다르다."
+   },
+   {
+    "line": 9,
+    "state": "1번째: a와 d의 값 교환 → 4 1 2 5 3",
+    "explain": "p는 a, p->next 는 d다."
+   },
+   {
+    "line": 10,
+    "state": "p가 두 칸 뒤인 b로 이동",
+    "explain": "p->next->next 는 d의 다음인 b다."
+   },
+   {
+    "line": 9,
+    "state": "2번째: b와 e의 값 교환 → 4 1 5 2 3",
+    "explain": "p는 b, p->next 는 e다."
+   },
+   {
+    "line": 6,
+    "state": "p가 c로 이동, c의 next 는 NULL → 반복 끝",
+    "explain": "짝이 없는 마지막 노드는 그대로 둔다."
+   },
+   {
+    "line": 21,
+    "state": "출력: 41523",
+    "explain": "a부터 next 를 따라가며 값을 붙여 출력한다."
+   }
+  ],
+  "trap": "a, b, c, d, e 순서로 이어져 있다고 보면 틀린다. 17~18번 줄에서 이은 순서는 a, d, b, e, c다. 또 한 번 바꾼 뒤 한 칸이 아니라 두 칸을 건너뛰므로, 바꾼 값을 다시 옆 칸과 바꾸지 않는다. 노드가 홀수 개라 마지막 c는 바뀌지 않는다.",
+  "order": 201,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-3",
+  "verified": "auto"
+ },
+ {
   "id": "J1",
   "topic": "java-basic",
   "lang": "Java",
@@ -1805,6 +3167,65 @@ window.PROBLEMS = [
   "set": null,
   "dbms": null,
   "exam": "2026-1",
+  "verified": "auto"
+ },
+ {
+  "id": "J32",
+  "topic": "java-basic",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "enum의 name(), ordinal(), values()",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "enum Size { XS, S, M, XL }\n\npublic class Main {\n    public static void main(String[] args) {\n        Size a = Size.M;\n        Size b = Size.values()[a.name().length()];\n        Size c = Size.values()[b.name().length() + a.ordinal()];\n        System.out.print(b.name() + c.name() + a.ordinal());\n    }\n}",
+  "answer": [
+   "SXL2"
+  ],
+  "concept": "enum(열거형)은 정해진 이름 몇 개만 값으로 가질 수 있는 타입이다. 적은 순서대로 0부터 번호가 붙는다. name() 은 그 값의 이름을 문자열로 돌려주고, ordinal() 은 번호를 돌려준다. values() 는 모든 값을 적은 순서대로 담은 배열을 돌려주므로 values()[1] 은 두 번째 값이다. 문자열의 length() 는 글자 수다.",
+  "steps": [
+   {
+    "line": 1,
+    "state": "XS(0), S(1), M(2), XL(3)",
+    "explain": "적은 순서대로 0부터 번호가 붙는다."
+   },
+   {
+    "line": 5,
+    "state": "a = M",
+    "explain": "이름은 \"M\", 번호는 2다."
+   },
+   {
+    "line": 6,
+    "state": "a.name().length() = 1 → b = values()[1] = S",
+    "explain": "\"M\" 은 한 글자다. 배열의 1번은 S다."
+   },
+   {
+    "line": 7,
+    "state": "b.name().length() + a.ordinal() = 1 + 2 = 3",
+    "explain": "\"S\" 는 한 글자, M의 번호는 2다."
+   },
+   {
+    "line": 7,
+    "state": "c = values()[3] = XL",
+    "explain": "배열의 3번은 XL이다."
+   },
+   {
+    "line": 8,
+    "state": "\"S\" + \"XL\" + 2",
+    "explain": "문자열에 숫자를 + 하면 숫자가 글자로 바뀌어 뒤에 붙는다."
+   },
+   {
+    "line": 8,
+    "state": "출력: SXL2",
+    "explain": "줄바꿈 없이 한 줄로 출력된다."
+   }
+  ],
+  "trap": "대괄호 안의 수는 이름의 글자 수이지 a의 번호가 아니다. values()[a.name().length()] 는 values()[2] 가 아니라 values()[1] 이라 b는 M이 아니라 S다. 번호는 1이 아니라 0부터 붙으므로 M의 ordinal() 은 3이 아니라 2다.",
+  "order": 146,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-3",
   "verified": "auto"
  },
  {
@@ -2002,6 +3423,370 @@ window.PROBLEMS = [
   "setup": null,
   "set": null,
   "dbms": null,
+  "verified": "auto"
+ },
+ {
+  "id": "J22",
+  "topic": "java-static",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "구간을 반으로 나누는 재귀",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    static int pick(int[] v, int lo, int hi) {\n        if (lo >= hi) return 0;\n        int mid = (lo + hi) / 2;\n        return v[mid] + Math.max(pick(v, lo, mid), pick(v, mid + 1, hi));\n    }\n\n    public static void main(String[] args) {\n        int[] v = {6, 1, 7, 3, 9, 2};\n        System.out.print(pick(v, 0, 5));\n    }\n}",
+  "answer": [
+   "19"
+  ],
+  "concept": "재귀는 메서드가 자기 자신을 다시 부르는 것이다. 이 코드는 배열의 구간 lo~hi를 가운데 mid에서 둘로 나누고, 왼쪽 절반(lo~mid)과 오른쪽 절반(mid+1~hi)에 같은 일을 다시 시킨다. 이렇게 큰 문제를 작은 문제로 쪼개 푸는 방법을 분할 정복이라고 한다. 구간에 칸이 하나만 남으면(lo >= hi) 더 나누지 않고 0을 돌려준다. Math.max(a, b) 는 둘 중 큰 값을 돌려준다. 정수끼리의 나눗셈은 소수점 아래를 버린다.",
+  "steps": [
+   {
+    "line": 10,
+    "state": "pick(0, 5): mid = 2, v[2] = 7",
+    "explain": "(0 + 5) / 2 는 2.5가 아니라 2다. 왼쪽 pick(0, 2), 오른쪽 pick(3, 5) 를 부른다."
+   },
+   {
+    "line": 4,
+    "state": "pick(0, 2): mid = 1, v[1] = 1 → pick(0, 1) 과 pick(2, 2)",
+    "explain": "왼쪽 절반을 다시 나눈다."
+   },
+   {
+    "line": 4,
+    "state": "pick(0, 1): mid = 0, v[0] = 6 → 6 + max(0, 0) = 6",
+    "explain": "pick(0, 0) 과 pick(1, 1) 은 칸이 하나라 0이다."
+   },
+   {
+    "line": 5,
+    "state": "pick(0, 2) = 1 + max(6, 0) = 7",
+    "explain": "pick(2, 2) 는 0이다."
+   },
+   {
+    "line": 4,
+    "state": "pick(3, 5): mid = 4, v[4] = 9 → pick(3, 4) 와 pick(5, 5)",
+    "explain": "오른쪽 절반을 나눈다."
+   },
+   {
+    "line": 5,
+    "state": "pick(3, 4) = 3 + max(0, 0) = 3, pick(3, 5) = 9 + max(3, 0) = 12",
+    "explain": "pick(3, 4) 는 mid = 3이라 v[3] = 3을 더한다."
+   },
+   {
+    "line": 5,
+    "state": "pick(0, 5) = 7 + max(7, 12) = 19",
+    "explain": "양쪽 가운데 큰 쪽만 더한다."
+   },
+   {
+    "line": 10,
+    "state": "출력: 19",
+    "explain": "줄바꿈 없이 19가 출력된다."
+   }
+  ],
+  "trap": "칸이 하나만 남은 구간은 그 칸의 값이 아니라 0을 돌려준다. 또 왼쪽 구간은 lo~mid로 mid를 다시 포함한다. 그래서 pick(0, 2) 안에서 v[2] 가 아니라 v[1] 이 더해진다. 양쪽을 다 더하는 것이 아니라 max로 큰 쪽 하나만 더한다는 것도 놓치기 쉽다.",
+  "order": 106,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-1",
+  "verified": "auto"
+ },
+ {
+  "id": "J23",
+  "topic": "java-static",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "문자열용 메서드와 정수용 메서드의 재귀",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    static int step(int n) {\n        if (n <= 1) return 1;\n        return step(n - 1) + step(n - 3);\n    }\n\n    static int step(String s) {\n        int n = Integer.valueOf(s);\n        if (n <= 1) return n;\n        return step(n - 2) + step(n - 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.print(step(\"6\"));\n    }\n}",
+  "answer": [
+   "10"
+  ],
+  "concept": "오버로딩은 이름은 같고 매개변수의 타입이 다른 메서드를 여러 개 두는 것이다. 부를 때 넘기는 값의 타입을 보고 어느 메서드를 쓸지 정해진다. \"6\" 은 문자열이라 step(String) 이, n - 2 같은 정수는 step(int) 가 불린다. Integer.valueOf(s) 는 숫자가 적힌 문자열을 정수로 바꾼다. 재귀는 메서드가 자기 자신을 다시 부르는 것이며, 더 부르지 않고 값을 돌려주는 조건(여기서는 n <= 1)이 있어야 끝난다.",
+  "steps": [
+   {
+    "line": 14,
+    "state": "step(\"6\") → step(String) 호출",
+    "explain": "큰따옴표로 감싼 \"6\" 은 문자열이다."
+   },
+   {
+    "line": 8,
+    "state": "n = 6",
+    "explain": "문자열 \"6\" 을 정수 6으로 바꾼다."
+   },
+   {
+    "line": 10,
+    "state": "step(4) + step(5) → 둘 다 step(int)",
+    "explain": "n - 2 와 n - 1 은 정수이므로 여기서부터는 정수용 메서드만 불린다."
+   },
+   {
+    "line": 3,
+    "state": "step(1) = 1, step(0) = 1, step(-1) = 1",
+    "explain": "1 이하이면 모두 1이다."
+   },
+   {
+    "line": 4,
+    "state": "step(2) = step(1) + step(-1) = 2",
+    "explain": "작은 수부터 차례로 구한다."
+   },
+   {
+    "line": 4,
+    "state": "step(3) = step(2) + step(0) = 3, step(4) = step(3) + step(1) = 4",
+    "explain": "앞에서 구한 값을 쓴다."
+   },
+   {
+    "line": 4,
+    "state": "step(5) = step(4) + step(2) = 4 + 2 = 6",
+    "explain": "step(4) 는 4, step(2) 는 2다."
+   },
+   {
+    "line": 14,
+    "state": "step(4) + step(5) = 4 + 6 → 출력: 10",
+    "explain": "문자열용 메서드가 돌려준 값이 출력된다."
+   }
+  ],
+  "trap": "두 메서드는 이름만 같고 계산식이 다르다. 문자열용은 처음 한 번만 실행되고, 그 안에서 부르는 step(4), step(5) 는 정수용이다. 정수용 계산식(n - 1 과 n - 3, 1 이하이면 1)을 써야 하는데 문자열용 계산식(n - 2 와 n - 1)으로 끝까지 계산하면 틀린다.",
+  "order": 107,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-1",
+  "verified": "auto"
+ },
+ {
+  "id": "J27",
+  "topic": "java-static",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "static 메서드는 선언 타입을 따른다",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Unit {\n    int cost(int n) { return n * 2; }\n    static String tag() { return \"U\"; }\n}\n\nclass Tank extends Unit {\n    int cost(int n) { return n * 3; }\n    String cost(String s) { return s + \"!\"; }\n    static String tag() { return \"T\"; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Unit u = new Tank();\n        Tank t = new Tank();\n        System.out.println(u.cost(4) + u.tag() + t.tag());\n    }\n}",
+  "answer": [
+   "12UT"
+  ],
+  "concept": "오버라이딩은 부모의 메서드를 자식이 같은 이름, 같은 매개변수로 다시 쓰는 것이다. 이때는 변수를 선언한 타입이 아니라 실제로 만들어진 객체의 메서드가 실행된다. static 메서드는 객체가 아니라 클래스에 딸린 메서드다. 그래서 오버라이딩되지 않고, 변수를 선언한 타입의 것이 불린다. 이름은 같고 매개변수가 다른 메서드를 따로 두는 것은 오버로딩이라고 하며 서로 다른 메서드다. 정수 + 문자열은 덧셈이 아니라 이어 붙이기다.",
+  "steps": [
+   {
+    "line": 14,
+    "state": "u: 선언 타입 Unit, 실제 객체 Tank",
+    "explain": "부모 타입 변수에 자식 객체를 담았다."
+   },
+   {
+    "line": 15,
+    "state": "t: 선언 타입 Tank, 실제 객체 Tank",
+    "explain": "선언 타입과 실제 객체가 같다."
+   },
+   {
+    "line": 7,
+    "state": "u.cost(4) = 4 * 3 = 12",
+    "explain": "cost(int)는 오버라이딩되었으므로 실제 객체 Tank의 것이 실행된다."
+   },
+   {
+    "line": 3,
+    "state": "u.tag() = \"U\"",
+    "explain": "tag는 static이라 u의 선언 타입 Unit의 것이 불린다."
+   },
+   {
+    "line": 9,
+    "state": "t.tag() = \"T\"",
+    "explain": "t의 선언 타입은 Tank이므로 Tank의 tag가 불린다."
+   },
+   {
+    "line": 16,
+    "state": "12 + \"U\" + \"T\"",
+    "explain": "왼쪽부터 계산한다. 정수 12에 문자열을 이어 붙인다."
+   },
+   {
+    "line": 16,
+    "state": "출력: 12UT",
+    "explain": "println이므로 출력 뒤에 줄이 바뀐다."
+   }
+  ],
+  "trap": "u.tag() 를 T라고 쓰기 쉽다. 실제 객체가 Tank여도 static 메서드는 선언 타입 Unit의 것이 불려 U가 나온다. 반대로 static이 아닌 cost(int)는 실제 객체 Tank의 것이 실행되어 8이 아니라 12다. cost(String)은 매개변수가 달라 이 코드에서는 불리지 않는다.",
+  "order": 126,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-2",
+  "verified": "auto"
+ },
+ {
+  "id": "J35",
+  "topic": "java-static",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "하나뿐인 객체를 여러 변수가 함께 쓰기",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Board {\n    private static Board one = null;\n    private int total = 0;\n\n    private Board() {}\n\n    static Board get() {\n        if (one == null) {\n            one = new Board();\n        }\n        return one;\n    }\n\n    void add(int n) { total += n; }\n    int getTotal() { return total; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Board a = Board.get();\n        a.add(3);\n        Board b = Board.get();\n        b.add(5);\n        Board c = Board.get();\n        c.add(b.getTotal());\n        a.add(1);\n        System.out.print(c.getTotal());\n    }\n}",
+  "answer": [
+   "17"
+  ],
+  "concept": "static 변수는 객체마다 따로 생기지 않고 클래스에 하나만 있는 변수다. get()은 static 변수 one이 비어 있을 때(null일 때)만 객체를 새로 만들고, 그 뒤로는 이미 만든 객체를 돌려준다. 생성자가 private이라 클래스 밖에서는 new로 만들 수 없다. 이렇게 객체가 하나만 만들어지게 하는 방법을 싱글톤이라고 한다. 객체를 담는 변수는 객체 자체가 아니라 객체의 위치를 담으므로, a, b, c는 모두 같은 객체를 가리킨다.",
+  "steps": [
+   {
+    "line": 20,
+    "state": "one == null → 객체를 만듦. a → 객체, total = 0",
+    "explain": "처음 부를 때만 new가 실행된다."
+   },
+   {
+    "line": 21,
+    "state": "total = 3",
+    "explain": "a로 3을 더한다."
+   },
+   {
+    "line": 22,
+    "state": "one != null → 같은 객체. b → 같은 객체",
+    "explain": "새로 만들지 않고 이미 있는 것을 돌려준다."
+   },
+   {
+    "line": 23,
+    "state": "total = 3 + 5 = 8",
+    "explain": "b로 더해도 같은 객체의 total이 바뀐다."
+   },
+   {
+    "line": 25,
+    "state": "b.getTotal() = 8 → total = 8 + 8 = 16",
+    "explain": "c도 같은 객체다. 지금 값 8을 다시 더한다."
+   },
+   {
+    "line": 26,
+    "state": "total = 17",
+    "explain": "a로 1을 더한다."
+   },
+   {
+    "line": 27,
+    "state": "출력: 17",
+    "explain": "c로 읽어도 같은 total이다."
+   }
+  ],
+  "trap": "a, b, c가 서로 다른 객체라고 보면 c의 total은 0에 b의 5를 더한 5가 된다. 틀린 답이다. get()은 객체를 한 번만 만들기 때문에 세 변수는 같은 객체를 가리키고, 더한 값이 모두 한 total에 쌓인다. total은 static이 아니지만 객체가 하나뿐이라 함께 쓰이는 것이다.",
+  "order": 164,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-1",
+  "verified": "auto"
+ },
+ {
+  "id": "J42",
+  "topic": "java-static",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "재귀로 겹친 글자 빼고 뒤집기",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    static String pick(String s, int i, boolean[] used) {\n        if (i == s.length()) {\n            return \"\";\n        }\n        char c = s.charAt(i);\n        String rest = pick(s, i + 1, used);\n        if (!used[c]) {\n            used[c] = true;\n            return rest + c;\n        }\n        return rest;\n    }\n\n    public static void main(String[] args) {\n        String s = \"coffee\";\n        boolean[] used = new boolean[128];\n        System.out.print(pick(s, 0, used));\n    }\n}",
+  "answer": [
+   "efoc"
+  ],
+  "concept": "재귀는 메서드가 자기 자신을 다시 부르는 것이다. 부른 쪽은 불린 쪽이 끝나 값을 돌려줄 때까지 멈춰 기다린다. 그래서 재귀 호출 아래에 있는 문장은 가장 깊이 들어간 호출부터 거꾸로 실행된다. s.charAt(i) 는 i번째 글자다. boolean 배열은 처음에 모두 false이고, used[c] 처럼 글자를 칸 번호로 쓰면 그 글자의 문자 코드 번호 칸을 쓴다. 여기서는 '이 글자를 이미 썼는가'를 적어 두는 용도다.",
+  "steps": [
+   {
+    "line": 16,
+    "state": "s = \"coffee\" (c, o, f, f, e, e)",
+    "explain": "여섯 글자이고 f와 e가 두 번씩 나온다."
+   },
+   {
+    "line": 7,
+    "state": "pick(0) → pick(1) → … → pick(6)",
+    "explain": "각 호출은 자기 글자 c만 기억한 채 다음 호출을 부르고 기다린다."
+   },
+   {
+    "line": 4,
+    "state": "pick(6) = \"\"",
+    "explain": "i가 길이와 같아지면 빈 문자열을 돌려주고 되돌아가기 시작한다."
+   },
+   {
+    "line": 10,
+    "state": "pick(5): e 처음 → \"e\"",
+    "explain": "되돌아오며 처음 검사하는 글자는 맨 뒤의 e다. used['e']가 참이 된다."
+   },
+   {
+    "line": 12,
+    "state": "pick(4): e 이미 씀 → \"e\"",
+    "explain": "앞쪽 e는 이미 표시되어 있어 붙이지 않는다."
+   },
+   {
+    "line": 10,
+    "state": "pick(3): f → \"ef\" / pick(2): f 건너뜀 → \"ef\"",
+    "explain": "f도 뒤쪽 것만 붙는다."
+   },
+   {
+    "line": 10,
+    "state": "pick(1): o → \"efo\" / pick(0): c → \"efoc\"",
+    "explain": "글자는 rest의 뒤에 붙는다."
+   },
+   {
+    "line": 18,
+    "state": "출력: efoc",
+    "explain": "pick(0)이 돌려준 문자열을 출력한다."
+   }
+  ],
+  "trap": "앞에서부터 검사한다고 생각해 cofe라고 쓰면 틀린다. 검사하는 문장이 재귀 호출 아래에 있으므로 맨 뒤 글자부터 검사하고 붙인다. 그래서 겹친 글자가 빠진 채 뒤집힌 efoc가 된다.",
+  "order": 186,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-2",
+  "verified": "auto"
+ },
+ {
+  "id": "J48",
+  "topic": "java-static",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "제네릭 타입 변수와 오버로딩 선택",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Slot<T> {\n    T item;\n    Slot(T item) { this.item = item; }\n    void show() { Main.tag(item); }\n}\n\npublic class Main {\n    static void tag(Double x) { System.out.print(\"D\" + x); }\n    static void tag(Number x) { System.out.print(\"N\" + x); }\n    static void tag(Object x) { System.out.print(\"O\" + x); }\n\n    public static void main(String[] args) {\n        new Slot<>(2.5).show();\n        tag(2.5);\n    }\n}",
+  "answer": [
+   "O2.5D2.5"
+  ],
+  "concept": "오버로딩은 이름은 같고 매개변수의 타입이 다른 메서드를 여러 개 두는 것이다. 그중 어느 것을 부를지는 실행하기 전(컴파일할 때) 넘기는 값의 선언 타입만 보고 정한다. 제네릭은 클래스를 만들 때 타입을 T 같은 이름으로 비워 두고, 쓸 때 정하는 방법이다. Slot<T> 안에서 item의 선언 타입은 T인데, 클래스를 컴파일할 때는 T가 무엇이 될지 모르므로 모든 클래스의 부모인 Object 로 다룬다. Double 은 실수를 담는 클래스이고, Number 는 숫자 클래스들의 부모다.",
+  "steps": [
+   {
+    "line": 13,
+    "state": "new Slot<>(2.5): item = 2.5 (실제 객체는 Double)",
+    "explain": "실수 2.5가 Double 객체로 바뀌어 들어간다."
+   },
+   {
+    "line": 4,
+    "state": "show(): tag(item), item의 선언 타입은 T",
+    "explain": "Slot 안에서는 T가 무엇인지 모르므로 Object 로 본다."
+   },
+   {
+    "line": 10,
+    "state": "tag(Object) 선택 → O2.5",
+    "explain": "실제 객체가 Double 이어도 선언 타입으로 고른다."
+   },
+   {
+    "line": 14,
+    "state": "tag(2.5): 실수 값은 Double 로 바뀜",
+    "explain": "main에서 직접 넘긴 2.5는 Double 에 딱 맞는다."
+   },
+   {
+    "line": 8,
+    "state": "tag(Double) 선택 → D2.5",
+    "explain": "가장 잘 맞는 매개변수 타입을 고른다."
+   },
+   {
+    "line": 14,
+    "state": "출력: O2.5D2.5",
+    "explain": "줄바꿈 없이 이어서 출력된다."
+   }
+  ],
+  "trap": "item에 들어 있는 것이 Double 이니 tag(Double) 이 불린다고 생각하기 쉽다. 오버로딩은 실제 객체가 아니라 선언 타입으로 정하고, T는 Object 로 다뤄지므로 O2.5가 먼저 나온다. 같은 2.5라도 main에서 직접 넘기면 D2.5다.",
+  "order": 206,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-3",
   "verified": "auto"
  },
  {
@@ -2223,6 +4008,291 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "J25",
+  "topic": "java-ref",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "배열과 문자열을 메서드에 넘기기",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    static void fill(String[] box, String tag) {\n        box[1] = tag;\n        tag = \"Q\";\n    }\n\n    public static void main(String[] args) {\n        String[] box = {\"M\", \"N\"};\n        String tag = \"K\";\n        fill(box, tag);\n        System.out.print(box[0] + box[1] + tag);\n    }\n}",
+  "answer": [
+   "MKK"
+  ],
+  "concept": "Java에서 배열이나 문자열을 담은 변수에는 실제 내용이 아니라 그 내용이 있는 곳을 가리키는 값(참조)이 들어 있다. 메서드를 부르면 이 참조가 복사되어 매개변수에 들어간다. 그래서 매개변수로 배열의 칸을 바꾸면(box[1] = ...) 같은 배열을 보고 있는 main에서도 바뀐 것이 보인다. 하지만 매개변수 자체에 새 값을 대입하면(tag = ...) 메서드 안의 복사본만 다른 곳을 가리키게 되고, main의 변수는 그대로다.",
+  "steps": [
+   {
+    "line": 8,
+    "state": "main의 box → {\"M\", \"N\"}",
+    "explain": "두 칸짜리 문자열 배열을 만든다."
+   },
+   {
+    "line": 9,
+    "state": "main의 tag = \"K\"",
+    "explain": "문자열 변수를 만든다."
+   },
+   {
+    "line": 10,
+    "state": "fill의 box → 같은 배열, fill의 tag = \"K\"",
+    "explain": "두 참조가 복사되어 넘어간다. 배열은 하나뿐이다."
+   },
+   {
+    "line": 3,
+    "state": "배열 = {\"M\", \"K\"}",
+    "explain": "하나뿐인 배열의 1번 칸을 바꾼다. main의 box로 봐도 바뀌어 있다."
+   },
+   {
+    "line": 4,
+    "state": "fill의 tag = \"Q\", main의 tag = \"K\"",
+    "explain": "fill 안의 변수만 새 문자열을 가리킨다. main의 tag는 바뀌지 않는다."
+   },
+   {
+    "line": 11,
+    "state": "box[0] + box[1] + tag = \"M\" + \"K\" + \"K\"",
+    "explain": "main의 변수들로 문자열을 잇는다."
+   },
+   {
+    "line": 11,
+    "state": "출력: MKK",
+    "explain": "줄바꿈 없이 출력한다."
+   }
+  ],
+  "trap": "마지막 글자를 Q라고 쓰기 쉽다. tag = \"Q\" 는 fill 안의 매개변수에만 대입한 것이라 main의 tag는 K 그대로다. 반대로 box[1] = tag 는 배열 안의 칸을 바꾼 것이라 main에서도 보인다. '변수에 새로 대입'과 '가리키는 것의 안쪽을 바꿈'을 구분한다.",
+  "order": 124,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-2",
+  "verified": "auto"
+ },
+ {
+  "id": "J28",
+  "topic": "java-ref",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "객체 배열에서 참조 바꾸기",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Cup {\n    int ml;\n    Cup(int ml) { this.ml = ml; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Cup p = new Cup(10);\n        Cup q = new Cup(20);\n        Cup r = new Cup(30);\n        Cup[] arr = {p, q, r};\n\n        Cup t = arr[1];\n        arr[1] = arr[2];\n        arr[2] = t;\n        arr[2].ml += arr[0].ml;\n        arr[0] = arr[1];\n        arr[0].ml = 5;\n\n        System.out.println(p.ml + \"-\" + q.ml + \"-\" + r.ml);\n    }\n}",
+  "answer": [
+   "10-30-5"
+  ],
+  "concept": "객체를 담은 변수에는 객체 자체가 아니라 그 객체를 가리키는 값(참조)이 들어 있다. 객체 배열의 각 칸도 참조를 담는다. 그래서 arr[1] = arr[2] 는 객체를 복사하는 것이 아니라 arr[1] 칸이 가리키는 대상을 바꾸는 것이다. 객체는 여전히 세 개뿐이다. 반면 arr[2].ml = ... 처럼 점을 찍어 멤버를 바꾸면 그 칸이 가리키는 객체의 값이 바뀌고, 같은 객체를 가리키는 다른 변수(p, q, r)로 봐도 바뀌어 있다.",
+  "steps": [
+   {
+    "line": 11,
+    "state": "arr = {p, q, r} / p.ml = 10, q.ml = 20, r.ml = 30",
+    "explain": "배열의 세 칸이 세 객체를 차례로 가리킨다."
+   },
+   {
+    "line": 15,
+    "state": "arr = {p, r, q}",
+    "explain": "1번 칸과 2번 칸이 가리키는 대상을 맞바꾼다. 객체의 값은 그대로다."
+   },
+   {
+    "line": 16,
+    "state": "q.ml = 20 + 10 = 30",
+    "explain": "arr[2] 는 q, arr[0] 은 p다. q의 ml에 p의 ml을 더한다."
+   },
+   {
+    "line": 17,
+    "state": "arr = {r, r, q}",
+    "explain": "0번 칸도 r을 가리키게 된다. p 객체는 변수 p가 계속 가리킨다."
+   },
+   {
+    "line": 18,
+    "state": "r.ml = 5",
+    "explain": "arr[0] 은 이제 r이므로 r의 ml이 바뀐다."
+   },
+   {
+    "line": 20,
+    "state": "p.ml = 10, q.ml = 30, r.ml = 5",
+    "explain": "변수 p, q, r이 가리키는 객체는 처음과 같다."
+   },
+   {
+    "line": 20,
+    "state": "출력: 10-30-5",
+    "explain": "정수와 문자열을 이어 붙여 출력한다."
+   }
+  ],
+  "trap": "배열 칸을 바꿔도 변수 p, q, r이 가리키는 객체는 바뀌지 않는다. 바뀌는 것은 '어느 칸이 어느 객체를 가리키는가'뿐이다. 그래서 arr[2].ml 을 고칠 때 r이 아니라 q가 바뀌고, arr[0].ml = 5 는 p가 아니라 r을 바꾼다. 줄마다 배열의 각 칸이 누구를 가리키는지 적어 가며 푼다.",
+  "order": 127,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-2",
+  "verified": "auto"
+ },
+ {
+  "id": "J40",
+  "topic": "java-ref",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "배열을 == 로 비교하기",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    static void same(int[] m, int[] n) {\n        if (m == n) {\n            System.out.print(\"S\");\n        } else {\n            System.out.print(\"D\");\n        }\n    }\n\n    public static void main(String[] args) {\n        int[] p = new int[] {5, 6, 7};\n        int[] q = new int[] {5, 6, 7};\n        int[] r = p;\n        same(p, q);\n        same(p, r);\n        same(q, r);\n    }\n}",
+  "answer": [
+   "DSD"
+  ],
+  "concept": "배열 변수에는 배열 자체가 아니라 배열이 있는 곳을 가리키는 값이 들어 있다. 이 값을 참조라고 한다. new 를 쓸 때마다 새 배열이 따로 만들어진다. 배열 변수끼리 == 로 비교하면 안에 든 값이 아니라 '같은 배열을 가리키는가'를 본다. int[] r = p 는 배열을 복사하지 않고 p와 같은 배열을 가리키게 한다.",
+  "steps": [
+   {
+    "line": 11,
+    "state": "p → 배열1 {5, 6, 7}",
+    "explain": "첫 번째 배열을 만든다."
+   },
+   {
+    "line": 12,
+    "state": "q → 배열2 {5, 6, 7}",
+    "explain": "new 를 또 썼으므로 내용은 같아도 다른 배열이다."
+   },
+   {
+    "line": 13,
+    "state": "r → 배열1",
+    "explain": "새 배열을 만들지 않고 p가 가리키는 배열을 함께 가리킨다."
+   },
+   {
+    "line": 14,
+    "state": "배열1 == 배열2 → 거짓 → D",
+    "explain": "서로 다른 배열이므로 else 쪽이 실행된다."
+   },
+   {
+    "line": 15,
+    "state": "배열1 == 배열1 → 참 → S",
+    "explain": "같은 배열을 가리키므로 참이다."
+   },
+   {
+    "line": 16,
+    "state": "배열2 == 배열1 → 거짓 → D",
+    "explain": "r은 p와 같은 배열을 가리키고, q와는 다르다."
+   },
+   {
+    "line": 16,
+    "state": "출력: DSD",
+    "explain": "줄바꿈 없이 이어서 출력된다."
+   }
+  ],
+  "trap": "p와 q는 내용이 5, 6, 7로 같아서 S가 나올 것 같지만 == 는 내용을 비교하지 않는다. 따로 new 로 만든 배열은 항상 다르다고 나온다. S가 나오는 것은 같은 배열을 함께 가리키는 p와 r뿐이다.",
+  "order": 184,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-2",
+  "verified": "auto"
+ },
+ {
+  "id": "J43",
+  "topic": "java-ref",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "split으로 나눈 조각 고르기",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"MISSISSIPPI\";\n        String[] t = s.split(\"S\");\n        System.out.print(t[2] + \",\" + t.length);\n    }\n}",
+  "answer": [
+   "I,5"
+  ],
+  "concept": "s.split(\"S\") 는 문자열 s를 글자 S가 나오는 곳마다 잘라 조각들의 배열로 돌려준다. 자르는 기준이 된 S는 조각에 들어가지 않는다. S가 두 번 연달아 나오면 그 사이에는 글자가 없으므로 길이가 0인 빈 문자열 조각이 하나 생긴다. 배열의 칸 번호는 0부터 세고, t.length 는 조각의 수다.",
+  "steps": [
+   {
+    "line": 3,
+    "state": "s = \"MISSISSIPPI\"",
+    "explain": "S가 네 번 나온다. 두 번씩 붙어 있다."
+   },
+   {
+    "line": 4,
+    "state": "MI | (빈 조각) | I | (빈 조각) | IPPI",
+    "explain": "S마다 자른다. 붙어 있는 두 S 사이에는 빈 문자열이 생긴다."
+   },
+   {
+    "line": 4,
+    "state": "t[0] = \"MI\", t[1] = \"\", t[2] = \"I\", t[3] = \"\", t[4] = \"IPPI\"",
+    "explain": "빈 문자열도 한 칸을 차지한다."
+   },
+   {
+    "line": 5,
+    "state": "t[2] = \"I\"",
+    "explain": "0부터 세어 세 번째 조각이다."
+   },
+   {
+    "line": 5,
+    "state": "t.length = 5",
+    "explain": "빈 조각 두 개를 포함해 다섯 칸이다."
+   },
+   {
+    "line": 5,
+    "state": "출력: I,5",
+    "explain": "조각, 쉼표, 조각의 수를 이어 붙여 출력한다."
+   }
+  ],
+  "trap": "빈 조각을 세지 않으면 조각이 MI, I, IPPI 세 개라고 보고 t[2]를 IPPI, 길이를 3이라고 쓰게 된다. 붙어 있는 S 사이의 빈 문자열도 배열의 한 칸이다. 칸 번호가 0부터라는 점도 함께 확인한다.",
+  "order": 187,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-2",
+  "verified": "auto"
+ },
+ {
+  "id": "J45",
+  "topic": "java-ref",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "equals로 이웃한 문자열 비교",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    static void scan(String[] w) {\n        for (int i = 1; i < w.length; i++) {\n            if (w[i - 1].equals(w[i]))\n                System.out.print(\"S\");\n            else\n                System.out.print(\"D\");\n        }\n        for (String t : w)\n            System.out.print(t);\n    }\n\n    public static void main(String[] args) {\n        String[] w = new String[4];\n        w[0] = \"go\";\n        w[1] = new String(\"go\");\n        w[2] = \"Go\";\n        w[3] = \"go\";\n        scan(w);\n    }\n}",
+  "answer": [
+   "SDDgogoGogo"
+  ],
+  "concept": "문자열의 equals 는 두 문자열의 글자가 모두 같은지 비교한다. new String(\"go\") 처럼 새로 만든 문자열 객체라도 글자가 같으면 equals 는 참이다. (== 는 같은 객체인지를 비교하므로 결과가 다를 수 있다.) equals 는 대문자와 소문자를 다른 글자로 본다. for (String t : w) 는 배열 w의 칸을 앞에서부터 하나씩 t에 담아 반복하는 문장으로, 향상된 for문이라고 한다.",
+  "steps": [
+   {
+    "line": 18,
+    "state": "w = {\"go\", new String(\"go\"), \"Go\", \"go\"}",
+    "explain": "네 칸에 문자열을 넣는다. 둘째 칸은 새로 만든 객체다."
+   },
+   {
+    "line": 4,
+    "state": "i=1: \"go\".equals(\"go\") → 참 → S",
+    "explain": "새로 만든 객체여도 글자가 같으므로 참이다."
+   },
+   {
+    "line": 4,
+    "state": "i=2: \"go\".equals(\"Go\") → 거짓 → D",
+    "explain": "g와 G는 다른 글자다."
+   },
+   {
+    "line": 4,
+    "state": "i=3: \"Go\".equals(\"go\") → 거짓 → D",
+    "explain": "이웃한 칸끼리 비교하므로 w[2]와 w[3]을 본다."
+   },
+   {
+    "line": 10,
+    "state": "go, go, Go, go 를 이어서 출력",
+    "explain": "배열의 네 칸을 차례로 출력한다."
+   },
+   {
+    "line": 10,
+    "state": "출력: SDDgogoGogo",
+    "explain": "줄바꿈 없이 모두 한 줄에 이어진다."
+   }
+  ],
+  "trap": "new String(\"go\") 는 다른 객체라서 다르다고 보면 첫 글자를 D로 쓰게 된다. equals 는 객체가 아니라 글자를 비교하므로 S다. 비교는 세 번(4칸이면 이웃한 쌍이 3개)이고, 그 뒤에 배열의 내용 네 개가 이어 붙는다.",
+  "order": 203,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-3",
+  "verified": "auto"
+ },
+ {
   "id": "J7",
   "topic": "java-exception",
   "lang": "Java",
@@ -2327,6 +4397,183 @@ window.PROBLEMS = [
   "set": null,
   "dbms": null,
   "exam": "2026-3",
+  "verified": "auto"
+ },
+ {
+  "id": "J20",
+  "topic": "java-exception",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "여러 catch 가운데 하나와 finally",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    public static void main(String[] args) {\n        int[] box = {4, 8, 2};\n        int k = 3;\n        try {\n            System.out.print(\"S\");\n            System.out.print(box[k] / k);\n            System.out.print(\"T\");\n        } catch (ArithmeticException e) {\n            System.out.print(\"A\");\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.print(\"B\");\n        } catch (Exception e) {\n            System.out.print(\"C\");\n        } finally {\n            System.out.print(\"F\");\n        }\n        System.out.print(\"E\");\n    }\n}",
+  "answer": [
+   "SBFE"
+  ],
+  "concept": "예외는 실행 도중에 생기는 오류다. try 안에서 예외가 생기면 그 줄에서 멈추고, 아래의 catch를 위에서부터 차례로 살펴 종류가 맞는 첫 번째 catch 하나만 실행한다. ArithmeticException은 0으로 나누는 것 같은 계산 오류, ArrayIndexOutOfBoundsException은 배열에 없는 번호의 칸을 쓸 때 생기는 예외다. Exception은 모든 예외를 받는다. finally는 예외가 생기든 안 생기든 마지막에 꼭 실행된다.",
+  "steps": [
+   {
+    "line": 3,
+    "state": "box = {4, 8, 2}, 쓸 수 있는 번호: 0, 1, 2",
+    "explain": "세 칸짜리 배열이다."
+   },
+   {
+    "line": 6,
+    "state": "출력: S",
+    "explain": "예외가 생기기 전의 줄은 그대로 실행된다."
+   },
+   {
+    "line": 7,
+    "state": "box[3] → ArrayIndexOutOfBoundsException",
+    "explain": "3번 칸은 없다. 나눗셈을 하기 전에 예외가 생기고 try의 남은 줄(T 출력)은 건너뛴다."
+   },
+   {
+    "line": 9,
+    "state": "ArithmeticException: 맞지 않음",
+    "explain": "계산 오류가 아니므로 지나간다."
+   },
+   {
+    "line": 12,
+    "state": "출력: SB",
+    "explain": "종류가 맞는 catch가 실행된다. 그 아래의 catch (Exception e) 는 실행되지 않는다."
+   },
+   {
+    "line": 16,
+    "state": "출력: SBF",
+    "explain": "finally는 항상 실행된다."
+   },
+   {
+    "line": 18,
+    "state": "출력: SBFE",
+    "explain": "예외를 처리했으므로 try 문 다음 줄도 이어서 실행된다."
+   }
+  ],
+  "trap": "나눗셈이 보인다고 ArithmeticException의 A를 고르면 틀린다. 3으로 나누는 것은 오류가 아니고, 그 전에 box[3] 에서 먼저 예외가 생긴다. catch는 맞는 것 하나만 실행되므로 C는 나오지 않는다. 예외가 생긴 줄 아래의 T도 출력되지 않는다.",
+  "order": 104,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-1",
+  "verified": "auto"
+ },
+ {
+  "id": "J26",
+  "topic": "java-exception",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "람다식 안에서 던진 예외",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    interface Rule {\n        int check(int n) throws Exception;\n    }\n\n    static int test(Rule r, int n) {\n        try {\n            return r.check(n);\n        } catch (Exception e) {\n            return -4;\n        }\n    }\n\n    public static void main(String[] args) {\n        Rule r = n -> {\n            if (n % 3 == 0) {\n                throw new Exception();\n            }\n            return n + 10;\n        };\n        System.out.print(test(r, 6) + test(r, 5) + test(k -> k * k, 6));\n    }\n}",
+  "answer": [
+   "47"
+  ],
+  "concept": "인터페이스는 메서드의 모양(이름, 매개변수, 반환 타입)만 정해 둔 것이다. 메서드가 하나뿐인 인터페이스는 람다식으로 내용을 채울 수 있다. 람다식은 '매개변수 -> 실행할 내용' 모양으로 쓰는 이름 없는 메서드다. 예외는 실행 중에 생긴 오류를 알리는 객체이고 throw로 던진다. try 안에서 예외가 던져지면 남은 부분을 건너뛰고 catch로 넘어간다. 예외가 없으면 catch는 실행되지 않는다.",
+  "steps": [
+   {
+    "line": 15,
+    "state": "r: 3의 배수면 예외, 아니면 n + 10",
+    "explain": "람다식을 변수 r에 담는다. 이 줄에서는 아직 실행되지 않는다."
+   },
+   {
+    "line": 17,
+    "state": "test(r, 6): 6 % 3 == 0 → 예외 던짐",
+    "explain": "6은 3의 배수라 예외가 던져진다. return n + 10 은 실행되지 않는다."
+   },
+   {
+    "line": 10,
+    "state": "test(r, 6) = -4",
+    "explain": "catch가 예외를 받아 -4를 돌려준다."
+   },
+   {
+    "line": 19,
+    "state": "test(r, 5) = 5 + 10 = 15",
+    "explain": "5는 3의 배수가 아니라 예외 없이 15를 돌려준다."
+   },
+   {
+    "line": 21,
+    "state": "test(k -> k * k, 6) = 6 * 6 = 36",
+    "explain": "그 자리에서 만든 다른 람다식이다. 예외를 던지지 않는다."
+   },
+   {
+    "line": 21,
+    "state": "-4 + 15 + 36 = 47",
+    "explain": "세 값이 모두 정수라 덧셈을 한다."
+   },
+   {
+    "line": 21,
+    "state": "출력: 47",
+    "explain": "줄바꿈 없이 출력한다."
+   }
+  ],
+  "trap": "test(r, 6) 을 16이라고 계산하면 틀린다. 예외가 던져지면 그 아래의 return n + 10 은 실행되지 않고 catch의 -4가 결과가 된다. 또 세 번째 호출은 r이 아니라 새 람다식 k -> k * k 를 쓰므로 6이 3의 배수여도 예외가 나지 않는다. 세 값은 문자열이 아니라 정수라서 이어 붙이지 않고 더한다.",
+  "order": 125,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-2",
+  "verified": "auto"
+ },
+ {
+  "id": "J47",
+  "topic": "java-exception",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "여러 catch 중 하나와 finally",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "public class Main {\n    static void open(int key) throws Exception {\n        if (key < 0)\n            throw new ArithmeticException();\n    }\n\n    public static void main(String[] args) {\n        int score = 0;\n        try {\n            open(-1);\n            score += 1;\n        } catch (ArithmeticException e) {\n            score += 20;\n        } catch (Exception e) {\n            score += 300;\n        } finally {\n            score += 4000;\n        }\n        System.out.print(score);\n    }\n}",
+  "answer": [
+   "4020"
+  ],
+  "concept": "예외는 프로그램을 실행하다 생기는 오류 상황이다. throw 는 예외를 직접 일으킨다. try 안에서 예외가 생기면 그 아래 문장은 건너뛰고, catch 를 위에서부터 차례로 보아 예외의 종류가 맞는 첫 번째 하나만 실행한다. Exception 은 모든 예외의 부모라서 어떤 예외든 받을 수 있지만, 위에서 이미 받았으면 실행되지 않는다. finally 는 예외가 생겼든 아니든 마지막에 반드시 실행된다.",
+  "steps": [
+   {
+    "line": 8,
+    "state": "score = 0",
+    "explain": "점수를 0으로 시작한다."
+   },
+   {
+    "line": 4,
+    "state": "open(-1): ArithmeticException 발생",
+    "explain": "key가 0보다 작아 예외를 일으킨다."
+   },
+   {
+    "line": 11,
+    "state": "score += 1 은 건너뜀 → score = 0",
+    "explain": "예외가 생기면 try 의 남은 문장은 실행하지 않는다."
+   },
+   {
+    "line": 13,
+    "state": "첫 번째 catch 실행 → score = 20",
+    "explain": "예외의 종류가 ArithmeticException 과 맞는다."
+   },
+   {
+    "line": 14,
+    "state": "두 번째 catch 는 실행하지 않음",
+    "explain": "catch 는 맞는 것 하나만 실행한다."
+   },
+   {
+    "line": 17,
+    "state": "finally 실행 → score = 4020",
+    "explain": "finally 는 항상 실행된다."
+   },
+   {
+    "line": 19,
+    "state": "출력: 4020",
+    "explain": "score를 출력한다."
+   }
+  ],
+  "trap": "메서드 머리에 throws Exception 이라고 적혀 있다고 해서 Exception 쪽 catch 가 실행되는 것이 아니다. 실제로 던져진 예외는 ArithmeticException 이므로 첫 번째 catch 만 실행된다. 두 catch 를 모두 더해 4320으로 쓰거나, 건너뛴 score += 1 을 더해 4021로 쓰지 않도록 한다.",
+  "order": 205,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-3",
   "verified": "auto"
  },
  {
@@ -2715,6 +4962,414 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "J21",
+  "topic": "java-inherit",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "부모 생성자가 부른 오버라이딩 메서드",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Tank {\n    static int sum = 2;\n    int n = 4;\n    Tank() {\n        sum += n--;\n        mix();\n    }\n    void mix() { sum += 100; }\n}\n\nclass Pump extends Tank {\n    int n = 7;\n    Pump() {\n        n -= 3;\n        sum += ++n;\n        mix();\n    }\n    @Override\n    void mix() { sum = sum * 2 - n; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new Pump();\n        System.out.println(Tank.sum);\n    }\n}",
+  "answer": [
+   "29"
+  ],
+  "concept": "생성자는 객체를 만들 때 자동으로 실행되는 부분이다. 자식 객체를 만들면 부모의 생성자가 먼저 실행되고, 그 다음에 자식의 필드(객체 안의 변수)에 처음 값이 들어가고, 마지막으로 자식 생성자의 내용이 실행된다. 오버라이딩은 부모의 메서드를 자식이 같은 이름으로 다시 쓰는 것이고, 이때는 부모 생성자 안에서 불러도 자식의 메서드가 실행된다. 부모와 자식에 이름이 같은 필드가 있으면 서로 다른 변수이고, 각 클래스의 코드는 자기 클래스의 필드를 쓴다. static 변수는 객체마다 따로 있지 않고 하나만 있어 모두가 함께 쓴다.",
+  "steps": [
+   {
+    "line": 24,
+    "state": "sum = 2, Tank의 n = 4, Pump의 n = 0",
+    "explain": "부모 생성자가 먼저 실행된다. 이때 Pump의 n에는 아직 7이 들어가지 않아 기본값 0이다."
+   },
+   {
+    "line": 5,
+    "state": "sum = 2 + 4 = 6, Tank의 n = 3",
+    "explain": "n-- 는 지금 값 4를 먼저 쓰고 나서 1을 줄인다."
+   },
+   {
+    "line": 6,
+    "state": "실제 객체가 Pump → Pump의 mix() 실행",
+    "explain": "부모 생성자 안에서 불러도 자식이 다시 쓴 메서드가 실행된다."
+   },
+   {
+    "line": 19,
+    "state": "sum = 6 * 2 - 0 = 12",
+    "explain": "여기서 n은 Pump의 n이고 아직 0이다."
+   },
+   {
+    "line": 12,
+    "state": "Pump의 n = 7",
+    "explain": "부모 생성자가 끝난 뒤에야 자식 필드에 처음 값이 들어간다."
+   },
+   {
+    "line": 15,
+    "state": "n = 7 - 3 = 4 → ++n 으로 5, sum = 12 + 5 = 17",
+    "explain": "++n 은 먼저 1을 늘린 뒤 그 값을 쓴다."
+   },
+   {
+    "line": 19,
+    "state": "sum = 17 * 2 - 5 = 29",
+    "explain": "Pump 생성자가 부른 mix() 다."
+   },
+   {
+    "line": 25,
+    "state": "출력: 29",
+    "explain": "static 변수 sum을 출력한다."
+   }
+  ],
+  "trap": "Tank 생성자 안의 mix() 가 Tank의 mix()(100 더하기)라고 생각하면 틀린다. 만들어지는 객체가 Pump이므로 Pump의 mix() 가 실행된다. 그리고 그때 Pump의 n은 7이 아니라 0이다. 자식 필드의 처음 값은 부모 생성자가 끝난 뒤에 들어간다.",
+  "order": 105,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-1",
+  "verified": "auto"
+ },
+ {
+  "id": "J30",
+  "topic": "java-inherit",
+  "lang": "Java",
+  "level": 3,
+  "kind": "blank",
+  "title": "인터페이스를 구현하는 키워드",
+  "question": "Lamp 클래스가 Device 인터페이스를 구현하도록 빈칸에 들어갈 키워드를 쓰시오.",
+  "code": "interface Device {\n    int power();\n}\n\nclass Lamp ____ Device {\n    int watt = 40;\n    public int power() { return watt; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Device d = new Lamp();\n        System.out.println(d.power() * 3);\n    }\n}",
+  "answer": [
+   "implements"
+  ],
+  "concept": "인터페이스는 '이런 메서드가 있어야 한다'는 약속만 적어 둔 것이다. 메서드의 이름과 모양만 있고 내용은 없다. 클래스가 그 약속대로 메서드의 내용을 채우는 것을 구현이라고 하며, 클래스 이름 뒤에 'implements 인터페이스 이름'을 쓴다. 구현한 클래스의 객체는 인터페이스 타입 변수에 담을 수 있다. 클래스가 다른 클래스를 물려받을 때 쓰는 extends 와는 다른 키워드다.",
+  "steps": [
+   {
+    "line": 1,
+    "state": "Device: power() 라는 메서드가 있어야 한다는 약속",
+    "explain": "interface 로 선언했다. power() 의 내용은 없다."
+   },
+   {
+    "line": 5,
+    "state": "class Lamp implements Device",
+    "explain": "클래스가 인터페이스를 구현할 때는 implements 를 쓴다."
+   },
+   {
+    "line": 7,
+    "state": "Lamp의 power(): watt를 돌려줌",
+    "explain": "약속한 메서드의 내용을 채웠다. 인터페이스의 메서드를 구현할 때는 public 을 붙인다."
+   },
+   {
+    "line": 12,
+    "state": "d: 선언 타입 Device, 실제 객체 Lamp",
+    "explain": "Lamp가 Device를 구현했으므로 Device 변수에 담을 수 있다."
+   },
+   {
+    "line": 13,
+    "state": "d.power() = 40 → 40 * 3 = 120",
+    "explain": "실제 객체인 Lamp의 power() 가 실행된다."
+   },
+   {
+    "line": 13,
+    "state": "출력: 120",
+    "explain": "빈칸이 맞으면 120이 출력된다."
+   }
+  ],
+  "trap": "extends 를 쓰면 틀린다. 클래스가 클래스를 물려받을 때는 extends, 클래스가 인터페이스를 구현할 때는 implements 다. 철자도 주의한다. 끝에 s가 붙은 implements 이고, implement 라고 쓰면 오답이다.",
+  "order": 144,
+  "expected": "120",
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-3",
+  "verified": "auto"
+ },
+ {
+  "id": "J31",
+  "topic": "java-inherit",
+  "lang": "Java",
+  "level": 3,
+  "kind": "blank",
+  "title": "자식 생성자에서 부모 생성자 부르기",
+  "question": "Vip 클래스의 생성자에서 부모 클래스 Member의 생성자를 불러 name과 point를 채우려고 한다. 빈칸에 들어갈 키워드를 쓰시오.",
+  "code": "class Member {\n    String name;\n    int point;\n    Member(String name, int point) {\n        this.name = name;\n        this.point = point;\n    }\n}\n\nclass Vip extends Member {\n    int rate;\n    Vip(String name, int point, int rate) {\n        ____(name, point);\n        this.rate = rate;\n    }\n    int bonus() { return point * rate / 100; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Vip v = new Vip(\"Lee\", 4500, 8);\n        System.out.println(v.name + \" \" + v.bonus());\n    }\n}",
+  "answer": [
+   "super"
+  ],
+  "concept": "생성자는 객체를 만들 때 한 번 실행되어 처음 값을 넣는 특별한 메서드다. 상속은 부모 클래스의 변수와 메서드를 자식 클래스가 물려받는 것이고, extends 로 쓴다. 자식 생성자 안에서 부모 생성자를 부를 때는 부모 클래스의 이름이 아니라 super(값들) 이라고 쓴다. 이 줄은 생성자의 첫 줄이어야 한다. this 는 지금 만들어지는 객체 자신을 뜻한다.",
+  "steps": [
+   {
+    "line": 10,
+    "state": "Vip는 Member의 자식",
+    "explain": "name과 point는 부모 Member에 있는 변수다."
+   },
+   {
+    "line": 21,
+    "state": "new Vip(\"Lee\", 4500, 8)",
+    "explain": "Vip의 생성자가 실행된다."
+   },
+   {
+    "line": 13,
+    "state": "super(name, point) → Member(\"Lee\", 4500) 실행",
+    "explain": "부모 생성자를 부른다."
+   },
+   {
+    "line": 6,
+    "state": "name = \"Lee\", point = 4500",
+    "explain": "부모 생성자가 두 변수를 채운다."
+   },
+   {
+    "line": 14,
+    "state": "rate = 8",
+    "explain": "자식의 변수는 자식 생성자가 채운다."
+   },
+   {
+    "line": 16,
+    "state": "bonus(): 4500 * 8 / 100 = 360",
+    "explain": "36000을 100으로 나눈다."
+   },
+   {
+    "line": 22,
+    "state": "출력: Lee 360",
+    "explain": "이름, 공백, 보너스를 이어서 출력한다."
+   }
+  ],
+  "trap": "Member(name, point) 처럼 부모 클래스의 이름을 쓰면 틀린다. 부모 생성자는 super 로 부른다. this(name, point) 도 안 된다. this(...) 는 같은 클래스의 다른 생성자를 부르는데, Vip에는 값 두 개를 받는 생성자가 없다. Member에는 값을 받지 않는 생성자가 없으므로 이 줄을 빼도 오류가 난다.",
+  "order": 145,
+  "expected": "Lee 360",
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-3",
+  "verified": "auto"
+ },
+ {
+  "id": "J36",
+  "topic": "java-inherit",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "생성자와 메서드가 실행되는 순서",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오. (실행된 생성자와 메서드가 찍는 글자가 순서대로 나온다.)",
+  "code": "class Shape {\n    int w, h;\n    Shape(int w, int h) {\n        System.out.print(\"A\");\n        this.w = w; this.h = h;\n    }\n    int area() {\n        System.out.print(\"B\");\n        return w * h;\n    }\n}\nclass Box extends Shape {\n    int w;\n    Box(int w) {\n        super(w + 2, w);\n        System.out.print(\"C\");\n        this.w = w;\n    }\n    int area(int d) {\n        System.out.print(\"D\");\n        return super.area() * d;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Shape s = new Box(4);\n        System.out.print(\"E\");\n        System.out.print(s.area());\n    }\n}",
+  "answer": [
+   "ACEB24"
+  ],
+  "concept": "상속은 부모 클래스의 변수와 메서드를 자식 클래스가 물려받는 것이다. 자식 객체를 만들면 자식 생성자가 불리지만, 그 첫 줄의 super(...)가 부모 생성자를 먼저 실행한다. 오버로딩은 이름은 같고 매개변수가 다른 메서드를 따로 두는 것이다. Box의 area(int d)는 부모의 area()와 매개변수가 달라서 부모의 것을 다시 쓴 것(오버라이딩)이 아니라 별개의 메서드다. this.w 는 그 클래스에 선언된 w를 가리킨다.",
+  "steps": [
+   {
+    "line": 26,
+    "state": "new Box(4) → Box 생성자 호출, w = 4",
+    "explain": "자식 생성자로 들어간다."
+   },
+   {
+    "line": 15,
+    "state": "super(6, 4) → Shape 생성자 실행",
+    "explain": "자식 생성자의 나머지보다 부모 생성자가 먼저 실행된다."
+   },
+   {
+    "line": 4,
+    "state": "출력: A / Shape의 w = 6, h = 4",
+    "explain": "부모 쪽 변수에 6과 4가 들어간다."
+   },
+   {
+    "line": 16,
+    "state": "출력: AC / Box의 w = 4",
+    "explain": "부모 생성자가 끝난 뒤 자식 생성자의 나머지가 실행된다. Box에 따로 선언한 w에 4가 들어간다."
+   },
+   {
+    "line": 27,
+    "state": "출력: ACE",
+    "explain": "main으로 돌아와 E를 찍는다."
+   },
+   {
+    "line": 28,
+    "state": "s.area(): 매개변수 없는 area()는 Shape에만 있음",
+    "explain": "Box의 area(int d)는 매개변수가 달라 불리지 않는다."
+   },
+   {
+    "line": 8,
+    "state": "출력: ACEB / 반환값 6 × 4 = 24",
+    "explain": "Shape의 area()는 Shape의 w(6)와 h(4)를 쓴다."
+   },
+   {
+    "line": 28,
+    "state": "출력: ACEB24",
+    "explain": "반환된 24가 마지막에 찍힌다."
+   }
+  ],
+  "trap": "D는 한 번도 출력되지 않는다. Box의 area(int d)는 매개변수가 있어서 s.area()로는 불리지 않는다. 부모 생성자가 먼저라서 CA가 아니라 AC다. 또 넓이는 Box의 w(4)가 아니라 Shape의 w(6)로 계산하므로 16이 아니라 24다. B가 24보다 먼저 나오는 것은 area()가 끝나야 출력할 값이 정해지기 때문이다.",
+  "order": 165,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-1",
+  "verified": "auto"
+ },
+ {
+  "id": "J37",
+  "topic": "java-inherit",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "부모 타입 변수로 부른 오버라이딩 메서드",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Meter {\n    int low, high;\n    Meter(int low, int high) {\n        this.low = low;\n        this.high = high;\n    }\n\n    void show() {\n        System.out.println(high - low);\n    }\n}\n\nclass Gauge extends Meter {\n    int step = 4;\n\n    Gauge(int n) {\n        super(n, n * 3);\n    }\n\n    void show() {\n        System.out.println(step * step + low);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Meter m = new Gauge(7);\n        m.show();\n    }\n}",
+  "answer": [
+   "23"
+  ],
+  "concept": "오버라이딩은 부모의 메서드를 자식이 같은 이름, 같은 매개변수로 다시 쓰는 것이다. 변수를 부모 타입으로 선언했더라도, 실행할 때는 실제로 만들어진 객체의 메서드가 불린다. super(...)는 부모의 생성자를 부르는 문장이다. 자식은 부모의 변수(low, high)를 물려받아 자기 메서드에서 쓸 수 있다.",
+  "steps": [
+   {
+    "line": 27,
+    "state": "new Gauge(7) → Gauge 생성자, n = 7",
+    "explain": "실제로 만들어지는 객체는 Gauge다."
+   },
+   {
+    "line": 17,
+    "state": "super(7, 21) → low = 7, high = 21",
+    "explain": "부모 생성자가 두 값을 넣는다."
+   },
+   {
+    "line": 14,
+    "state": "step = 4",
+    "explain": "Gauge에 따로 있는 변수다."
+   },
+   {
+    "line": 28,
+    "state": "m: 선언 타입 Meter, 실제 객체 Gauge → Gauge의 show()",
+    "explain": "Gauge가 show()를 다시 썼으므로 그쪽이 실행된다."
+   },
+   {
+    "line": 21,
+    "state": "step * step + low = 16 + 7 = 23",
+    "explain": "곱셈을 먼저 하고 물려받은 low를 더한다."
+   },
+   {
+    "line": 21,
+    "state": "출력: 23",
+    "explain": "println이므로 23을 찍고 줄을 바꾼다."
+   }
+  ],
+  "trap": "m의 선언 타입이 Meter라고 Meter의 show()가 실행된다고 보면 21 - 7 = 14가 나온다. 틀린 답이다. 실제 객체가 Gauge이므로 Gauge의 show()가 실행된다. 생성자에 넘긴 7이 step에 들어가는 것도 아니다. step은 4 그대로다.",
+  "order": 166,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-1",
+  "verified": "auto"
+ },
+ {
+  "id": "J41",
+  "topic": "java-inherit",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "인터페이스 구현과 조건에 따른 합",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "interface Filter {\n    int total(int[] d, boolean big);\n}\n\nclass TenFilter implements Filter {\n    public int total(int[] d, boolean big) {\n        int sum = 0;\n        for (int i = 0; i < d.length; i++) {\n            if ((big && d[i] >= 10) || (!big && d[i] < 10)) {\n                sum += d[i];\n            }\n        }\n        return sum;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] d = {4, 15, 8, 23, 10, 6, 11};\n        Filter f = new TenFilter();\n        System.out.print(f.total(d, true) + \", \" + f.total(d, false));\n    }\n}",
+  "answer": [
+   "59, 18"
+  ],
+  "concept": "인터페이스는 '이런 메서드가 있어야 한다'는 약속만 적어 둔 것이다. implements 를 쓴 클래스가 그 메서드의 내용을 실제로 채운다. 인터페이스 타입 변수에 구현한 클래스의 객체를 담을 수 있고, 메서드를 부르면 그 객체의 메서드가 실행된다. && 는 양쪽이 모두 참일 때, || 는 한쪽이라도 참일 때 참이다. ! 는 참과 거짓을 뒤집는다. 숫자와 문자열을 + 로 이으면 문자열로 붙는다.",
+  "steps": [
+   {
+    "line": 19,
+    "state": "d = {4, 15, 8, 23, 10, 6, 11}",
+    "explain": "일곱 칸짜리 배열이다."
+   },
+   {
+    "line": 20,
+    "state": "f: 타입은 Filter, 실제 객체는 TenFilter",
+    "explain": "total을 부르면 TenFilter에 쓴 내용이 실행된다."
+   },
+   {
+    "line": 9,
+    "state": "big = true: d[i] >= 10 인 값만 통과",
+    "explain": "big이 참이면 !big은 거짓이라 뒤쪽 조건은 항상 거짓이다."
+   },
+   {
+    "line": 10,
+    "state": "15 + 23 + 10 + 11 = 59",
+    "explain": "10은 '10 이상'에 들어간다."
+   },
+   {
+    "line": 9,
+    "state": "big = false: d[i] < 10 인 값만 통과",
+    "explain": "이번에는 앞쪽 조건이 항상 거짓이다."
+   },
+   {
+    "line": 10,
+    "state": "4 + 8 + 6 = 18",
+    "explain": "10보다 작은 값만 더한다."
+   },
+   {
+    "line": 21,
+    "state": "출력: 59, 18",
+    "explain": "두 결과 사이에 쉼표와 공백 한 칸이 들어간다."
+   }
+  ],
+  "trap": "10을 어느 쪽에 넣는지가 함정이다. >= 는 '이상'이므로 10은 true 쪽 합에 들어간다. 그리고 가운데 문자열이 \", \" 이므로 쉼표 뒤에 공백 한 칸을 꼭 써야 한다.",
+  "order": 185,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-2",
+  "verified": "auto"
+ },
+ {
+  "id": "J46",
+  "topic": "java-inherit",
+  "lang": "Java",
+  "level": 3,
+  "kind": "output",
+  "title": "같은 이름의 필드와 오버라이딩한 메서드",
+  "question": "다음 Java 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Box {\n    int w = 2;\n    int area() { return w * w; }\n}\n\nclass Crate extends Box {\n    int w = 5;\n    int area() { return w + 10; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Box p = new Crate();\n        Crate q = new Crate();\n        System.out.print(p.w * p.area() + q.w * q.area());\n    }\n}",
+  "answer": [
+   "105"
+  ],
+  "concept": "상속은 부모 클래스의 내용을 자식 클래스가 물려받는 것이다. 자식이 부모의 메서드를 같은 이름, 같은 매개변수로 다시 쓰는 것을 오버라이딩이라고 하며, 이때는 변수를 선언한 타입과 상관없이 실제로 만들어진 객체의 메서드가 실행된다. 필드(클래스 안의 변수)는 다르다. 자식이 같은 이름의 필드를 만들면 객체 안에 필드가 두 개 생기고, '변수.필드'로 읽을 때는 변수를 선언한 타입의 것을 읽는다. 메서드 안에서 쓴 w는 그 메서드가 들어 있는 클래스의 w다.",
+  "steps": [
+   {
+    "line": 13,
+    "state": "p: 선언 타입 Box, 실제 객체 Crate",
+    "explain": "부모 타입 변수에 자식 객체를 담았다."
+   },
+   {
+    "line": 15,
+    "state": "p.w = 2",
+    "explain": "필드는 선언 타입 Box의 것을 읽는다."
+   },
+   {
+    "line": 8,
+    "state": "p.area() = 5 + 10 = 15",
+    "explain": "메서드는 실제 객체 Crate의 것이 실행된다. 그 안의 w는 Crate의 5다."
+   },
+   {
+    "line": 15,
+    "state": "q.w = 5, q.area() = 15",
+    "explain": "q는 선언 타입도 실제 객체도 Crate다."
+   },
+   {
+    "line": 15,
+    "state": "2 × 15 + 5 × 15 = 30 + 75 = 105",
+    "explain": "곱셈을 먼저 하고 더한다."
+   },
+   {
+    "line": 15,
+    "state": "출력: 105",
+    "explain": "계산한 값 하나를 출력한다."
+   }
+  ],
+  "trap": "p.w 를 5로 읽으면 틀린다. 필드는 선언 타입(Box)을 따르므로 2다. 반대로 p.area() 를 Box의 것으로 보고 2 × 2 = 4라고 해도 틀린다. 메서드는 실제 객체(Crate)를 따른다. 필드와 메서드의 규칙이 서로 다르다는 점이 함정이다.",
+  "order": 204,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-3",
+  "verified": "auto"
+ },
+ {
   "id": "P1",
   "topic": "py-slice",
   "lang": "Python",
@@ -2965,6 +5620,173 @@ window.PROBLEMS = [
   "set": null,
   "dbms": null,
   "exam": "2026-2",
+  "verified": "auto"
+ },
+ {
+  "id": "P33",
+  "topic": "py-slice",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "리스트의 문자열마다 한 글자씩 뽑아 붙이기",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "towns = [\"Gangneung\", \"Sokcho\", \"Yeosu\", \"Mokpo\", \"Andong\", \"Jeju\"]\ncode = \"T\"\n\nfor t in towns:\n    code = code + t[2]\n\nprint(code)",
+  "answer": [
+   "Tnkokdj"
+  ],
+  "concept": "리스트는 여러 값을 순서대로 담는 자료형이다. for t in towns 는 리스트의 값을 앞에서부터 하나씩 꺼내 t에 넣고 아래 문장을 되풀이한다. 문자열 뒤에 [번호]를 붙이면 그 자리의 글자 하나를 얻는데, 번호는 0부터 센다. 그래서 t[2]는 셋째 글자다. 문자열끼리 + 를 하면 이어 붙는다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "code = \"T\"",
+    "explain": "처음부터 T 한 글자가 들어 있다."
+   },
+   {
+    "line": 5,
+    "state": "\"Gangneung\"[2] = n → code = \"Tn\"",
+    "explain": "G가 0번, a가 1번, n이 2번이다."
+   },
+   {
+    "line": 5,
+    "state": "\"Sokcho\"[2] = k → code = \"Tnk\"",
+    "explain": "셋째 글자 k를 붙인다."
+   },
+   {
+    "line": 5,
+    "state": "\"Yeosu\"[2] = o, \"Mokpo\"[2] = k → code = \"Tnkok\"",
+    "explain": "같은 방법으로 붙인다."
+   },
+   {
+    "line": 5,
+    "state": "\"Andong\"[2] = d, \"Jeju\"[2] = j → code = \"Tnkokdj\"",
+    "explain": "여섯 단어를 모두 돌았다."
+   },
+   {
+    "line": 7,
+    "state": "출력: Tnkokdj",
+    "explain": "T와 뽑은 여섯 글자가 이어져 나온다."
+   }
+  ],
+  "trap": "번호는 0부터 세므로 t[2]는 둘째 글자가 아니라 셋째 글자다. 둘째 글자를 뽑으면 Taoeone가 되어 틀린다. 그리고 code는 빈 문자열이 아니라 \"T\"에서 시작하므로 답의 첫 글자는 T다. 대문자와 소문자도 그대로 써야 한다.",
+  "order": 167,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-1",
+  "verified": "auto"
+ },
+ {
+  "id": "P38",
+  "topic": "py-slice",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "슬라이스로 부분 문자열 세기",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "def hits(text, key):\n    n = 0\n    for i in range(len(text)):\n        part = text[i:i + len(key)]\n        if part == key:\n            n += 1\n    return n\n\ns = \"nanananab\"\na = \"na\"\nb = \"nan\"\nprint(f\"na{hits(s, a)}nan{hits(s, b)}\")",
+  "answer": [
+   "na4nan3"
+  ],
+  "concept": "슬라이스 text[i:j] 는 i번 글자부터 j번 바로 앞 글자까지 잘라 낸다. 끝이 문자열 길이를 넘어가도 오류가 나지 않고 있는 데까지만 잘린다. range(len(text)) 는 0부터 마지막 칸 번호까지 차례로 내놓는다. f\"...\" 는 f-문자열이라고 하며, 중괄호 안의 식을 계산한 값이 그 자리에 들어가고 중괄호 밖의 글자는 그대로 출력된다.",
+  "steps": [
+   {
+    "line": 9,
+    "state": "s = \"nanananab\" (칸 번호 0~8)",
+    "explain": "n은 0, 2, 4, 6번 칸에 있다."
+   },
+   {
+    "line": 4,
+    "state": "key = \"na\": 시작 칸마다 두 글자씩 자름",
+    "explain": "na, an, na, an, na, an, na, ab, b 순서로 잘린다."
+   },
+   {
+    "line": 6,
+    "state": "\"na\"와 같은 곳: 0, 2, 4, 6번 칸 → 4",
+    "explain": "같을 때마다 1씩 센다."
+   },
+   {
+    "line": 4,
+    "state": "key = \"nan\": 시작 칸마다 세 글자씩 자름",
+    "explain": "nan, ana, nan, ana, nan, ana, nab, ab, b 순서로 잘린다."
+   },
+   {
+    "line": 6,
+    "state": "\"nan\"과 같은 곳: 0, 2, 4번 칸 → 3",
+    "explain": "0~2번, 2~4번, 4~6번처럼 서로 겹쳐도 각각 센다. 6번 칸에서는 nab라 다르다."
+   },
+   {
+    "line": 12,
+    "state": "출력: na4nan3",
+    "explain": "중괄호 밖의 na, nan은 그대로 나오고 중괄호 자리에 4와 3이 들어간다."
+   }
+  ],
+  "trap": "\"nan\"을 겹치지 않게 세면 1이나 2가 나온다. 이 코드는 시작 칸을 한 칸씩 옮기며 비교하므로 겹친 것도 모두 세어 3이다. 출력에는 공백이 없다. na4nan3 을 붙여 써야 한다.",
+  "order": 188,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-2",
+  "verified": "auto"
+ },
+ {
+  "id": "P43",
+  "topic": "py-slice",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "양 끝부터 맞바꾼 리스트와 간격 슬라이스",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "def flip(a):\n    for i in range(len(a) // 2):\n        a[i], a[-i - 1] = a[-i - 1], a[i]\n\nnums = [3, 8, 1, 6, 4, 9, 2]\nflip(nums)\nprint(sum(nums[::3]) - sum(nums[1::2]))",
+  "answer": [
+   "-12"
+  ],
+  "concept": "리스트를 함수에 넘기면 복사본이 아니라 같은 리스트가 넘어가므로, 함수 안에서 칸을 바꾸면 바깥 리스트도 바뀐다. 음수 인덱스는 뒤에서부터 센다. a[-1] 이 마지막 칸이다. 'x, y = y, x' 는 두 값을 맞바꾼다. // 는 나눗셈의 몫만 구한다. 슬라이스 [시작:끝:간격] 에서 nums[::3] 은 0번부터 3칸마다, nums[1::2] 는 1번부터 2칸마다 꺼낸다. sum 은 합을 구한다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "len(a) // 2 = 7 // 2 = 3 → i = 0, 1, 2",
+    "explain": "몫만 구하므로 세 번 반복한다."
+   },
+   {
+    "line": 3,
+    "state": "i=0: a[0] ↔ a[-1] → [2, 8, 1, 6, 4, 9, 3]",
+    "explain": "첫 칸과 마지막 칸을 맞바꾼다."
+   },
+   {
+    "line": 3,
+    "state": "i=1: a[1] ↔ a[-2] → [2, 9, 1, 6, 4, 8, 3]",
+    "explain": "앞에서 둘째와 뒤에서 둘째를 맞바꾼다."
+   },
+   {
+    "line": 3,
+    "state": "i=2: a[2] ↔ a[-3] → [2, 9, 4, 6, 1, 8, 3]",
+    "explain": "가운데 6은 짝이 없어 그대로다. 리스트가 뒤집혔다."
+   },
+   {
+    "line": 7,
+    "state": "nums[::3] = [2, 6, 3] → 합 11",
+    "explain": "0번, 3번, 6번 칸이다."
+   },
+   {
+    "line": 7,
+    "state": "nums[1::2] = [9, 6, 8] → 합 23",
+    "explain": "1번, 3번, 5번 칸이다."
+   },
+   {
+    "line": 7,
+    "state": "11 - 23 → 출력: -12",
+    "explain": "앞의 합에서 뒤의 합을 뺀다."
+   }
+  ],
+  "trap": "슬라이스를 뒤집기 전의 리스트에서 꺼내면 틀린다. flip이 nums 자체를 바꿔 놓았다. 또 [::3] 과 [1::2] 는 시작 위치와 간격이 모두 다르다. 3번 칸의 6은 양쪽에 다 들어간다. 결과가 음수인 것도 그대로 적는다.",
+  "order": 207,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-3",
   "verified": "auto"
  },
  {
@@ -3346,6 +6168,130 @@ window.PROBLEMS = [
   "verified": "auto"
  },
  {
+  "id": "P23",
+  "topic": "py-dict",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "딕셔너리 값으로 만든 집합의 교집합",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "nums = [2, 3, 4, 5]\nplus = {n: n + 3 for n in nums}\nseen = set(plus.values())\n\nnums[0] = 40\nplus[4] = 5\nseen.add(40)\n\nboth = seen & set(plus.values())\nprint(len(both), len(plus))",
+  "answer": [
+   "3 4"
+  ],
+  "concept": "딕셔너리는 키와 값을 짝지어 담는 자료형이다. {n: n + 3 for n in nums} 는 nums의 값을 하나씩 꺼내 키는 n, 값은 n + 3 인 짝을 만드는 식으로, 딕셔너리 컴프리헨션이라고 한다. values() 는 값들만 꺼낸다. 집합(set)은 같은 값을 하나만 담는 자료형이고, & 는 두 집합에 모두 들어 있는 값만 남기는 교집합이다. set(...) 으로 만든 집합은 그때의 값을 따로 담은 것이라, 나중에 리스트나 딕셔너리를 바꿔도 따라 바뀌지 않는다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "plus = {2: 5, 3: 6, 4: 7, 5: 8}",
+    "explain": "nums의 네 값으로 짝 네 개를 만든다."
+   },
+   {
+    "line": 3,
+    "state": "seen = {5, 6, 7, 8}",
+    "explain": "그때의 값들로 집합을 만든다."
+   },
+   {
+    "line": 5,
+    "state": "nums = [40, 3, 4, 5] / plus는 그대로",
+    "explain": "리스트만 바뀐다. 이미 만들어진 딕셔너리에는 영향이 없다."
+   },
+   {
+    "line": 6,
+    "state": "plus = {2: 5, 3: 6, 4: 5, 5: 8}",
+    "explain": "키 4는 이미 있으므로 값만 7에서 5로 바뀐다. 짝의 수는 4개 그대로다."
+   },
+   {
+    "line": 7,
+    "state": "seen = {5, 6, 7, 8, 40}",
+    "explain": "집합에 40을 넣는다."
+   },
+   {
+    "line": 9,
+    "state": "set(plus.values()) = {5, 6, 8}",
+    "explain": "값 5가 두 번 있지만 집합에는 하나만 들어간다."
+   },
+   {
+    "line": 9,
+    "state": "both = {5, 6, 8}",
+    "explain": "양쪽에 모두 있는 값이다. 7과 40은 오른쪽 집합에 없다."
+   },
+   {
+    "line": 10,
+    "state": "출력: 3 4",
+    "explain": "both의 원소 수와 plus의 짝 수를 공백으로 띄워 출력한다."
+   }
+  ],
+  "trap": "nums[0] = 40 은 딕셔너리를 바꾸지 않는다. plus는 만들 때 값을 이미 가져갔기 때문이다. 그래서 40은 교집합에 들어가지 않는다. 또 plus[4] = 5 뒤에는 값 5가 두 개지만 집합으로 바꾸면 하나가 되어, 오른쪽 집합은 네 개가 아니라 {5, 6, 8} 세 개다. 7은 seen에 남아 있지만 딕셔너리에서는 사라졌다.",
+  "order": 128,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-2",
+  "verified": "auto"
+ },
+ {
+  "id": "P28",
+  "topic": "py-dict",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "enumerate로 딕셔너리에 튜플 넣기",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "rows = [[4, 8, 6], [10], [7, 3, 5, 9], [2, 2]]\ninfo = {}\nfor i, r in enumerate(rows, 1):\n    info[i] = (len(r), sum(r))\nprint(info)",
+  "answer": [
+   "{1: (3, 18), 2: (1, 10), 3: (4, 24), 4: (2, 4)}",
+   "{1:(3,18),2:(1,10),3:(4,24),4:(2,4)}"
+  ],
+  "concept": "딕셔너리는 키와 값을 짝지어 담는 자료형이고 {키: 값} 모양으로 출력된다. 튜플은 여러 값을 소괄호로 묶은 것이다. enumerate(목록, 1) 은 목록의 항목을 하나씩 꺼내면서 1부터 시작하는 번호를 함께 준다. 시작 번호를 쓰지 않으면 0부터다. len 은 항목의 수, sum 은 항목의 합이다. info[i] = 값 은 키 i에 값을 넣는다.",
+  "steps": [
+   {
+    "line": 1,
+    "state": "rows: 리스트 네 개가 든 리스트",
+    "explain": "안쪽 리스트의 길이가 서로 다르다."
+   },
+   {
+    "line": 3,
+    "state": "i = 1, r = [4, 8, 6]",
+    "explain": "번호는 1부터 시작한다."
+   },
+   {
+    "line": 4,
+    "state": "info[1] = (3, 18)",
+    "explain": "항목이 3개, 합이 18이다. 길이가 먼저, 합이 나중이다."
+   },
+   {
+    "line": 4,
+    "state": "info[2] = (1, 10)",
+    "explain": "[10] 은 항목 1개, 합 10이다."
+   },
+   {
+    "line": 4,
+    "state": "info[3] = (4, 24)",
+    "explain": "7 + 3 + 5 + 9 = 24 이다."
+   },
+   {
+    "line": 4,
+    "state": "info[4] = (2, 4)",
+    "explain": "2 + 2 = 4 이다."
+   },
+   {
+    "line": 5,
+    "state": "출력: {1: (3, 18), 2: (1, 10), 3: (4, 24), 4: (2, 4)}",
+    "explain": "콜론과 쉼표 뒤에 공백이 한 칸씩 들어간다. 넣은 순서대로 출력된다."
+   }
+  ],
+  "trap": "enumerate(rows, 1) 이라 키는 0이 아니라 1부터 시작한다. 튜플 안은 (합, 길이)가 아니라 코드에 적힌 대로 (길이, 합) 순서다. 출력은 중괄호, 콜론, 소괄호까지 그대로 적어야 한다.",
+  "order": 147,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-3",
+  "verified": "auto"
+ },
+ {
   "id": "P7",
   "topic": "py-func",
   "lang": "Python",
@@ -3610,6 +6556,119 @@ window.PROBLEMS = [
   "set": null,
   "dbms": null,
   "exam": "2026-3",
+  "verified": "auto"
+ },
+ {
+  "id": "P18",
+  "topic": "py-func",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "리스트로 만든 트리에서 짝수 층의 합",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "class Node:\n    def __init__(self, val):\n        self.val = val\n        self.kids = []\n\ndef build(data):\n    nodes = [Node(v) for v in data]\n    for i in range(1, len(data)):\n        nodes[(i - 1) // 2].kids.append(nodes[i])\n    return nodes[0]\n\ndef total(node, depth=0):\n    s = node.val if depth % 2 == 0 else 0\n    for k in node.kids:\n        s += total(k, depth + 1)\n    return s\n\nroot = build([4, 7, 2, 9, 1, 6, 3, 8])\nprint(total(root))",
+  "answer": [
+   "23"
+  ],
+  "concept": "클래스는 값과 기능을 묶은 틀이고, Node(v) 처럼 부르면 그 틀로 객체가 하나 만들어진다. __init__ 은 객체가 만들어질 때 자동으로 실행되어 self.val 같은 값을 넣어 준다. 트리는 한 칸(노드) 아래에 자식 노드들이 가지처럼 달린 자료구조이고, 맨 위의 노드를 루트라고 한다. 리스트의 i번째 값을 (i - 1) // 2 번째 값의 자식으로 달면 위에서부터 한 층씩, 왼쪽부터 차례로 채운 트리가 된다. // 는 나눈 몫만 남기는 연산이다. '값1 if 조건 else 값2' 는 조건이 참이면 값1, 거짓이면 값2가 된다.",
+  "steps": [
+   {
+    "line": 7,
+    "state": "노드 8개: 4, 7, 2, 9, 1, 6, 3, 8",
+    "explain": "리스트의 값마다 노드를 하나씩 만든다. 번호는 0부터 7까지다."
+   },
+   {
+    "line": 9,
+    "state": "i = 1, 2 → 부모 0번(4) / i = 3, 4 → 부모 1번(7) / i = 5, 6 → 부모 2번(2)",
+    "explain": "(i - 1) // 2 가 부모의 번호다."
+   },
+   {
+    "line": 9,
+    "state": "i = 7 → 부모 3번(9)",
+    "explain": "(7 - 1) // 2 = 3 이므로 8은 9의 자식이다."
+   },
+   {
+    "line": 10,
+    "state": "0층: 4 / 1층: 7, 2 / 2층: 9, 1, 6, 3 / 3층: 8",
+    "explain": "루트인 0번 노드를 돌려준다."
+   },
+   {
+    "line": 13,
+    "state": "0층(짝수): 4를 더함, 1층(홀수): 0",
+    "explain": "depth를 2로 나눈 나머지가 0인 층만 값을 더한다."
+   },
+   {
+    "line": 15,
+    "state": "2층(짝수): 9 + 1 + 6 + 3 = 19, 3층(홀수): 0",
+    "explain": "자식으로 내려갈 때마다 depth가 1씩 커진다."
+   },
+   {
+    "line": 19,
+    "state": "4 + 19 = 23 → 출력: 23",
+    "explain": "짝수 층에 있는 값만 모두 더한 것이다."
+   }
+  ],
+  "trap": "모든 값을 더한 40이 아니다. 루트가 있는 층은 1층이 아니라 0층이고, 0은 짝수이므로 루트의 값 4도 더해진다. 마지막 값 8은 3층(홀수)이라 빠진다. 층을 틀리지 않으려면 트리를 먼저 그려 본다.",
+  "order": 108,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2025-1",
+  "verified": "auto"
+ },
+ {
+  "id": "P44",
+  "topic": "py-func",
+  "lang": "Python",
+  "level": 3,
+  "kind": "output",
+  "title": "type으로 값의 종류 가리기",
+  "question": "다음 Python 프로그램을 실행했을 때 출력되는 결과를 쓰시오.",
+  "code": "def weigh(v):\n    if type(v) == type(\"\"):\n        return len(v)\n    elif type(v) == type(0):\n        return v // 10\n    else:\n        return 7\n\na = \"3.14\"\nb = 3.14\nc = [3, 14]\nd = 314\nprint(weigh(a) + weigh(b) + weigh(c) + weigh(d))",
+  "answer": [
+   "49"
+  ],
+  "concept": "type(값) 은 그 값의 종류(자료형)를 알려 준다. type(\"\") 은 문자열(str), type(0) 은 정수(int)다. 따옴표로 감싼 값은 안에 숫자가 들어 있어도 문자열이다. 소수점이 있는 수는 실수(float)로, 정수와 다른 종류다. len(문자열) 은 글자 수이며 점도 한 글자로 센다. // 는 나눗셈의 몫만 구한다.",
+  "steps": [
+   {
+    "line": 9,
+    "state": "a: 문자열, b: 실수, c: 리스트, d: 정수",
+    "explain": "네 값의 종류가 모두 다르다."
+   },
+   {
+    "line": 3,
+    "state": "weigh(a): 문자열 → len(\"3.14\") = 4",
+    "explain": "3, 점, 1, 4 네 글자다."
+   },
+   {
+    "line": 7,
+    "state": "weigh(b): 실수 → 문자열도 정수도 아님 → 7",
+    "explain": "3.14는 float 이라 두 조건 모두 거짓이다."
+   },
+   {
+    "line": 7,
+    "state": "weigh(c): 리스트 → 7",
+    "explain": "리스트도 두 조건에 맞지 않는다."
+   },
+   {
+    "line": 5,
+    "state": "weigh(d): 정수 → 314 // 10 = 31",
+    "explain": "몫만 구한다."
+   },
+   {
+    "line": 13,
+    "state": "4 + 7 + 7 + 31 → 출력: 49",
+    "explain": "네 반환값을 더한다."
+   }
+  ],
+  "trap": "\"3.14\" 를 수로 보면 틀린다. 따옴표 안에 있으므로 문자열이고 길이는 점을 포함해 4다. 3.14는 수이지만 정수가 아니므로 type(0) 과 같지 않아 else 로 간다. 리스트 c에 len 을 써서 2라고 하지 않도록 한다. len 은 문자열일 때만 쓴다.",
+  "order": 208,
+  "expected": null,
+  "setup": null,
+  "set": null,
+  "dbms": null,
+  "exam": "2024-3",
   "verified": "auto"
  },
  {
@@ -4001,6 +7060,289 @@ window.PROBLEMS = [
       "bag",
       "Seoul",
       9
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S26",
+  "topic": "sql-agg",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "한 열만 꺼내고 같은 값 줄이기",
+  "question": "crew 테이블에서 한 열만 골라 같은 값을 하나로 줄인 결과를 구하려고 한다. 이렇게 열을 골라내는 연산을 관계대수에서는 프로젝트(기호 π)라고 하며, π rank (crew) 처럼 쓴다. 이것을 SQL로 쓰고 정렬을 붙이면 아래와 같다. 이 SQL문의 실행 결과를 한 줄에 한 행씩 쓰시오.\n\ncrew(cid, name, rank)\n1 Han chief\n2 Seo staff\n3 Yoon manager\n4 Moon staff\n5 Baek chief\n6 Kang staff\n7 Ryu senior",
+  "code": "SELECT DISTINCT rank\nFROM crew\nORDER BY rank;",
+  "answer": [
+   "chief\nmanager\nsenior\nstaff"
+  ],
+  "concept": "관계대수는 표에서 원하는 자료를 얻는 연산을 기호로 적는 방법이다. 그중 프로젝트(π)는 표에서 지정한 열만 골라내는 연산이고, 결과에서 같은 행은 하나만 남는다. SQL에서는 SELECT 뒤에 열 이름을 써서 열을 고르고, DISTINCT를 붙여 값이 같은 행을 하나로 줄인다. ORDER BY는 결과를 정렬하며, 방향을 쓰지 않으면 작은 값부터(오름차순)다. 문자는 알파벳 순서로 비교한다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "crew: 7행",
+    "explain": "crew 테이블의 일곱 행에서 시작한다."
+   },
+   {
+    "line": 1,
+    "state": "rank: chief, staff, manager, staff, chief, staff, senior",
+    "explain": "rank 열만 꺼낸다. 아직 일곱 개다."
+   },
+   {
+    "line": 1,
+    "state": "chief, staff, manager, senior",
+    "explain": "DISTINCT가 같은 값을 하나로 줄인다. staff 세 개와 chief 두 개가 하나씩만 남아 네 행이 된다."
+   },
+   {
+    "line": 3,
+    "state": "결과: chief\nmanager\nsenior\nstaff",
+    "explain": "알파벳 순서로 정렬한다."
+   }
+  ],
+  "trap": "일곱 행을 모두 쓰면 틀린다. 열을 골라낸 뒤 같은 값은 하나만 남으므로 결과는 네 행이다. 한 번만 나온 값(manager, senior)만 남기는 것도 아니다. 여러 번 나온 chief와 staff도 한 번씩은 나온다.",
+  "order": 129,
+  "expected": null,
+  "setup": "CREATE TABLE crew (cid INTEGER, name TEXT, rank TEXT);\nINSERT INTO crew VALUES (1,'Han','chief'),(2,'Seo','staff'),(3,'Yoon','manager'),(4,'Moon','staff'),(5,'Baek','chief'),(6,'Kang','staff'),(7,'Ryu','senior');",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2025-2",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "crew",
+    "columns": [
+     "cid",
+     "name",
+     "rank"
+    ],
+    "rows": [
+     [
+      1,
+      "Han",
+      "chief"
+     ],
+     [
+      2,
+      "Seo",
+      "staff"
+     ],
+     [
+      3,
+      "Yoon",
+      "manager"
+     ],
+     [
+      4,
+      "Moon",
+      "staff"
+     ],
+     [
+      5,
+      "Baek",
+      "chief"
+     ],
+     [
+      6,
+      "Kang",
+      "staff"
+     ],
+     [
+      7,
+      "Ryu",
+      "senior"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S32",
+  "topic": "sql-agg",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "NULL이 있는 열의 COUNT와 IN, OR",
+  "question": "lend 테이블에 다음 SQL문을 실행했을 때 출력되는 결과를 쓰시오.\n\nlend(lid, days, fee)\n1 3 500\n2 NULL 800\n3 5 NULL\n4 7 800\n5 NULL NULL\n6 5 300\n7 2 1000",
+  "code": "SELECT COUNT(fee)\nFROM lend\nWHERE days IN (5, 7) OR fee IN (800, 1000);",
+  "answer": [
+   "4"
+  ],
+  "concept": "NULL은 값이 없다는 표시다. IN (값들) 은 열의 값이 괄호 안의 값 중 하나와 같으면 참이다. 열이 NULL이면 무엇과도 같다고 할 수 없어 참이 되지 않는다. OR는 한쪽만 참이어도 참이다. COUNT(*) 는 행의 수를 세지만, COUNT(열) 은 그 열이 NULL이 아닌 행만 센다. WHERE로 행을 먼저 고르고, 그 다음에 COUNT를 한다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "lend: 일곱 행",
+    "explain": "days와 fee에 NULL이 섞여 있다."
+   },
+   {
+    "line": 3,
+    "state": "days IN (5, 7): 3번, 4번, 6번",
+    "explain": "2번과 5번은 days가 NULL이라 참이 아니다."
+   },
+   {
+    "line": 3,
+    "state": "fee IN (800, 1000): 2번, 4번, 7번",
+    "explain": "3번과 5번은 fee가 NULL이라 참이 아니다."
+   },
+   {
+    "line": 3,
+    "state": "OR로 남는 행: 2번, 3번, 4번, 6번, 7번 → 5행",
+    "explain": "한쪽만 참이어도 남는다. 1번과 5번은 양쪽 다 참이 아니다."
+   },
+   {
+    "line": 1,
+    "state": "fee: 800, NULL, 800, 300, 1000",
+    "explain": "남은 다섯 행의 fee다. 3번의 fee가 NULL이다."
+   },
+   {
+    "line": 1,
+    "state": "NULL을 빼고 센다 → 결과: 4",
+    "explain": "COUNT(fee) 는 fee가 NULL이 아닌 행만 센다."
+   }
+  ],
+  "trap": "남은 행은 5개지만 답은 5가 아니다. COUNT(fee) 는 fee가 NULL인 3번 행을 세지 않는다. 반대로 2번 행은 days가 NULL이어도 fee가 800이라 OR 조건이 참이 되어 남는다. NULL이 있다고 행을 무조건 빼면 안 된다.",
+  "order": 149,
+  "expected": null,
+  "setup": "CREATE TABLE lend (lid INTEGER, days INTEGER, fee INTEGER);\nINSERT INTO lend VALUES (1,3,500),(2,NULL,800),(3,5,NULL),(4,7,800),(5,NULL,NULL),(6,5,300),(7,2,1000);",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2025-3",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "lend",
+    "columns": [
+     "lid",
+     "days",
+     "fee"
+    ],
+    "rows": [
+     [
+      1,
+      3,
+      500
+     ],
+     [
+      2,
+      "NULL",
+      800
+     ],
+     [
+      3,
+      5,
+      "NULL"
+     ],
+     [
+      4,
+      7,
+      800
+     ],
+     [
+      5,
+      "NULL",
+      "NULL"
+     ],
+     [
+      6,
+      5,
+      300
+     ],
+     [
+      7,
+      2,
+      1000
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S37",
+  "topic": "sql-agg",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "AND와 OR가 섞인 조건의 행 수",
+  "question": "staff 테이블이 아래와 같을 때, 다음 SQL문의 실행 결과를 쓰시오.",
+  "code": "SELECT COUNT(*)\nFROM staff\nWHERE sno > 300\n  AND pay >= 4000 OR sno = 100;",
+  "answer": [
+   "3"
+  ],
+  "concept": "WHERE는 조건이 참인 행만 남긴다. AND는 양쪽이 모두 참일 때, OR는 한쪽이라도 참일 때 참이다. 한 조건 안에 AND와 OR가 함께 있으면 괄호가 없어도 AND를 먼저 묶어서 계산한다. 그래서 이 조건은 '(sno > 300 AND pay >= 4000) OR sno = 100' 과 같다. COUNT(*)는 남은 행의 수를 세는 집계 함수(여러 행을 값 하나로 줄이는 함수)다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "staff: (100, 2500), (200, 4500), (300, 5000), (400, 3800), (500, 4200), (600, 4000)",
+    "explain": "sno와 pay만 적은 여섯 행이다."
+   },
+   {
+    "line": 4,
+    "state": "조건: (sno > 300 AND pay >= 4000) OR sno = 100",
+    "explain": "AND를 먼저 묶는다."
+   },
+   {
+    "line": 3,
+    "state": "sno > 300 AND pay >= 4000: 500(4200), 600(4000)",
+    "explain": "400은 pay가 3800이라 빠진다. 4000은 >= 4000에 들어간다."
+   },
+   {
+    "line": 4,
+    "state": "OR sno = 100: 100 추가 → 100, 500, 600",
+    "explain": "100번은 pay가 2500이지만 OR 쪽 조건만으로 참이 된다."
+   },
+   {
+    "line": 1,
+    "state": "결과: 3",
+    "explain": "남은 행은 3개다."
+   }
+  ],
+  "trap": "줄바꿈 모양 때문에 'sno > 300 AND (pay >= 4000 OR sno = 100)' 으로 읽으면 2가 나온다. 틀린 답이다. 줄을 어떻게 나누든 AND가 OR보다 먼저 묶인다. 그래서 sno가 100인 행은 pay가 낮아도 세어진다. 200번과 300번은 pay가 높지만 sno > 300이 아니라서 빠진다.",
+  "order": 169,
+  "expected": null,
+  "setup": "CREATE TABLE staff (sno INTEGER, sname TEXT, pay INTEGER);\nINSERT INTO staff VALUES (100,'Kang',2500),(200,'Moon',4500),(300,'Ryu',5000),(400,'Shin',3800),(500,'Jang',4200),(600,'Oh',4000);",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2024-1",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "sno",
+     "sname",
+     "pay"
+    ],
+    "rows": [
+     [
+      100,
+      "Kang",
+      2500
+     ],
+     [
+      200,
+      "Moon",
+      4500
+     ],
+     [
+      300,
+      "Ryu",
+      5000
+     ],
+     [
+      400,
+      "Shin",
+      3800
+     ],
+     [
+      500,
+      "Jang",
+      4200
+     ],
+     [
+      600,
+      "Oh",
+      4000
      ]
     ]
    }
@@ -4726,6 +8068,202 @@ window.PROBLEMS = [
   ]
  },
  {
+  "id": "S21",
+  "topic": "sql-join",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "FROM에 테이블 두 개를 쓴 조인",
+  "question": "member, point 테이블이 아래와 같을 때, 다음 SQL문의 실행 결과를 쓰시오. 한 행을 한 줄에 쓰고 열은 공백으로 구분한다.",
+  "code": "SELECT mname, score\nFROM member, point\nWHERE member.mid = point.mid AND score >= 700\nORDER BY score DESC;",
+  "answer": [
+   "Kang 950\nShin 700"
+  ],
+  "concept": "조인은 두 테이블의 행을 짝지어 하나의 결과로 만드는 것이다. FROM 뒤에 테이블 두 개를 쉼표로 나열하면 두 테이블의 행을 짝지을 수 있는 모든 경우가 만들어진다. 그중에서 WHERE의 member.mid = point.mid 조건이 번호가 같은 짝만 남긴다. AND는 앞뒤 조건이 모두 참인 행만 남긴다. ORDER BY score DESC 는 score가 큰 것부터 차례로 늘어놓는다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "member 4행 × point 5행 = 20가지 짝",
+    "explain": "두 테이블의 행을 짝지을 수 있는 모든 경우다."
+   },
+   {
+    "line": 3,
+    "state": "Kang-950, Oh-300, Shin-700, Shin-650",
+    "explain": "mid가 같은 짝만 남는다. member의 Baek(4)은 point에 없고, point의 mid 7은 member에 없어 빠진다."
+   },
+   {
+    "line": 3,
+    "state": "Kang-950, Shin-700",
+    "explain": "700 이상만 남는다. 700은 포함된다."
+   },
+   {
+    "line": 1,
+    "state": "열: mname, score",
+    "explain": "이름과 점수만 꺼낸다."
+   },
+   {
+    "line": 4,
+    "state": "Kang 950\nShin 700",
+    "explain": "점수가 큰 행부터 나온다."
+   }
+  ],
+  "trap": "point에서 점수가 가장 높은 990점 행은 mid가 7인데, member에 7번 회원이 없어 짝을 이루지 못하고 빠진다. 점수만 보고 세 행이라고 답하면 틀린다. Shin은 point에 두 행이 있지만 650은 조건에 맞지 않아 700인 행만 남는다.",
+  "order": 109,
+  "expected": null,
+  "setup": "CREATE TABLE member (mid INTEGER, mname TEXT);\nINSERT INTO member VALUES (1,'Kang'),(2,'Oh'),(3,'Shin'),(4,'Baek');\nCREATE TABLE point (mid INTEGER, score INTEGER);\nINSERT INTO point VALUES (1,950),(2,300),(3,700),(3,650),(7,990);",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2025-1",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "member",
+    "columns": [
+     "mid",
+     "mname"
+    ],
+    "rows": [
+     [
+      1,
+      "Kang"
+     ],
+     [
+      2,
+      "Oh"
+     ],
+     [
+      3,
+      "Shin"
+     ],
+     [
+      4,
+      "Baek"
+     ]
+    ]
+   },
+   {
+    "name": "point",
+    "columns": [
+     "mid",
+     "score"
+    ],
+    "rows": [
+     [
+      1,
+      950
+     ],
+     [
+      2,
+      300
+     ],
+     [
+      3,
+      700
+     ],
+     [
+      3,
+      650
+     ],
+     [
+      7,
+      990
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S31",
+  "topic": "sql-join",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "CROSS JOIN과 LIKE 패턴",
+  "question": "city 테이블과 rule 테이블에 다음 SQL문을 실행했을 때 출력되는 결과를 쓰시오.\n\ncity(cname)\nSEOUL\nSUWON\nBUSAN\nSOKCHO\nDAEGU\n\nrule(pat)\nS%\n%O%\n_U%",
+  "code": "SELECT COUNT(*)\nFROM city CROSS JOIN rule\nWHERE cname LIKE pat;",
+  "answer": [
+   "8"
+  ],
+  "concept": "CROSS JOIN은 두 테이블의 행을 가능한 모든 짝으로 묶는다. 5행과 3행이면 15개의 짝이 생긴다. LIKE는 문자열이 어떤 모양(패턴)과 맞는지 검사한다. 패턴에서 % 는 0글자 이상의 아무 글자들을, _ 는 정확히 한 글자를 뜻한다. 여기서는 패턴이 rule 테이블의 pat 열에 들어 있어, 짝마다 도시 이름을 그 행의 패턴과 맞춰 본다. COUNT(*) 는 남은 행의 수다.",
+  "steps": [
+   {
+    "line": 2,
+    "state": "5행 × 3행 = 15개의 짝",
+    "explain": "도시 하나마다 패턴 세 개가 모두 붙는다."
+   },
+   {
+    "line": 3,
+    "state": "S% : SEOUL, SUWON, SOKCHO → 3",
+    "explain": "S로 시작하는 이름이다."
+   },
+   {
+    "line": 3,
+    "state": "%O% : SEOUL, SUWON, SOKCHO → 3",
+    "explain": "어디든 O가 들어 있는 이름이다. BUSAN과 DAEGU에는 O가 없다."
+   },
+   {
+    "line": 3,
+    "state": "_U% : SUWON, BUSAN → 2",
+    "explain": "둘째 글자가 U인 이름이다. SEOUL의 U는 넷째, DAEGU의 U는 다섯째 글자다."
+   },
+   {
+    "line": 1,
+    "state": "3 + 3 + 2 = 8 → 결과: 8",
+    "explain": "조건에 맞는 짝의 수를 센다."
+   }
+  ],
+  "trap": "도시의 수를 세는 것이 아니라 (도시, 패턴) 짝의 수를 센다. SUWON은 세 패턴에 모두 맞아 3번 세어진다. 겹친다고 빼면 안 된다. _ 는 정확히 한 글자이므로 _U% 는 'U가 들어 있는 이름'이 아니라 '둘째 글자가 U인 이름'이다.",
+  "order": 148,
+  "expected": null,
+  "setup": "CREATE TABLE city (cname TEXT);\nINSERT INTO city VALUES ('SEOUL'),('SUWON'),('BUSAN'),('SOKCHO'),('DAEGU');\nCREATE TABLE rule (pat TEXT);\nINSERT INTO rule VALUES ('S%'),('%O%'),('_U%');",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2025-3",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "city",
+    "columns": [
+     "cname"
+    ],
+    "rows": [
+     [
+      "SEOUL"
+     ],
+     [
+      "SUWON"
+     ],
+     [
+      "BUSAN"
+     ],
+     [
+      "SOKCHO"
+     ],
+     [
+      "DAEGU"
+     ]
+    ]
+   },
+   {
+    "name": "rule",
+    "columns": [
+     "pat"
+    ],
+    "rows": [
+     [
+      "S%"
+     ],
+     [
+      "%O%"
+     ],
+     [
+      "_U%"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "S6",
   "topic": "sql-sub",
   "lang": "SQL",
@@ -5246,6 +8784,243 @@ window.PROBLEMS = [
   ]
  },
  {
+  "id": "S36",
+  "topic": "sql-sub",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "IN과 서브쿼리로 고른 행",
+  "question": "goods 테이블과 maker 테이블이 아래와 같을 때, 다음 SQL문의 실행 결과를 한 줄에 한 행씩 쓰시오.",
+  "code": "SELECT gname\nFROM goods\nWHERE mcode IN (SELECT mcode\n                FROM maker\n                WHERE region = 'K');",
+  "answer": [
+   "lamp\nclock\nvase"
+  ],
+  "concept": "서브쿼리는 SQL문 안에 괄호로 넣은 또 하나의 SELECT문이다. 괄호 안이 먼저 실행되어 값의 목록을 만든다. '열 IN (목록)' 은 열의 값이 목록 안에 하나라도 있으면 참이다. 바깥 SELECT는 goods의 행을 하나씩 보면서 조건이 참인 행만 남긴다. 그래서 결과의 행 수는 goods의 행 수를 넘지 않는다.",
+  "steps": [
+   {
+    "line": 3,
+    "state": "maker에서 region = 'K': (1, m1), (3, m3), (4, m1), (5, m9)",
+    "explain": "괄호 안의 서브쿼리가 먼저 실행된다. m2는 region이 J라 빠진다."
+   },
+   {
+    "line": 3,
+    "state": "서브쿼리 결과 목록: m1, m3, m1, m9",
+    "explain": "m1이 두 번 들어 있지만 목록에 있는지만 따지므로 상관없다."
+   },
+   {
+    "line": 2,
+    "state": "goods: lamp m1, chair m2, clock m1, vase m3, desk m4",
+    "explain": "바깥 SELECT가 볼 다섯 행이다."
+   },
+   {
+    "line": 3,
+    "state": "lamp(m1) 참, chair(m2) 거짓, clock(m1) 참, vase(m3) 참, desk(m4) 거짓",
+    "explain": "mcode가 목록 안에 있는 행만 남는다."
+   },
+   {
+    "line": 1,
+    "state": "결과: lamp\nclock\nvase",
+    "explain": "남은 세 행의 gname을 출력한다."
+   }
+  ],
+  "trap": "조인처럼 생각해서 lamp와 clock이 두 번씩 나온다고 보면 틀린다. IN은 목록에 있는지 없는지만 보므로 maker에 m1이 두 번 있어도 goods의 한 행은 한 번만 나온다. 또 m9는 목록에 있지만 goods에 그런 상품이 없으므로 결과에 영향을 주지 않는다.",
+  "order": 168,
+  "expected": null,
+  "setup": "CREATE TABLE goods (gno INTEGER, gname TEXT, mcode TEXT);\nINSERT INTO goods VALUES (1,'lamp','m1'),(2,'chair','m2'),(3,'clock','m1'),(4,'vase','m3'),(5,'desk','m4');\nCREATE TABLE maker (mno INTEGER, mcode TEXT, region TEXT);\nINSERT INTO maker VALUES (1,'m1','K'),(2,'m2','J'),(3,'m3','K'),(4,'m1','K'),(5,'m9','K');",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2024-1",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "goods",
+    "columns": [
+     "gno",
+     "gname",
+     "mcode"
+    ],
+    "rows": [
+     [
+      1,
+      "lamp",
+      "m1"
+     ],
+     [
+      2,
+      "chair",
+      "m2"
+     ],
+     [
+      3,
+      "clock",
+      "m1"
+     ],
+     [
+      4,
+      "vase",
+      "m3"
+     ],
+     [
+      5,
+      "desk",
+      "m4"
+     ]
+    ]
+   },
+   {
+    "name": "maker",
+    "columns": [
+     "mno",
+     "mcode",
+     "region"
+    ],
+    "rows": [
+     [
+      1,
+      "m1",
+      "K"
+     ],
+     [
+      2,
+      "m2",
+      "J"
+     ],
+     [
+      3,
+      "m3",
+      "K"
+     ],
+     [
+      4,
+      "m1",
+      "K"
+     ],
+     [
+      5,
+      "m9",
+      "K"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S46",
+  "topic": "sql-sub",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "output",
+  "title": "겹친 서브쿼리와 조인한 행의 수",
+  "question": "member 테이블과 club 테이블이 아래와 같을 때, 다음 SQL문을 실행한 결과를 쓰시오.\n\nmember(mid, name, club_id)\n1 Kim 1\n2 Lee 2\n3 Park 1\n4 Choi 3\n5 Jung 3\n\nclub(club_id, cname)\n1 Chess\n2 Tennis\n3 Chess\n3 Music",
+  "code": "SELECT COUNT(*)\nFROM member m JOIN club c ON m.club_id = c.club_id\nWHERE c.cname IN (\n  SELECT cname FROM club\n  WHERE club_id IN (\n    SELECT club_id FROM member\n    GROUP BY club_id\n    HAVING COUNT(*) >= 2));",
+  "answer": [
+   "6"
+  ],
+  "concept": "서브쿼리는 SQL문 안에 괄호로 넣은 또 하나의 SELECT문이다. 겹쳐 있으면 가장 안쪽부터 계산한다. GROUP BY는 같은 값끼리 행을 묶고, HAVING은 묶음에 조건을 건다. IN (목록) 은 값이 목록 안에 있으면 참이다. JOIN ... ON 은 두 표에서 조건이 맞는 행끼리 짝을 지어 한 행으로 만든다. 한쪽 행에 맞는 상대 행이 둘이면 결과도 두 행이 된다. COUNT(*) 는 남은 행의 수다.",
+  "steps": [
+   {
+    "line": 8,
+    "state": "member의 club_id별 인원: 1 → 2명, 2 → 1명, 3 → 2명 → {1, 3}",
+    "explain": "가장 안쪽이다. 2명 이상인 club_id만 남는다."
+   },
+   {
+    "line": 5,
+    "state": "club에서 club_id가 1 또는 3인 행의 cname: Chess, Chess, Music",
+    "explain": "가운데 서브쿼리다. 목록은 Chess와 Music이다."
+   },
+   {
+    "line": 2,
+    "state": "조인: Kim-Chess, Park-Chess, Lee-Tennis",
+    "explain": "club_id 1과 2는 club에 한 행씩 있다."
+   },
+   {
+    "line": 2,
+    "state": "조인: Choi-Chess, Choi-Music, Jung-Chess, Jung-Music → 모두 7행",
+    "explain": "club_id 3은 club에 두 행이 있어 한 사람이 두 행이 된다."
+   },
+   {
+    "line": 3,
+    "state": "cname이 Chess 또는 Music인 행만 남김 → Lee-Tennis 제외",
+    "explain": "7행 중 1행이 빠진다."
+   },
+   {
+    "line": 1,
+    "state": "남은 행의 수 → 결과: 6",
+    "explain": "COUNT(*) 는 값 하나를 돌려준다."
+   }
+  ],
+  "trap": "회원이 5명이니 답이 5를 넘지 않는다고 생각하면 틀린다. club에 club_id 3이 두 행 있어서 Choi와 Jung은 조인 결과에 두 번씩 나온다. 또 안쪽 조건은 '2명 이상'이라 club_id 2(Tennis)만 빠진다.",
+  "order": 209,
+  "expected": null,
+  "setup": "CREATE TABLE member (mid INTEGER, name TEXT, club_id INTEGER);\nINSERT INTO member VALUES (1,'Kim',1),(2,'Lee',2),(3,'Park',1),(4,'Choi',3),(5,'Jung',3);\nCREATE TABLE club (club_id INTEGER, cname TEXT);\nINSERT INTO club VALUES (1,'Chess'),(2,'Tennis'),(3,'Chess'),(3,'Music');",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2024-3",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "member",
+    "columns": [
+     "mid",
+     "name",
+     "club_id"
+    ],
+    "rows": [
+     [
+      1,
+      "Kim",
+      1
+     ],
+     [
+      2,
+      "Lee",
+      2
+     ],
+     [
+      3,
+      "Park",
+      1
+     ],
+     [
+      4,
+      "Choi",
+      3
+     ],
+     [
+      5,
+      "Jung",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "club",
+    "columns": [
+     "club_id",
+     "cname"
+    ],
+    "rows": [
+     [
+      1,
+      "Chess"
+     ],
+     [
+      2,
+      "Tennis"
+     ],
+     [
+      3,
+      "Chess"
+     ],
+     [
+      3,
+      "Music"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "S7",
   "topic": "sql-ddl",
   "lang": "SQL",
@@ -5486,6 +9261,185 @@ window.PROBLEMS = [
   "dbms": "표준 SQL",
   "exam": "2026-2",
   "verified": "manual"
+ },
+ {
+  "id": "S41",
+  "topic": "sql-ddl",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "blank",
+  "title": "조회한 행을 다른 테이블에 넣기",
+  "question": "applicant(ano, name, city, age) 테이블에서 이름이 Sora인 사람을 찾아 staff(sno, name, age, team) 테이블에 team을 'dev'로 하여 추가하려고 한다. 빈칸에 들어갈 키워드를 쓰시오.",
+  "code": "INSERT INTO staff (sno, name, age, team)\n____ ano, name, age, 'dev' FROM applicant WHERE name = 'Sora';",
+  "answer": [
+   "SELECT"
+  ],
+  "concept": "INSERT는 테이블에 행을 추가하는 문장이다. 값을 직접 적어 넣을 때는 'INSERT INTO 테이블 (열들) VALUES (값들)' 로 쓴다. 다른 테이블에서 찾은 행을 넣을 때는 VALUES 대신 SELECT 문을 그대로 이어 쓴다. 이때 SELECT가 내놓는 값들이 INSERT의 열 목록에 순서대로 들어간다. 'dev' 처럼 테이블에 없는 고정된 값도 SELECT 목록에 적을 수 있다.",
+  "steps": [
+   {
+    "line": 1,
+    "state": "넣을 곳: staff의 sno, name, age, team",
+    "explain": "네 열에 차례로 값이 들어간다."
+   },
+   {
+    "line": 2,
+    "state": "FROM applicant WHERE name = 'Sora' → (503, Sora, Daegu, 24)",
+    "explain": "값을 직접 적지 않고 다른 테이블에서 찾아온다. FROM이 있으므로 앞에는 조회문이 와야 한다."
+   },
+   {
+    "line": 2,
+    "state": "빈칸 = SELECT",
+    "explain": "VALUES 뒤에는 괄호로 묶은 값이 오고 FROM을 쓸 수 없다."
+   },
+   {
+    "line": 2,
+    "state": "SELECT 결과: 503, Sora, 24, dev",
+    "explain": "ano, name, age와 고정된 값 'dev'가 나온다. city는 고르지 않았다."
+   },
+   {
+    "line": 1,
+    "state": "staff: 101 Duri 35 sales / 503 Sora 24 dev",
+    "explain": "조회한 한 행이 staff에 추가되어 두 행이 된다."
+   }
+  ],
+  "trap": "INSERT라고 해서 무조건 VALUES를 쓰면 틀린다. 뒤에 'FROM 테이블 WHERE 조건'이 이어지면 조회한 결과를 넣는 것이므로 SELECT다. 값을 괄호 안에 직접 적은 경우에만 VALUES를 쓴다.",
+  "order": 189,
+  "expected": "101 Duri 35 sales\n503 Sora 24 dev",
+  "setup": "CREATE TABLE applicant (ano INTEGER PRIMARY KEY, name TEXT, city TEXT, age INTEGER);\nCREATE TABLE staff (sno INTEGER PRIMARY KEY, name TEXT, age INTEGER, team TEXT);\nINSERT INTO applicant VALUES (501,'Mina','Busan',27),(502,'Jiho','Seoul',31),(503,'Sora','Daegu',24);\nINSERT INTO staff VALUES (101,'Duri',35,'sales');",
+  "check": "SELECT sno, name, age, team FROM staff ORDER BY sno",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2024-2",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "applicant",
+    "columns": [
+     "ano",
+     "name",
+     "city",
+     "age"
+    ],
+    "rows": [
+     [
+      501,
+      "Mina",
+      "Busan",
+      27
+     ],
+     [
+      502,
+      "Jiho",
+      "Seoul",
+      31
+     ],
+     [
+      503,
+      "Sora",
+      "Daegu",
+      24
+     ]
+    ]
+   },
+   {
+    "name": "staff",
+    "columns": [
+     "sno",
+     "name",
+     "age",
+     "team"
+    ],
+    "rows": [
+     [
+      101,
+      "Duri",
+      35,
+      "sales"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S42",
+  "topic": "sql-ddl",
+  "lang": "SQL",
+  "level": 3,
+  "kind": "blank",
+  "title": "UPDATE에서 바꿀 값을 적는 절",
+  "question": "staff(sno, name, age, team) 테이블에서 sno가 102인 직원이 퇴사하여 team 값을 'left'로 바꾸려고 한다. 빈칸에 들어갈 키워드를 쓰시오.",
+  "code": "UPDATE staff\n____ team = 'left'\nWHERE sno = 102;",
+  "answer": [
+   "SET"
+  ],
+  "concept": "UPDATE는 이미 있는 행의 값을 바꾸는 문장이다. 'UPDATE 테이블 SET 열 = 새 값 WHERE 조건' 순서로 쓴다. SET 뒤에는 어느 열을 무슨 값으로 바꿀지 적고, WHERE 뒤에는 어느 행을 바꿀지 적는다. WHERE를 빼면 테이블의 모든 행이 바뀐다.",
+  "steps": [
+   {
+    "line": 1,
+    "state": "바꿀 테이블: staff (3행)",
+    "explain": "UPDATE 바로 뒤에는 테이블 이름이 온다. FROM은 쓰지 않는다."
+   },
+   {
+    "line": 2,
+    "state": "빈칸 뒤: team = 'left'",
+    "explain": "'열 = 새 값' 모양이다. 이것을 이끄는 키워드가 빈칸이다."
+   },
+   {
+    "line": 2,
+    "state": "빈칸 = SET",
+    "explain": "바꿀 열과 값은 SET 뒤에 적는다."
+   },
+   {
+    "line": 3,
+    "state": "대상 행: (102, Hana, 29, dev)",
+    "explain": "조건에 맞는 한 행만 바뀐다."
+   },
+   {
+    "line": 3,
+    "state": "staff: 101 Duri 35 sales / 102 Hana 29 left / 103 Sora 24 dev",
+    "explain": "102번의 team만 left가 되고 나머지 두 행은 그대로다."
+   }
+  ],
+  "trap": "값을 넣는다고 VALUES를 쓰거나, 조건처럼 보인다고 WHERE를 쓰면 틀린다. UPDATE에서 새 값을 정하는 절은 SET 하나뿐이다. INSERT는 VALUES, UPDATE는 SET, DELETE는 FROM과 짝을 이룬다.",
+  "order": 190,
+  "expected": "101 Duri 35 sales\n102 Hana 29 left\n103 Sora 24 dev",
+  "setup": "CREATE TABLE staff (sno INTEGER PRIMARY KEY, name TEXT, age INTEGER, team TEXT);\nINSERT INTO staff VALUES (101,'Duri',35,'sales'),(102,'Hana',29,'dev'),(103,'Sora',24,'dev');",
+  "check": "SELECT sno, name, age, team FROM staff ORDER BY sno",
+  "set": null,
+  "dbms": "SQLite",
+  "exam": "2024-2",
+  "verified": "auto",
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "sno",
+     "name",
+     "age",
+     "team"
+    ],
+    "rows": [
+     [
+      101,
+      "Duri",
+      35,
+      "sales"
+     ],
+     [
+      102,
+      "Hana",
+      29,
+      "dev"
+     ],
+     [
+      103,
+      "Sora",
+      24,
+      "dev"
+     ]
+    ]
+   }
+  ]
  }
 ];
 window.LESSONS = [
